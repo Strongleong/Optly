@@ -2,6 +2,12 @@
 
 ## Upcoming
 
+## v2.6.2
+
+### Fixed
+
+- Removed warnings when compiling with msvc
+
 ## v2.6.1
 
 ### Fixed
