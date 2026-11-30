@@ -81,7 +81,7 @@ jobs:
               -I. tests/flags/flags.c -o flags.exe
           ./flags.exe -vqf --threads=16 --out=bin/app > got.txt
           printf 'verbose=1\nquiet=1\nforce=1\nthreads=16\nout=bin/app\n' > want.txt
-          diff -u want.txt got.txt
+          diff -u --strip-trailing-cr want.txt got.txt
 
   # MSVC is the toolchain optly has never been built with. /std:c11 is not
   # optional: the whole DSL is designated initializers and compound literals,

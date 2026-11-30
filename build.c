@@ -44,6 +44,10 @@
  * License: MIT or public domain, at your choice.
  */
 
+#ifdef _WIN32
+#define _CRT_SECURE_NO_WARNINGS
+#endif
+
 #define _POSIX_C_SOURCE 200809L
 
 #include <assert.h>
@@ -58,7 +62,6 @@
 #include <time.h>
 
 #ifdef _WIN32
-#define _CRT_SECURE_NO_WARNINGS
 #include <direct.h>
 #include <process.h>
 #include <sys/stat.h>
