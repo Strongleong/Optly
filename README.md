@@ -249,8 +249,8 @@ C++ -- use argparse, CLI11 or cxxopts there.
 
 ## Building
 
-Optly itself is a single header -- there is nothing to build to use it. The
-repository ships `build.c`, which compiles the examples and runs the tests.
+Logcie uses build system [build.c](https://github.com/Strongleong/build.c)
+
 Compile it once, then use the binary:
 
 ``` bash
