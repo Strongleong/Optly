@@ -19,7 +19,7 @@ jobs:
         cc: [gcc, clang]
         std: [c99, c11, c17]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       # Built from source rather than pulled from a release, so this does not
       # depend on an asset existing for the runner's platform.
@@ -55,7 +55,7 @@ jobs:
       run:
         shell: bash
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Compile the header on its own
         run: |
@@ -90,7 +90,7 @@ jobs:
     name: windows (msvc)
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - uses: ilammy/msvc-dev-cmd@v1
 
@@ -131,7 +131,7 @@ jobs:
     name: sanitizers
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Build strum
         run: |
