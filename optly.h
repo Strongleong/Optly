@@ -854,19 +854,19 @@ static void optly_flag_set_value(OptlyFlag *flag, char *value, OptlyErrors *errs
   char *end = "";
 
   switch (flag->type) {
-    case OPTLY_TYPE_CHAR:   flag->value.as_char = *value; break;
+    case OPTLY_TYPE_CHAR:   flag->value.as_char   = *value; break;
     case OPTLY_TYPE_STRING: flag->value.as_string = value; break;
-    case OPTLY_TYPE_INT8:   flag->value.as_int8 = strtoll(value, &end, 10); break;
-    case OPTLY_TYPE_INT16:  flag->value.as_int16 = strtoll(value, &end, 10); break;
-    case OPTLY_TYPE_INT32:  flag->value.as_int32 = strtoll(value, &end, 10); break;
-    case OPTLY_TYPE_INT64:  flag->value.as_int64 = strtoll(value, &end, 10); break;
-    case OPTLY_TYPE_UINT8:  flag->value.as_uint8 = strtoull(value, &end, 10); break;
-    case OPTLY_TYPE_UINT16: flag->value.as_uint16 = strtoull(value, &end, 10); break;
-    case OPTLY_TYPE_UINT32: flag->value.as_uint32 = strtoull(value, &end, 10); break;
-    case OPTLY_TYPE_UINT64: flag->value.as_uint64 = strtoull(value, &end, 10); break;
-    case OPTLY_TYPE_FLOAT:  flag->value.as_float = strtof(value, &end); break;
-    case OPTLY_TYPE_DOUBLE: flag->value.as_double = strtod(value, &end); break;
-    case OPTLY_TYPE_BOOL:   flag->value.as_bool = true; break;
+    case OPTLY_TYPE_INT8:   flag->value.as_int8   = (int8_t)   strtoll(value,  &end,  10); break;
+    case OPTLY_TYPE_INT16:  flag->value.as_int16  = (int16_t)  strtoll(value,  &end,  10); break;
+    case OPTLY_TYPE_INT32:  flag->value.as_int32  = (int32_t)  strtoll(value,  &end,  10); break;
+    case OPTLY_TYPE_INT64:  flag->value.as_int64  = (int64_t)  strtoll(value,  &end,  10); break;
+    case OPTLY_TYPE_UINT8:  flag->value.as_uint8  = (uint8_t)  strtoull(value, &end,  10); break;
+    case OPTLY_TYPE_UINT16: flag->value.as_uint16 = (uint16_t) strtoull(value, &end,  10); break;
+    case OPTLY_TYPE_UINT32: flag->value.as_uint32 = (uint32_t) strtoull(value, &end,  10); break;
+    case OPTLY_TYPE_UINT64: flag->value.as_uint64 = (uint64_t) strtoull(value, &end,  10); break;
+    case OPTLY_TYPE_FLOAT:  flag->value.as_float  = (float)    strtof(value,   &end); break;
+    case OPTLY_TYPE_DOUBLE: flag->value.as_double = (double)   strtod(value,   &end); break;
+    case OPTLY_TYPE_BOOL:   flag->value.as_bool   = true; break;
     case OPTLY_TYPE_ENUM:   {
       char **vals  = flag->value.as_enum;
       bool   valid = false;
@@ -1090,8 +1090,8 @@ static void optly_push_positional(OptlyCommand *cmd, char *value) {
     if (p->count > p->max && p->max != 0) {
       p_prev->values[p_prev->count++] = p->values[0];
 
-      for (size_t i = 0; i < p->count - 1; i++) {
-        p->values[i] = p->values[i + 1];
+      for (size_t j = 0; j < p->count - 1; j++) {
+        p->values[j] = p->values[j + 1];
       }
 
       p->count--;
