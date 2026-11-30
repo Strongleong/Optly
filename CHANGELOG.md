@@ -2,6 +2,12 @@
 
 ## Upcoming
 
+## v3.0.0
+
+### Changed
+
+- `optly_get_flag()` now accepts `OptlyCommand` as first argurent
+
 ## v2.6.2
 
 ### Fixed
