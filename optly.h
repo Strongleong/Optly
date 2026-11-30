@@ -272,11 +272,11 @@
 #endif
 
 #ifndef OPTLY_HELP_SHORT_FLAG
-#define OPTLY_HELP_SHORT_FLAG "h"
+#define OPTLY_HELP_SHORT_FLAG 'h'
 #endif
 
 #ifndef OPTLY_VERSION_SHORT_FLAG
-#define OPTLY_VERSION_SHORT_FLAG "v"
+#define OPTLY_VERSION_SHORT_FLAG 'v'
 #endif
 
 typedef enum OptlyFlagType {
@@ -823,7 +823,11 @@ static void optly_usage_flags(OptlyFlag *flags) {
     optly_usage_flag(flag, pad);
   }
 
-  // TODO: Add new line maybe
+  if (!optly_has_builtin_flags()) {
+    return;
+  }
+
+  fprintf(stderr, "\n");
 
   for (OptlyFlag *flag = optly_builtin_flags; !optly_is_flag_null(flag); flag++) {
     optly_usage_flag(flag, pad);
@@ -954,24 +958,20 @@ static void optly_flag_set_value(OptlyFlag *flag, char *value, OptlyErrors *errs
 }
 
 #if defined(OPTLY_GEN_HELP_FLAG) && !defined(OPTLY_NO_AUTO_HELP)
-inline static bool optly_is_help_flag(char *arg) {
+static bool optly_is_help_flag(const char *arg) {
   return strcmp(arg, "--help") == 0 ||
-         strcmp(arg, OPTLY_HELP_SHORT_FLAG) == 0 ||
-         (strlen(arg) > 2 &&
-          arg[0] == '-' &&
-          arg[1] != '-' &&
-          strchr(arg, OPTLY_HELP_SHORT_FLAG[1]) != NULL);
+         (arg[0] == '-' && arg[1] == OPTLY_HELP_SHORT_FLAG && arg[2] == '\0') ||
+         (arg[0] == '-' && arg[1] != '-' && arg[2] != '\0' &&
+          strchr(arg + 1, OPTLY_HELP_SHORT_FLAG) != NULL);
 }
 #endif
 
 #if defined(OPTLY_GEN_VERSION_FLAG) && !defined(OPTLY_NO_AUTO_VERSION)
-inline static bool optly_is_version_flag(char *arg) {
+static bool optly_is_version_flag(const char *arg) {
   return strcmp(arg, "--version") == 0 ||
-         strcmp(arg, OPTLY_VERSION_SHORT_FLAG) == 0 ||
-         (strlen(arg) > 2 &&
-          arg[0] == '-' &&
-          arg[1] != '-' &&
-          strchr(arg, OPTLY_VERSION_SHORT_FLAG[1]) != NULL);
+         (arg[0] == '-' && arg[1] == OPTLY_VERSION_SHORT_FLAG && arg[2] == '\0') ||
+         (arg[0] == '-' && arg[1] != '-' && arg[2] != '\0' &&
+          strchr(arg + 1, OPTLY_VERSION_SHORT_FLAG) != NULL);
 }
 #endif
 
