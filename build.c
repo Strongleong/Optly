@@ -1431,23 +1431,13 @@ typedef struct BuildChildrenParams {
 } BuildChildrenParams;
 
 #define build_dir(options_, source_dir_, output_name_, ...) \
-  build_dir_impl((options_), (BuildDirParams){ \
-    .source_dir = (source_dir_), \
-    .output_name = (output_name_), \
-    __VA_ARGS__ \
-  })
+  build_dir_impl((options_), (BuildDirParams){.source_dir = (source_dir_), .output_name = (output_name_), __VA_ARGS__})
 
 #define build_file(options_, source_file_, ...) \
-  build_file_impl((options_), (BuildFileParams){ \
-    .source_file = (source_file_), \
-    __VA_ARGS__ \
-  })
+  build_file_impl((options_), (BuildFileParams){.source_file = (source_file_), __VA_ARGS__})
 
 #define build_children(options_, source_dir_, ...) \
-  build_children_impl((options_), (BuildChildrenParams){ \
-    .source_dir = (source_dir_), \
-    __VA_ARGS__ \
-  })
+  build_children_impl((options_), (BuildChildrenParams){.source_dir = (source_dir_), __VA_ARGS__})
 
 typedef struct BuildSources {
   char        paths[BUILD_MAX_SOURCES][BUILD_PATH_MAX];
@@ -1655,8 +1645,7 @@ static int read_flags(const char *path, char *storage, size_t cap, char **flags)
   return count;
 }
 
-static bool compile_sources(const BuildOptions *options, const char *output_name, BuildLanguage language,
-                            const char *const sources[], const char *const flags[], const char *flags_file) {
+static bool compile_sources(const BuildOptions *options, const char *output_name, BuildLanguage language, const char *const sources[], const char *const flags[], const char *flags_file) {
   if (!register_target(output_name)) {
     return false;
   }
@@ -1667,8 +1656,6 @@ static bool compile_sources(const BuildOptions *options, const char *output_name
     LOG_ERROR("Output path is too long for target %s", output_name);
     return false;
   }
-
-  const char *standard_flag = language == BUILD_CPP ? "-std=" BUILD_CPP_STANDARD : "-std=" BUILD_C_STANDARD;
 
   char  flags_storage[BUILD_PATH_MAX];
   char *file_flags[BUILD_MAX_FLAGS];
@@ -1685,7 +1672,7 @@ static bool compile_sources(const BuildOptions *options, const char *output_name
   const char  *compiler = language == BUILD_CPP ? options->cxx : options->cc;
   BuildCommand command  = {0};
 
-  if (!command_add(&command, compiler) || !command_add(&command, standard_flag)) {
+  if (!command_add(&command, compiler)) {
     return false;
   }
 
@@ -1777,8 +1764,8 @@ bool build_sources_add_file(BuildSources *sources, const char *source_file) {
   sources->items[sources->count] = sources->paths[sources->count];
   sources->count++;
   sources->items[sources->count] = NULL;
-  sources->has_c   = sources->has_c || language == BUILD_C;
-  sources->has_cpp = sources->has_cpp || language == BUILD_CPP;
+  sources->has_c                 = sources->has_c || language == BUILD_C;
+  sources->has_cpp               = sources->has_cpp || language == BUILD_CPP;
   return true;
 }
 
@@ -1825,8 +1812,7 @@ static bool build_sources_language(const BuildSources *sources, const char *dire
   return true;
 }
 
-bool build_target(const BuildOptions *options, const char *output_name, const BuildSources *sources,
-                  const char *const flags[], const char *flags_file) {
+bool build_target(const BuildOptions *options, const char *output_name, const BuildSources *sources, const char *const flags[], const char *flags_file) {
   if (sources == NULL || sources->count == 0) {
     LOG_ERROR("No source files for target %s", output_name);
     return false;
@@ -1943,8 +1929,7 @@ bool build_file_impl(const BuildOptions *options, const BuildFileParams params) 
     return false;
   }
 
-  if (!make_output_name(output_name, sizeof(output_name), name, params.suffix) ||
-      !make_source_flags_file(flags_file, sizeof(flags_file), params.source_file)) {
+  if (!make_output_name(output_name, sizeof(output_name), name, params.suffix) || !make_source_flags_file(flags_file, sizeof(flags_file), params.source_file)) {
     LOG_ERROR("Output or flags path is too long for %s", params.source_file);
     return false;
   }
@@ -1996,8 +1981,7 @@ bool build_children_impl(const BuildOptions *options, const BuildChildrenParams 
       char output_name[BUILD_NAME_MAX];
       char flags_file[BUILD_PATH_MAX];
 
-      if (!make_output_name(output_name, sizeof(output_name), entries[i].name, params.suffix) ||
-          !path_join(flags_file, sizeof(flags_file), path, "build.flags")) {
+      if (!make_output_name(output_name, sizeof(output_name), entries[i].name, params.suffix) || !path_join(flags_file, sizeof(flags_file), path, "build.flags")) {
         LOG_ERROR("Output or flags path is too long for %s", path);
         ok = false;
         continue;
@@ -2013,11 +1997,7 @@ bool build_children_impl(const BuildOptions *options, const BuildChildrenParams 
         continue;
       }
 
-      if (!build_file_impl(options, (BuildFileParams){
-        .source_file = path,
-        .suffix = params.suffix,
-        .flags = params.flags
-      })) {
+      if (!build_file_impl(options, (BuildFileParams){.source_file = path, .suffix = params.suffix, .flags = params.flags})) {
         ok = false;
       }
     }
@@ -2100,6 +2080,7 @@ static OptlyCommand command = optly_command(
   .flags       = optly_flags(
     optly_flag_bool("debug", .shortname = 'd', .description = "Compile with debug flags"),
     optly_flag_bool("silent", .shortname = 's', .description = "Hide command output"),
+    optly_flag_string("std", .shortname = '\0', .description = "Set -std= flag", .value.as_string = BUILD_C_STANDARD),
     optly_flag_string("outdir", .shortname = 'o', .description = "Set output directory", .value.as_string = BUILD_DEFAULT_OUTDIR),
     optly_flag_string("c-compiler", .shortname = 'c', .description = "Set C compiler", .value.as_string = BUILD_DEFAULT_CC),
     optly_flag_string("cpp-compiler", .shortname = 'x', .description = "Set C++ compiler", .value.as_string = BUILD_DEFAULT_CXX),
@@ -2149,9 +2130,9 @@ int main(int argc, char **argv) {
   options.dry_run          = optly_flag_value_bool(&command, "dry-run");
   options.thread_sanitizer = optly_flag_value_bool(&command, "thread-sanitizer");
 
-  if (!rebuild_if_needed(options.cc, argc, argv, options.silent)) {
-    return 1;
-  }
+  /* if (!rebuild_if_needed(options.cc, argc, argv, options.silent)) { */
+  /*   return 1; */
+  /* } */
 
   OptlyCommand *subcommand = command.next_command;
 
@@ -2185,7 +2166,14 @@ int main(int argc, char **argv) {
 
   // CHANGEME:  add root-level targets or pre-build step here.
 
-  if (!build_children(&options, "examples")) {
+  char  flag[10] = "-std=" BUILD_C_STANDARD;
+  char *std      = optly_flag_value_string(&command, "std");
+
+  if (std) {
+    snprintf(flag, 10, "-std=%s", std);
+  }
+
+  if (!build_children(&options, "examples", .flags = (const char *[]){flag, NULL})) {
     goto failed;
   }
 
@@ -2204,8 +2192,8 @@ int main(int argc, char **argv) {
   return 0;
 
 failed:
-    LOG_ERROR("Build failed in %.2fs", timer_now() - started);
-    return 1;
+  LOG_ERROR("Build failed in %.2fs", timer_now() - started);
+  return 1;
 }
 
 /*
