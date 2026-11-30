@@ -1256,6 +1256,18 @@ OPTLYDEF OptlyErrors optly_parse_args(int argc, char *argv[], OptlyCommand *main
       break;
     }
 
+    if (positional_only) {
+      optly_push_positional(current_cmd, arg);
+      SHIFT_ARG(argv, argc);
+      continue;
+    }
+
+    if (strcmp(arg, "--") == 0) {
+      positional_only = true;
+      SHIFT_ARG(argv, argc);
+      continue;
+    }
+
 #ifdef OPTLY_GEN_HELP_FLAG
     if (optly_is_help_flag(arg)) {
       optly_usage(current_cmd);
@@ -1269,18 +1281,6 @@ OPTLYDEF OptlyErrors optly_parse_args(int argc, char *argv[], OptlyCommand *main
       exit(0);
     }
 #endif
-
-    if (positional_only) {
-      optly_push_positional(current_cmd, arg);
-      SHIFT_ARG(argv, argc);
-      continue;
-    }
-
-    if (strcmp(arg, "--") == 0) {
-      positional_only = true;
-      SHIFT_ARG(argv, argc);
-      continue;
-    }
 
     if (arg[0] == '-') {
       if (current_cmd->flags) {
