@@ -523,6 +523,24 @@ OPTLYDEF char    *optly_flag_value_enum(const OptlyCommand *command, const char 
 #endif
 #endif
 
+#ifdef OPTLY_GEN_HELP_FLAG
+static OptlyFlag optly_help_flag = {
+  .fullname    = "help",
+  .shortname   = 'h',
+  .description = "Show this message",
+  .type        = OPTLY_TYPE_BOOL,
+};
+#endif
+
+#ifdef OPTLY_GEN_VERSION_FLAG
+static OptlyFlag optly_version_flag = {
+  .fullname    = "version",
+  .shortname   = 'v',
+  .description = "Show version",
+  .type        = OPTLY_TYPE_BOOL,
+};
+#endif
+
 #define SHIFT_ARG(argv, argc) (++(argv), --(argc))
 
 static const char *error_messages[] = {
