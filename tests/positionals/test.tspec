@@ -76,3 +76,23 @@ count=2
 files[0]=a.txt
 files[1]=-v
 
+
+:test regression_help_as_positional_after_double_dash
+:command compile
+:blob executable 2
+cc
+:blob args 91
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. positionals.c -o .side_effects/positionals
+:int return 0
+:command run
+:blob executable 25
+.side_effects/positionals
+:blob args 15
+a.txt -- --help
+:int return 0
+:blob stdout 49
+verbose=0
+count=2
+files[0]=a.txt
+files[1]=--help
+
