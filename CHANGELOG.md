@@ -2,6 +2,14 @@
 
 ## Upcoming
 
+## v2.6.1
+
+### Fixed
+
+- When passing `--help` argument as positinal via `./exe -- --help` parser ignored `--` and
+  `--help` flag was treated like flag instead of positional. Now `--help` is treated like
+  positional when `--` is present.
+
 ## v2.6.0
 
 ### Added
