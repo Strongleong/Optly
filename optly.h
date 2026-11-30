@@ -15,6 +15,10 @@
   * Positional arguments
   * Optional commands
   * Optional flags
+  * Generated help and version flags/commands
+  * Accumulated parsing errors
+  * Command-specific positional arguments
+  * Configurable error handling
   * No dynamic memory allocation
   * Portable C (C99)
 
@@ -108,7 +112,8 @@
         printf("Command: %s\n", cmd.next_command->next_command->name);
       }
 
-      OptlyPositional *address = optly_get_positional(&cmd, "address");
+      OptlyCommand *run = cmd.next_command;
+      OptlyPositional *address = run ? optly_get_positional(run, "address") : NULL;
 
       if (address && address->count == 1) {
         printf("Address: %s\n", address->values[0]);
@@ -180,17 +185,26 @@
 
   to generate version flag `--version | -v` and/or version command `version`.
 
-  If help/version command/flag would be found during parsing usage would be
-  automatically called and `exit(0)` is called.
+  When a generated help or version flag/command is encountered, Optly
+  automatically handles it and calls exit(0).
+
+  Define OPTLY_NO_AUTO_HELP and/or OPTLY_NO_AUTO_VERSION to disable
+  automatic handling of the corresponding feature. The generated
+  flags and commands are still available and are parsed normally,
+  allowing the application to handle them itself.
 
   Note that user defined flags with `-h`/`-v` would interfere with generated flags.
+  To escape this issue change shortname for help/version flags with:
+
+  #define OPTLY_HELP_SHORT_FLAG    '?'
+  #define OPTLY_VERSION_SHORT_FLAG 'V'
 
   Error and logging handling
   --------------
 
   This library always logs errors internally using OPTLY_LOG.
 
-  Instead of failing on first error, Optly now accumulates all errors during parsing.
+  Optly accumulates parsing errors and returns them in an OptlyErrors structure.
 
   `optly_parse_args()` returns an `OptlyErrors` struct:
 
@@ -227,8 +241,9 @@
   C only
   ------
 
-  Optly is a C library. It is not tested as C++ and does not try to compli as C++. User argparse,
-  CLI11 or cxxorts there.
+  Optly targets C99. It is not intended or tested for use as C++.
+  For C++, consider a dedicated argument-parsing library such as
+  CLI11 or cxxopts.
 
   License
   ------
@@ -272,11 +287,11 @@
 #endif
 
 #ifndef OPTLY_HELP_SHORT_FLAG
-#define OPTLY_HELP_SHORT_FLAG "-h"
+#define OPTLY_HELP_SHORT_FLAG 'h'
 #endif
 
 #ifndef OPTLY_VERSION_SHORT_FLAG
-#define OPTLY_VERSION_SHORT_FLAG "-v"
+#define OPTLY_VERSION_SHORT_FLAG 'v'
 #endif
 
 typedef enum OptlyFlagType {
@@ -445,14 +460,14 @@ OPTLYDEF void        optly_error_print(const OptlyErrors *errs);
     default, __VA_ARGS__, NULL          \
   }
 
-#if defined(OPTLY_GEN_VERSION_FLAG) || defined(OPTLY_GEN_VERSION_COMMAND)
+#if (defined(OPTLY_GEN_VERSION_FLAG) || defined(OPTLY_GEN_VERSION_COMMAND)) && !defined(OPTLY_NO_AUTO_VERSION)
 OPTLYDEF OptlyErrors optly_parse_args(int argc, char *argv[], OptlyCommand *main_cmd, const char *version);
 #else
 OPTLYDEF OptlyErrors optly_parse_args(int argc, char *argv[], OptlyCommand *main_cmd);
 #endif
 
 OPTLYDEF bool             optly_is_command(OptlyCommand *command, const char *name);
-OPTLYDEF const OptlyFlag *optly_get_flag(const OptlyFlag *flags, const char *name);
+OPTLYDEF const OptlyFlag *optly_get_flag(const OptlyCommand *command, const char *name);
 OPTLYDEF OptlyPositional *optly_get_positional(OptlyCommand *command, const char *name);
 
 OPTLYDEF void optly_usage(OptlyCommand *command);
@@ -490,6 +505,62 @@ OPTLYDEF char    *optly_flag_value_enum(const OptlyCommand *command, const char 
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+#ifdef OPTLY_GEN_HELP_COMMAND
+static OptlyPositional optly_help_positionals[] = {
+  {.name = "command", .min = 0, .max = 1},
+  OPTLY_NULL_POSITIONAL,
+};
+#endif
+
+static OptlyCommand optly_builtin_commands[] = {
+#ifdef OPTLY_GEN_HELP_COMMAND
+  {
+    .name        = "help",
+    .description = "Show help for command",
+    .positionals = optly_help_positionals,
+  },
+#endif
+
+#ifdef OPTLY_GEN_VERSION_COMMAND
+  {
+    .name        = "version",
+    .description = "Show app version",
+  },
+#endif
+
+  OPTLY_NULL_COMMAND,
+};
+
+static OptlyFlag optly_builtin_flags[] = {
+#ifdef OPTLY_GEN_HELP_FLAG
+  {
+    .fullname    = "help",
+    .shortname   = OPTLY_HELP_SHORT_FLAG,
+    .description = "Show this message",
+    .type        = OPTLY_TYPE_BOOL,
+  },
+#endif
+
+#ifdef OPTLY_GEN_VERSION_FLAG
+  {
+    .fullname    = "version",
+    .shortname   = OPTLY_VERSION_SHORT_FLAG,
+    .description = "Show version",
+    .type        = OPTLY_TYPE_BOOL,
+  },
+#endif
+
+  OPTLY_NULL_FLAG,
+};
+
+static bool optly_has_builtin_commands(void) {
+  return !optly_is_command_null(optly_builtin_commands);
+}
+
+static bool optly_has_builtin_flags(void) {
+  return !optly_is_flag_null(optly_builtin_flags);
+}
 
 // Logcie integration
 
@@ -578,11 +649,15 @@ OPTLYDEF OptlyError optly_errors_at(const OptlyErrors *errs, size_t i) {
 }
 
 static bool optly_has_flags(OptlyCommand *cmd) {
-  return cmd && cmd->flags && !optly_is_flag_null(cmd->flags);
+  return cmd &&
+         (optly_has_builtin_flags() ||
+          (cmd->flags && !optly_is_flag_null(cmd->flags)));
 }
 
 static bool optly_has_commands(OptlyCommand *cmd) {
-  return cmd && cmd->commands && !optly_is_command_null(cmd->commands);
+  return cmd &&
+         (optly_has_builtin_commands() ||
+          (cmd->commands && !optly_is_command_null(cmd->commands)));
 }
 
 static bool optly_has_positionals(OptlyCommand *cmd) {
@@ -641,19 +716,33 @@ static const char *optly_flag_type_name(OptlyFlagType type) {
   return "";
 }
 
+static size_t optly_flag_width(const OptlyFlag *flag) {
+  size_t len = 0;
+
+  if (flag->shortname) {
+    len += 2;
+  }
+
+  if (flag->fullname) {
+    len += strlen(flag->fullname) + 3;
+  }
+
+  return len;
+}
+
 static size_t optly_flag_print_width(OptlyFlag *flags) {
   size_t max = 0;
 
+  for (OptlyFlag *flag = optly_builtin_flags; !optly_is_flag_null(flag); flag++) {
+    size_t len = optly_flag_width(flag);
+
+    if (len > max) {
+      max = len;
+    }
+  }
+
   for (OptlyFlag *flag = flags; !optly_is_flag_null(flag); flag++) {
-    size_t len = 0;
-
-    if (flag->shortname) {
-      len += 2;
-    }
-
-    if (flag->fullname) {
-      len += strlen(flag->fullname) + 3;
-    }
+    size_t len = optly_flag_width(flag);
 
     if (len > max) {
       max = len;
@@ -692,17 +781,21 @@ static size_t optly_command_print_width(OptlyCommand *commands) {
 
   for (OptlyCommand *cmd = commands; !optly_is_command_null(cmd); cmd++) {
     size_t len = strlen(cmd->name);
+    if (len > max) max = len;
+  }
 
-    if (len > max) {
-      max = len;
-    }
+  for (OptlyCommand *cmd = optly_builtin_commands; !optly_is_command_null(cmd); cmd++) {
+    size_t len = strlen(cmd->name);
+    if (len > max) max = len;
   }
 
   return max;
 }
 
 static void optly_usage_commands_list(OptlyCommand *commands) {
-  if (!commands) return;
+  if ((!commands || optly_is_command_null(commands)) && !optly_has_builtin_commands()) {
+    return;
+  }
 
   fprintf(stderr, "\nCOMMANDS\n");
   size_t pad = optly_command_print_width(commands);
@@ -711,78 +804,81 @@ static void optly_usage_commands_list(OptlyCommand *commands) {
     fprintf(stderr, "  %-*s  %s\n", (int)pad, cmd->name, cmd->description ? cmd->description : "");
   }
 
-#ifdef OPTLY_GEN_HELP_COMMAND
-  fprintf(stderr, "  %-*s  %s\n", (int)pad, "help", "Show help for command");
-#endif
+  for (OptlyCommand *cmd = optly_builtin_commands; !optly_is_command_null(cmd); cmd++) {
+    fprintf(stderr, "  %-*s  %s\n", (int)pad, cmd->name, cmd->description ? cmd->description : "");
+  }
+}
 
-#ifdef OPTLY_GEN_VERSION_COMMAND
-  fprintf(stderr, "  %-*s  %s\n", (int)pad, "version", "Show app version");
-#endif
+static void optly_usage_flag(OptlyFlag *flag, size_t pad) {
+  char buf[OPTLY_FLAG_BUFFER_LENGTH + 16];
+  char type_buf[OPTLY_FLAG_BUFFER_LENGTH];
+
+  if (flag->type == OPTLY_TYPE_ENUM && flag->value.as_enum) {
+    char **vals = flag->value.as_enum;
+
+    size_t offset = 0;
+    offset += snprintf(type_buf + offset, sizeof(type_buf) - offset, "[");
+
+    for (char **v = vals + 1; *v; v++) {
+      offset += snprintf(type_buf + offset, sizeof(type_buf) - offset, "%s", *v);
+
+      if (*(v + 1)) {
+        offset += snprintf(type_buf + offset, sizeof(type_buf) - offset, "|");
+      }
+    }
+
+    snprintf(type_buf + offset, sizeof(type_buf) - offset, "]");
+  } else {
+    snprintf(type_buf, sizeof(type_buf), "%s", optly_flag_type_name(flag->type));
+  }
+
+  const char *type = type_buf;
+
+  if (flag->shortname && flag->fullname) {
+    snprintf(buf, sizeof(buf), "-%c --%s %s", flag->shortname, flag->fullname, type);
+  } else if (flag->fullname) {
+    snprintf(buf, sizeof(buf), "--%s %s", flag->fullname, type);
+  } else {
+    snprintf(buf, sizeof(buf), "-%c %s", flag->shortname, type);
+  }
+
+  fprintf(stderr, "  %-*s  %s", (int)pad + type_name_pad, buf, flag->description ? flag->description : "");
+
+  if (flag->required) {
+    fprintf(stderr, " (required)");
+  } else if (flag->type == OPTLY_TYPE_ENUM && flag->value.as_enum) {
+    if (flag->value.as_enum[0]) {
+      fprintf(stderr, " (default: %s)", flag->value.as_enum[0]);
+    }
+  } else if (flag->value.as_string != NULL) {
+    optly_print_default_value(flag);
+  }
+
+  fprintf(stderr, "\n");
 }
 
 static void optly_usage_flags(OptlyFlag *flags) {
-  if (!flags) return;
+  if (!optly_has_builtin_flags() && (!flags || optly_is_flag_null(flags))) {
+    return;
+  }
 
   fprintf(stderr, "\nFLAGS\n");
 
   size_t pad = optly_flag_print_width(flags);
 
   for (OptlyFlag *flag = flags; !optly_is_flag_null(flag); flag++) {
-    char buf[OPTLY_FLAG_BUFFER_LENGTH + 16];
-
-    // const char *type = optly_flag_type_name(flag->type);
-    char type_buf[OPTLY_FLAG_BUFFER_LENGTH];
-
-    if (flag->type == OPTLY_TYPE_ENUM && flag->value.as_enum) {
-      char **vals = flag->value.as_enum;
-
-      size_t offset = 0;
-      offset += snprintf(type_buf + offset, sizeof(type_buf) - offset, "[");
-
-      for (char **v = vals + 1; *v; v++) {
-        offset += snprintf(type_buf + offset, sizeof(type_buf) - offset, "%s", *v);
-        if (*(v + 1)) {
-          offset += snprintf(type_buf + offset, sizeof(type_buf) - offset, "|");
-        }
-      }
-
-      snprintf(type_buf + offset, sizeof(type_buf) - offset, "]");
-    } else {
-      snprintf(type_buf, sizeof(type_buf), "%s", optly_flag_type_name(flag->type));
-    }
-
-    const char *type = type_buf;
-
-    if (flag->shortname && flag->fullname) {
-      snprintf(buf, sizeof(buf), "-%c --%s %s", flag->shortname, flag->fullname, type);
-    } else if (flag->fullname) {
-      snprintf(buf, sizeof(buf), "--%s %s", flag->fullname, type);
-    } else {
-      snprintf(buf, sizeof(buf), "-%c %s", flag->shortname, type);
-    }
-
-    fprintf(stderr, "  %-*s  %s", (int)pad + type_name_pad, buf, flag->description ? flag->description : "");
-
-    if (flag->required) {
-      fprintf(stderr, " (required)");
-    } else if (flag->type == OPTLY_TYPE_ENUM && flag->value.as_enum) {
-      if (flag->value.as_enum[0]) {
-        fprintf(stderr, " (default: %s)", flag->value.as_enum[0]);
-      }
-    } else if (flag->value.as_string != NULL) {
-      optly_print_default_value(flag);
-    }
-
-    fprintf(stderr, "\n");
+    optly_usage_flag(flag, pad);
   }
 
-#ifdef OPTLY_GEN_HELP_FLAG
-  fprintf(stderr, "\n  %-*s  Show this message\n", (int)pad + type_name_pad, OPTLY_HELP_SHORT_FLAG " --help");
-#endif
+  if (!optly_has_builtin_flags()) {
+    return;
+  }
 
-#ifdef OPTLY_GEN_VERSION_FLAG
-  fprintf(stderr, "  %-*s  Show version\n", (int)pad + type_name_pad, OPTLY_VERSION_SHORT_FLAG " --version");
-#endif
+  fprintf(stderr, "\n");
+
+  for (OptlyFlag *flag = optly_builtin_flags; !optly_is_flag_null(flag); flag++) {
+    optly_usage_flag(flag, pad);
+  }
 }
 
 static void optly_usage_positionals(OptlyPositional *pos) {
@@ -810,32 +906,42 @@ OPTLYDEF void optly_usage(OptlyCommand *command) {
   optly_usage_positionals(command->positionals);
   optly_usage_flags(command->flags);
 
-#ifdef OPTLY_GET_HELP_COMMAND
+#ifdef OPTLY_GEN_HELP_COMMAND
   fprintf(stderr, "\nRun '%s help <command>' for more information.\n", command->name);
 #endif
 }
 
-/**
- * Check if argument matches a flag definition.
- */
 static bool optly_flag_matches(const char *arg, const OptlyFlag *flag) {
-  bool is_short = arg[1] != '-';
+  if (!arg || arg[0] != '-' || arg[1] == '\0') {
+    return false;
+  }
 
-  return (!is_short && strcmp(arg + 2, flag->fullname) == 0) ||
-         (is_short && (arg[1] == flag->shortname));
+  if (arg[1] == '-') {
+    return flag->fullname && strcmp(arg + 2, flag->fullname) == 0;
+  }
+
+  return flag->shortname && arg[1] == flag->shortname;
 }
 
-/**
- * Find a flag by argument.
- */
-static OptlyFlag *optly_find_flag(const char *arg, OptlyFlag *flags) {
-  for (OptlyFlag *f = flags; !optly_is_flag_null(f); f++) {
-    if (optly_flag_matches(arg, f)) {
-      return f;
+static OptlyFlag *optly_find_flag_in_list(const char *arg, OptlyFlag *flags) {
+  for (OptlyFlag *flag = flags; !optly_is_flag_null(flag); flag++) {
+    if (optly_flag_matches(arg, flag)) {
+      return flag;
     }
   }
 
   return NULL;
+}
+
+static OptlyFlag *optly_find_flag(const char *arg, OptlyCommand *command) {
+  // NOTE: Built-ins take precedence over user-defined flags.
+  OptlyFlag *flag = optly_find_flag_in_list(arg, optly_builtin_flags);
+
+  if (flag) {
+    return flag;
+  }
+
+  return optly_find_flag_in_list(arg, command ? command->flags : NULL);
 }
 
 static void optly_flag_set_value(OptlyFlag *flag, char *value, OptlyErrors *errs) {
@@ -854,19 +960,19 @@ static void optly_flag_set_value(OptlyFlag *flag, char *value, OptlyErrors *errs
   char *end = "";
 
   switch (flag->type) {
-    case OPTLY_TYPE_CHAR:   flag->value.as_char   = *value; break;
+    case OPTLY_TYPE_CHAR:   flag->value.as_char = *value; break;
     case OPTLY_TYPE_STRING: flag->value.as_string = value; break;
-    case OPTLY_TYPE_INT8:   flag->value.as_int8   = (int8_t)   strtoll(value,  &end,  10); break;
-    case OPTLY_TYPE_INT16:  flag->value.as_int16  = (int16_t)  strtoll(value,  &end,  10); break;
-    case OPTLY_TYPE_INT32:  flag->value.as_int32  = (int32_t)  strtoll(value,  &end,  10); break;
-    case OPTLY_TYPE_INT64:  flag->value.as_int64  = (int64_t)  strtoll(value,  &end,  10); break;
-    case OPTLY_TYPE_UINT8:  flag->value.as_uint8  = (uint8_t)  strtoull(value, &end,  10); break;
-    case OPTLY_TYPE_UINT16: flag->value.as_uint16 = (uint16_t) strtoull(value, &end,  10); break;
-    case OPTLY_TYPE_UINT32: flag->value.as_uint32 = (uint32_t) strtoull(value, &end,  10); break;
-    case OPTLY_TYPE_UINT64: flag->value.as_uint64 = (uint64_t) strtoull(value, &end,  10); break;
-    case OPTLY_TYPE_FLOAT:  flag->value.as_float  = (float)    strtof(value,   &end); break;
-    case OPTLY_TYPE_DOUBLE: flag->value.as_double = (double)   strtod(value,   &end); break;
-    case OPTLY_TYPE_BOOL:   flag->value.as_bool   = true; break;
+    case OPTLY_TYPE_INT8:   flag->value.as_int8 = (int8_t)strtoll(value, &end, 10); break;
+    case OPTLY_TYPE_INT16:  flag->value.as_int16 = (int16_t)strtoll(value, &end, 10); break;
+    case OPTLY_TYPE_INT32:  flag->value.as_int32 = (int32_t)strtoll(value, &end, 10); break;
+    case OPTLY_TYPE_INT64:  flag->value.as_int64 = (int64_t)strtoll(value, &end, 10); break;
+    case OPTLY_TYPE_UINT8:  flag->value.as_uint8 = (uint8_t)strtoull(value, &end, 10); break;
+    case OPTLY_TYPE_UINT16: flag->value.as_uint16 = (uint16_t)strtoull(value, &end, 10); break;
+    case OPTLY_TYPE_UINT32: flag->value.as_uint32 = (uint32_t)strtoull(value, &end, 10); break;
+    case OPTLY_TYPE_UINT64: flag->value.as_uint64 = (uint64_t)strtoull(value, &end, 10); break;
+    case OPTLY_TYPE_FLOAT:  flag->value.as_float = (float)strtof(value, &end); break;
+    case OPTLY_TYPE_DOUBLE: flag->value.as_double = (double)strtod(value, &end); break;
+    case OPTLY_TYPE_BOOL:   flag->value.as_bool = true; break;
     case OPTLY_TYPE_ENUM:   {
       char **vals  = flag->value.as_enum;
       bool   valid = false;
@@ -898,28 +1004,28 @@ static void optly_flag_set_value(OptlyFlag *flag, char *value, OptlyErrors *errs
   flag->present = true;
 }
 
-inline static bool optly_is_help_flag(char *arg) {
+#if defined(OPTLY_GEN_HELP_FLAG) && !defined(OPTLY_NO_AUTO_HELP)
+static bool optly_is_help_flag(const char *arg) {
   return strcmp(arg, "--help") == 0 ||
-         strcmp(arg, OPTLY_HELP_SHORT_FLAG) == 0 ||
-         (strlen(arg) > 2 &&
-          arg[0] == '-' &&
-          arg[1] != '-' &&
-          strchr(arg, OPTLY_HELP_SHORT_FLAG[1]) != NULL);
+         (arg[0] == '-' && arg[1] == OPTLY_HELP_SHORT_FLAG && arg[2] == '\0') ||
+         (arg[0] == '-' && arg[1] != '-' && arg[2] != '\0' &&
+          strchr(arg + 1, OPTLY_HELP_SHORT_FLAG) != NULL);
 }
+#endif
 
-inline static bool optly_is_version_flag(char *arg) {
+#if defined(OPTLY_GEN_VERSION_FLAG) && !defined(OPTLY_NO_AUTO_VERSION)
+static bool optly_is_version_flag(const char *arg) {
   return strcmp(arg, "--version") == 0 ||
-         strcmp(arg, OPTLY_VERSION_SHORT_FLAG) == 0 ||
-         (strlen(arg) > 2 &&
-          arg[0] == '-' &&
-          arg[1] != '-' &&
-          strchr(arg, OPTLY_VERSION_SHORT_FLAG[1]) != NULL);
+         (arg[0] == '-' && arg[1] == OPTLY_VERSION_SHORT_FLAG && arg[2] == '\0') ||
+         (arg[0] == '-' && arg[1] != '-' && arg[2] != '\0' &&
+          strchr(arg + 1, OPTLY_VERSION_SHORT_FLAG) != NULL);
 }
+#endif
 
 // A batch is short bool flags with one optional value-taking flag at the end,
 // the way tar spells -xzvf archive.tar. Only the last character may be
 // non-boolean: anything earlier has no way to say where its value stops.
-static void optly_parse_batch_flags(char ***argv_ptr, int *argc_ptr, OptlyFlag *flags, OptlyErrors *errs) {
+static void optly_parse_batch_flags(char ***argv_ptr, int *argc_ptr, OptlyCommand *command, OptlyErrors *errs) {
   char **argv = *argv_ptr;
   int    argc = *argc_ptr;
   char  *arg  = *argv;
@@ -932,7 +1038,7 @@ static void optly_parse_batch_flags(char ***argv_ptr, int *argc_ptr, OptlyFlag *
     char sarg[3];
     snprintf(sarg, sizeof(sarg), "-%c", *c);
 
-    OptlyFlag *flag = optly_find_flag(sarg, flags);
+    OptlyFlag *flag = optly_find_flag(sarg, command);
 
     if (!flag) {
       OPTLY_LOG(WARN, "Unknown short flag: %s", sarg);
@@ -967,7 +1073,7 @@ static void optly_parse_batch_flags(char ***argv_ptr, int *argc_ptr, OptlyFlag *
   *argc_ptr = argc;
 }
 
-static void optly_parse_long_flags(char ***argv_ptr, int *argc_ptr, OptlyFlag *flags, OptlyErrors *errs) {
+static void optly_parse_long_flags(char ***argv_ptr, int *argc_ptr, OptlyCommand *command, OptlyErrors *errs) {
   char **argv = *argv_ptr;
   int    argc = *argc_ptr;
 
@@ -1007,7 +1113,7 @@ static void optly_parse_long_flags(char ***argv_ptr, int *argc_ptr, OptlyFlag *f
     value = eq + 1;
   }
 
-  OptlyFlag *flag = optly_find_flag(arg, flags);
+  OptlyFlag *flag = optly_find_flag(arg, command);
 
   if (!flag) {
     OPTLY_LOG(WARN, "Unknown flag: %s", arg);
@@ -1032,7 +1138,7 @@ static void optly_parse_long_flags(char ***argv_ptr, int *argc_ptr, OptlyFlag *f
 /**
  * Parse flags from argv.
  */
-static void optly_parse_flags(char ***argv_ptr, int *argc_ptr, OptlyFlag *flags, OptlyErrors *errs) {
+static void optly_parse_flags(char ***argv_ptr, int *argc_ptr, OptlyCommand *command, OptlyErrors *errs) {
   char **argv = *argv_ptr;
   int    argc = *argc_ptr;
 
@@ -1045,24 +1151,53 @@ static void optly_parse_flags(char ***argv_ptr, int *argc_ptr, OptlyFlag *flags,
   bool is_batch_short = (arg[0] == '-' && arg[1] != '-' && strlen(arg) > 2) && arg[2] != '=';
 
   if (is_batch_short) {
-    optly_parse_batch_flags(argv_ptr, argc_ptr, flags, errs);
+    optly_parse_batch_flags(argv_ptr, argc_ptr, command, errs);
   } else {
-    optly_parse_long_flags(argv_ptr, argc_ptr, flags, errs);
+    optly_parse_long_flags(argv_ptr, argc_ptr, command, errs);
   }
 }
 
-/**
- * Parse a command from argv.
- */
-static OptlyCommand *optly_parse_command(const char *arg, OptlyCommand *commands) {
+static OptlyCommand *optly_find_command_in_list(const char *name, OptlyCommand *commands) {
+  if (!name) {
+    return NULL;
+  }
+
   for (OptlyCommand *cmd = commands; !optly_is_command_null(cmd); cmd++) {
-    if (strcmp(arg, cmd->name) == 0) {
+    if (strcmp(name, cmd->name) == 0) {
       return cmd;
     }
   }
 
   return NULL;
 }
+
+static OptlyCommand *optly_find_builtin_command(const char *name) {
+  return optly_find_command_in_list(name, optly_builtin_commands);
+}
+
+static OptlyCommand *optly_parse_command(const char *name, OptlyCommand *commands) {
+  // NOTE: Built-ins take precedence over user-defined commands.
+  OptlyCommand *cmd = optly_find_builtin_command(name);
+  return cmd ? cmd : optly_find_command_in_list(name, commands);
+}
+
+#if (defined(OPTLY_GEN_HELP_COMMAND) && defined(OPTLY_NO_AUTO_HELP)) || (defined(OPTLY_GEN_VERSION_COMMAND) && defined(OPTLY_NO_AUTO_VERSION))
+static bool optly_command_chain_has_builtin(const OptlyCommand *command, const char *name) {
+  OptlyCommand *builtin = optly_find_builtin_command(name);
+
+  if (!builtin) {
+    return false;
+  }
+
+  for (; command; command = command->next_command) {
+    if (command == builtin) {
+      return true;
+    }
+  }
+
+  return false;
+}
+#endif
 
 static void optly_push_positional(OptlyCommand *cmd, char *value) {
   if (!cmd->positionals) return;
@@ -1142,8 +1277,22 @@ OPTLYDEF bool optly_is_command(OptlyCommand *command, const char *name) {
   return command && strcmp(command->name, name) == 0;
 }
 
-const OptlyFlag *optly_get_flag(const OptlyFlag *flags, const char *name) {
-  for (const OptlyFlag *flag = flags; !optly_is_flag_null(flag); flag++) {
+const OptlyFlag *optly_get_flag(const OptlyCommand *command, const char *name) {
+  if (!name) {
+    return NULL;
+  }
+
+  for (const OptlyFlag *flag = optly_builtin_flags; !optly_is_flag_null(flag); flag++) {
+    if (strcmp(flag->fullname, name) == 0) {
+      return flag;
+    }
+  }
+
+  if (!command) {
+    return NULL;
+  }
+
+  for (const OptlyFlag *flag = command->flags; !optly_is_flag_null(flag); flag++) {
     if (strcmp(flag->fullname, name) == 0) {
       return flag;
     }
@@ -1153,72 +1302,72 @@ const OptlyFlag *optly_get_flag(const OptlyFlag *flags, const char *name) {
 }
 
 OPTLYDEF bool optly_flag_value_bool(const OptlyCommand *command, const char *name) {
-  const OptlyFlag *flag = optly_get_flag(command->flags, name);
+  const OptlyFlag *flag = optly_get_flag(command, name);
   return flag ? flag->value.as_bool : false;
 }
 
 OPTLYDEF char optly_flag_value_char(const OptlyCommand *command, const char *name) {
-  const OptlyFlag *flag = optly_get_flag(command->flags, name);
+  const OptlyFlag *flag = optly_get_flag(command, name);
   return flag ? flag->value.as_char : '\0';
 }
 
 OPTLYDEF char *optly_flag_value_string(const OptlyCommand *command, const char *name) {
-  const OptlyFlag *flag = optly_get_flag(command->flags, name);
+  const OptlyFlag *flag = optly_get_flag(command, name);
   return flag ? flag->value.as_string : "";
 }
 
 OPTLYDEF int8_t optly_flag_value_int8(const OptlyCommand *command, const char *name) {
-  const OptlyFlag *flag = optly_get_flag(command->flags, name);
+  const OptlyFlag *flag = optly_get_flag(command, name);
   return flag ? flag->value.as_int8 : 0;
 }
 
 OPTLYDEF int16_t optly_flag_value_int16(const OptlyCommand *command, const char *name) {
-  const OptlyFlag *flag = optly_get_flag(command->flags, name);
+  const OptlyFlag *flag = optly_get_flag(command, name);
   return flag ? flag->value.as_int16 : 0;
 }
 
 OPTLYDEF int32_t optly_flag_value_int32(const OptlyCommand *command, const char *name) {
-  const OptlyFlag *flag = optly_get_flag(command->flags, name);
+  const OptlyFlag *flag = optly_get_flag(command, name);
   return flag ? flag->value.as_int32 : 0;
 }
 
 OPTLYDEF int64_t optly_flag_value_int64(const OptlyCommand *command, const char *name) {
-  const OptlyFlag *flag = optly_get_flag(command->flags, name);
+  const OptlyFlag *flag = optly_get_flag(command, name);
   return flag ? flag->value.as_int64 : 0;
 }
 
 OPTLYDEF uint8_t optly_flag_value_uint8(const OptlyCommand *command, const char *name) {
-  const OptlyFlag *flag = optly_get_flag(command->flags, name);
+  const OptlyFlag *flag = optly_get_flag(command, name);
   return flag ? flag->value.as_uint8 : 0;
 }
 
 OPTLYDEF uint16_t optly_flag_value_uint16(const OptlyCommand *command, const char *name) {
-  const OptlyFlag *flag = optly_get_flag(command->flags, name);
+  const OptlyFlag *flag = optly_get_flag(command, name);
   return flag ? flag->value.as_uint16 : 0;
 }
 
 OPTLYDEF uint32_t optly_flag_value_uint32(const OptlyCommand *command, const char *name) {
-  const OptlyFlag *flag = optly_get_flag(command->flags, name);
+  const OptlyFlag *flag = optly_get_flag(command, name);
   return flag ? flag->value.as_uint32 : 0;
 }
 
 OPTLYDEF uint64_t optly_flag_value_uint64(const OptlyCommand *command, const char *name) {
-  const OptlyFlag *flag = optly_get_flag(command->flags, name);
+  const OptlyFlag *flag = optly_get_flag(command, name);
   return flag ? flag->value.as_uint64 : 0;
 }
 
 OPTLYDEF float optly_flag_value_float(const OptlyCommand *command, const char *name) {
-  const OptlyFlag *flag = optly_get_flag(command->flags, name);
+  const OptlyFlag *flag = optly_get_flag(command, name);
   return flag ? flag->value.as_float : 0;
 }
 
 OPTLYDEF double optly_flag_value_double(const OptlyCommand *command, const char *name) {
-  const OptlyFlag *flag = optly_get_flag(command->flags, name);
+  const OptlyFlag *flag = optly_get_flag(command, name);
   return flag ? flag->value.as_double : 0;
 }
 
 OPTLYDEF char *optly_flag_value_enum(const OptlyCommand *command, const char *name) {
-  const OptlyFlag *flag = optly_get_flag(command->flags, name);
+  const OptlyFlag *flag = optly_get_flag(command, name);
   return flag ? flag->value.as_enum[0] : "";
 }
 
@@ -1232,13 +1381,26 @@ OPTLYDEF OptlyPositional *optly_get_positional(OptlyCommand *command, const char
   return NULL;
 }
 
-#if defined(OPTLY_GEN_VERSION_FLAG) || defined(OPTLY_GEN_VERSION_COMMAND)
+#if (defined(OPTLY_GEN_VERSION_FLAG) || defined(OPTLY_GEN_VERSION_COMMAND)) && !defined(OPTLY_NO_AUTO_VERSION)
 OPTLYDEF OptlyErrors optly_parse_args(int argc, char *argv[], OptlyCommand *main_cmd, const char *version) {
 #else
 OPTLYDEF OptlyErrors optly_parse_args(int argc, char *argv[], OptlyCommand *main_cmd) {
 #endif
   assert(argc > 0);
   OptlyErrors errs = {0};
+
+  for (OptlyFlag *flag = optly_builtin_flags; !optly_is_flag_null(flag); flag++) {
+    flag->present       = false;
+    flag->value.as_bool = false;
+  }
+
+  for (OptlyCommand *cmd = optly_builtin_commands; !optly_is_command_null(cmd); cmd++) {
+    cmd->next_command = NULL;
+  }
+
+#ifdef OPTLY_GEN_HELP_COMMAND
+  optly_help_positionals[0].count = 0;
+#endif
 
   if (main_cmd->name == NULL) {
     main_cmd->name = argv[0];
@@ -1268,14 +1430,14 @@ OPTLYDEF OptlyErrors optly_parse_args(int argc, char *argv[], OptlyCommand *main
       continue;
     }
 
-#ifdef OPTLY_GEN_HELP_FLAG
+#if defined(OPTLY_GEN_HELP_FLAG) && !defined(OPTLY_NO_AUTO_HELP)
     if (optly_is_help_flag(arg)) {
       optly_usage(current_cmd);
       exit(0);
     }
 #endif
 
-#ifdef OPTLY_GEN_VERSION_FLAG
+#if defined(OPTLY_GEN_VERSION_FLAG) && !defined(OPTLY_NO_AUTO_VERSION)
     if (optly_is_version_flag(arg)) {
       fprintf(stderr, "%s: %s\n", main_cmd->name, version);
       exit(0);
@@ -1283,8 +1445,8 @@ OPTLYDEF OptlyErrors optly_parse_args(int argc, char *argv[], OptlyCommand *main
 #endif
 
     if (arg[0] == '-') {
-      if (current_cmd->flags) {
-        optly_parse_flags(&argv, &argc, current_cmd->flags, &errs);
+      if (current_cmd->flags || optly_has_builtin_flags()) {
+        optly_parse_flags(&argv, &argc, current_cmd, &errs);
       } else {
         // '--flag' argument is positional if no flags defined
         optly_push_positional(current_cmd, arg);
@@ -1296,14 +1458,16 @@ OPTLYDEF OptlyErrors optly_parse_args(int argc, char *argv[], OptlyCommand *main
 
     OptlyCommand *cmd = optly_parse_command(arg, current_cmd->commands);
 
-#ifdef OPTLY_GEN_HELP_COMMAND
+#if defined(OPTLY_GEN_HELP_COMMAND) && !defined(OPTLY_NO_AUTO_HELP)
     if (strcmp(arg, "help") == 0) {
       SHIFT_ARG(argv, argc);
 
       OptlyCommand *target = current_cmd;
 
       if (argc > 0) {
-        OptlyCommand *tmp = optly_parse_command(*argv, current_cmd->commands);
+        OptlyCommand *tmp =
+          optly_find_command_in_list(*argv, current_cmd->commands);
+
         if (!tmp) {
           OPTLY_LOG(ERROR, "Unknown command: %s", *argv);
           optly_push_error(&errs, OPTLY_ERR_UNKNOWN_COMMAND, *argv);
@@ -1314,20 +1478,20 @@ OPTLYDEF OptlyErrors optly_parse_args(int argc, char *argv[], OptlyCommand *main
       }
 
       optly_usage(target);
-      exit(0);
+      exit(EXIT_SUCCESS);
     }
 #endif
 
-#ifdef OPTLY_GEN_VERSION_COMMAND
+#if defined(OPTLY_GEN_VERSION_COMMAND) && !defined(OPTLY_NO_AUTO_VERSION)
     if (strcmp(arg, "version") == 0) {
       fprintf(stderr, "%s: %s\n", main_cmd->name, version);
-      exit(0);
+      exit(EXIT_SUCCESS);
     }
 #endif
 
     if (cmd) {
       current_cmd->next_command = cmd;
-      current_cmd               = current_cmd->next_command;
+      current_cmd               = cmd;
     } else {
       if (current_cmd->positionals) {
         optly_push_positional(current_cmd, arg);
@@ -1340,19 +1504,45 @@ OPTLYDEF OptlyErrors optly_parse_args(int argc, char *argv[], OptlyCommand *main
     SHIFT_ARG(argv, argc);
   }
 
-  for (OptlyCommand *cmd = main_cmd; cmd; cmd = cmd->next_command) {
-    optly_validate_flags(cmd, &errs);
-    optly_validate_positionals(cmd, &errs);
+  bool skip_validation = false;
+
+#if defined(OPTLY_GEN_HELP_FLAG) && defined(OPTLY_NO_AUTO_HELP)
+  {
+    const OptlyFlag *flag = optly_get_flag(main_cmd, "help");
+    skip_validation       = flag && flag->present;
+  }
+#endif
+
+#if defined(OPTLY_GEN_VERSION_FLAG) && defined(OPTLY_NO_AUTO_VERSION)
+  {
+    const OptlyFlag *flag = optly_get_flag(main_cmd, "version");
+    skip_validation       = skip_validation || (flag && flag->present);
+  }
+#endif
+
+#if defined(OPTLY_GEN_HELP_COMMAND) && defined(OPTLY_NO_AUTO_HELP)
+  skip_validation = skip_validation || optly_command_chain_has_builtin(main_cmd, "help");
+#endif
+
+#if defined(OPTLY_GEN_VERSION_COMMAND) && defined(OPTLY_NO_AUTO_VERSION)
+  skip_validation = skip_validation || optly_command_chain_has_builtin(main_cmd, "version");
+#endif
+
+  if (!skip_validation) {
+    for (OptlyCommand *cmd = main_cmd; cmd; cmd = cmd->next_command) {
+      optly_validate_flags(cmd, &errs);
+      optly_validate_positionals(cmd, &errs);
+    }
   }
 
   current_cmd->next_command = NULL;
 
 #ifndef OPTLY_NO_EXIT
   if (errs.count > 0) {
-    #ifdef OPTLY_USAGE_ON_ERROR
-      optly_usage(current_cmd);
-    #endif
-    exit(EXIT_FAILURE);
+#ifdef OPTLY_USAGE_ON_ERROR
+    optly_usage(current_cmd);
+#endif
+    exit(1);
   }
 #endif
 

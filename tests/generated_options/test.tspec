@@ -1,0 +1,5788 @@
+:test defaults
+:command compile
+:blob executable 2
+cc
+:blob args 103
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+
+:test no_auto_version
+:command compile
+:blob executable 2
+cc
+:blob args 127
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_NO_AUTO_VERSION generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+
+:test no_auto_help
+:command compile
+:blob executable 2
+cc
+:blob args 124
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_NO_AUTO_HELP generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+
+:test no_auto_help__no_auto_version
+:command compile
+:blob executable 2
+cc
+:blob args 148
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_NO_AUTO_HELP -DOPTLY_NO_AUTO_VERSION generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+
+:test version_command
+:command compile
+:blob executable 2
+cc
+:blob args 131
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_VERSION_COMMAND generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+version
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 16
+Show app version
+
+:test version_command__no_auto_version
+:command compile
+:blob executable 2
+cc
+:blob args 155
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_VERSION_COMMAND -DOPTLY_NO_AUTO_VERSION generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+version
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 17
+command0=version
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 16
+Show app version
+
+:test version_command__no_auto_help
+:command compile
+:blob executable 2
+cc
+:blob args 152
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_VERSION_COMMAND -DOPTLY_NO_AUTO_HELP generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+version
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 16
+Show app version
+
+:test version_command__no_auto_help__no_auto_version
+:command compile
+:blob executable 2
+cc
+:blob args 176
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_VERSION_COMMAND -DOPTLY_NO_AUTO_HELP -DOPTLY_NO_AUTO_VERSION generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+version
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 17
+command0=version
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 16
+Show app version
+
+:test version_flag
+:command compile
+:blob executable 2
+cc
+:blob args 128
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_VERSION_FLAG generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+--version
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 2
+-v
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 9
+--version
+
+:test version_flag__no_auto_version
+:command compile
+:blob executable 2
+cc
+:blob args 152
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_VERSION_FLAG -DOPTLY_NO_AUTO_VERSION generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 12
+--version -v
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=0
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 16
+version_value=1
+
+:blob stdout_contains 18
+version_present=1
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 9
+--version
+
+:test version_flag__no_auto_help
+:command compile
+:blob executable 2
+cc
+:blob args 149
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_VERSION_FLAG -DOPTLY_NO_AUTO_HELP generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+--version
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 2
+-v
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 9
+--version
+
+:test version_flag__no_auto_help__no_auto_version
+:command compile
+:blob executable 2
+cc
+:blob args 173
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_VERSION_FLAG -DOPTLY_NO_AUTO_HELP -DOPTLY_NO_AUTO_VERSION generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 12
+--version -v
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=0
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 16
+version_value=1
+
+:blob stdout_contains 18
+version_present=1
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 9
+--version
+
+:test version_flag__version_command
+:command compile
+:blob executable 2
+cc
+:blob args 156
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_VERSION_FLAG -DOPTLY_GEN_VERSION_COMMAND generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+--version
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 2
+-v
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+version
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 9
+--version
+:blob stderr_contains 16
+Show app version
+
+:test version_flag__version_command__no_auto_version
+:command compile
+:blob executable 2
+cc
+:blob args 180
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_VERSION_FLAG -DOPTLY_GEN_VERSION_COMMAND -DOPTLY_NO_AUTO_VERSION generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 12
+--version -v
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=0
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 16
+version_value=1
+
+:blob stdout_contains 18
+version_present=1
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+version
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 17
+command0=version
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 9
+--version
+:blob stderr_contains 16
+Show app version
+
+:test version_flag__version_command__no_auto_help
+:command compile
+:blob executable 2
+cc
+:blob args 177
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_VERSION_FLAG -DOPTLY_GEN_VERSION_COMMAND -DOPTLY_NO_AUTO_HELP generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+--version
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 2
+-v
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+version
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 9
+--version
+:blob stderr_contains 16
+Show app version
+
+:test version_flag__version_command__no_auto_help__no_auto_version
+:command compile
+:blob executable 2
+cc
+:blob args 201
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_VERSION_FLAG -DOPTLY_GEN_VERSION_COMMAND -DOPTLY_NO_AUTO_HELP -DOPTLY_NO_AUTO_VERSION generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 12
+--version -v
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=0
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 16
+version_value=1
+
+:blob stdout_contains 18
+version_present=1
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+version
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 17
+command0=version
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 9
+--version
+:blob stderr_contains 16
+Show app version
+
+:test help_command
+:command compile
+:blob executable 2
+cc
+:blob args 128
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_COMMAND generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 4
+help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+help run
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: run
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+run help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: run
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 21
+Show help for command
+
+:test help_command__no_auto_version
+:command compile
+:blob executable 2
+cc
+:blob args 152
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_COMMAND -DOPTLY_NO_AUTO_VERSION generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 4
+help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+help run
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: run
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+run help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: run
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 21
+Show help for command
+
+:test help_command__no_auto_help
+:command compile
+:blob executable 2
+cc
+:blob args 149
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_COMMAND -DOPTLY_NO_AUTO_HELP generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 4
+help
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+command0=help
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 19
+help_target=<none>
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+help run
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+command0=help
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 16
+help_target=run
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+run help
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 13
+command0=run
+
+:blob stdout_contains 14
+command1=help
+
+:blob stdout_contains 16
+help_parent=run
+
+:blob stdout_contains 19
+help_target=<none>
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 21
+Show help for command
+
+:test help_command__no_auto_help__no_auto_version
+:command compile
+:blob executable 2
+cc
+:blob args 173
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_COMMAND -DOPTLY_NO_AUTO_HELP -DOPTLY_NO_AUTO_VERSION generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 4
+help
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+command0=help
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 19
+help_target=<none>
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+help run
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+command0=help
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 16
+help_target=run
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+run help
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 13
+command0=run
+
+:blob stdout_contains 14
+command1=help
+
+:blob stdout_contains 16
+help_parent=run
+
+:blob stdout_contains 19
+help_target=<none>
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 21
+Show help for command
+
+:test help_command__version_command
+:command compile
+:blob executable 2
+cc
+:blob args 156
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_COMMAND -DOPTLY_GEN_VERSION_COMMAND generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 4
+help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+help run
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: run
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+run help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: run
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+version
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 21
+Show help for command
+:blob stderr_contains 16
+Show app version
+
+:test help_command__version_command__no_auto_version
+:command compile
+:blob executable 2
+cc
+:blob args 180
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_COMMAND -DOPTLY_GEN_VERSION_COMMAND -DOPTLY_NO_AUTO_VERSION generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 4
+help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+help run
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: run
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+run help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: run
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+version
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 17
+command0=version
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 21
+Show help for command
+:blob stderr_contains 16
+Show app version
+
+:test help_command__version_command__no_auto_help
+:command compile
+:blob executable 2
+cc
+:blob args 177
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_COMMAND -DOPTLY_GEN_VERSION_COMMAND -DOPTLY_NO_AUTO_HELP generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 4
+help
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+command0=help
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 19
+help_target=<none>
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+help run
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+command0=help
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 16
+help_target=run
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+run help
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 13
+command0=run
+
+:blob stdout_contains 14
+command1=help
+
+:blob stdout_contains 16
+help_parent=run
+
+:blob stdout_contains 19
+help_target=<none>
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+version
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 21
+Show help for command
+:blob stderr_contains 16
+Show app version
+
+:test help_command__version_command__no_auto_help__no_auto_version
+:command compile
+:blob executable 2
+cc
+:blob args 201
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_COMMAND -DOPTLY_GEN_VERSION_COMMAND -DOPTLY_NO_AUTO_HELP -DOPTLY_NO_AUTO_VERSION generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 4
+help
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+command0=help
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 19
+help_target=<none>
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+help run
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+command0=help
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 16
+help_target=run
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+run help
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 13
+command0=run
+
+:blob stdout_contains 14
+command1=help
+
+:blob stdout_contains 16
+help_parent=run
+
+:blob stdout_contains 19
+help_target=<none>
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+version
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 17
+command0=version
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 21
+Show help for command
+:blob stderr_contains 16
+Show app version
+
+:test help_command__version_flag
+:command compile
+:blob executable 2
+cc
+:blob args 153
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_COMMAND -DOPTLY_GEN_VERSION_FLAG generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 4
+help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+help run
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: run
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+run help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: run
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+--version
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 2
+-v
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 9
+--version
+:blob stderr_contains 21
+Show help for command
+
+:test help_command__version_flag__no_auto_version
+:command compile
+:blob executable 2
+cc
+:blob args 177
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_COMMAND -DOPTLY_GEN_VERSION_FLAG -DOPTLY_NO_AUTO_VERSION generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 4
+help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+help run
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: run
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+run help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: run
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 12
+--version -v
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=0
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 16
+version_value=1
+
+:blob stdout_contains 18
+version_present=1
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 9
+--version
+:blob stderr_contains 21
+Show help for command
+
+:test help_command__version_flag__no_auto_help
+:command compile
+:blob executable 2
+cc
+:blob args 174
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_COMMAND -DOPTLY_GEN_VERSION_FLAG -DOPTLY_NO_AUTO_HELP generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 4
+help
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+command0=help
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 19
+help_target=<none>
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+help run
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+command0=help
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 16
+help_target=run
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+run help
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 13
+command0=run
+
+:blob stdout_contains 14
+command1=help
+
+:blob stdout_contains 16
+help_parent=run
+
+:blob stdout_contains 19
+help_target=<none>
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+--version
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 2
+-v
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 9
+--version
+:blob stderr_contains 21
+Show help for command
+
+:test help_command__version_flag__no_auto_help__no_auto_version
+:command compile
+:blob executable 2
+cc
+:blob args 198
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_COMMAND -DOPTLY_GEN_VERSION_FLAG -DOPTLY_NO_AUTO_HELP -DOPTLY_NO_AUTO_VERSION generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 4
+help
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+command0=help
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 19
+help_target=<none>
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+help run
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+command0=help
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 16
+help_target=run
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+run help
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 13
+command0=run
+
+:blob stdout_contains 14
+command1=help
+
+:blob stdout_contains 16
+help_parent=run
+
+:blob stdout_contains 19
+help_target=<none>
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 12
+--version -v
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=0
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 16
+version_value=1
+
+:blob stdout_contains 18
+version_present=1
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 9
+--version
+:blob stderr_contains 21
+Show help for command
+
+:test help_command__version_flag__version_command
+:command compile
+:blob executable 2
+cc
+:blob args 181
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_COMMAND -DOPTLY_GEN_VERSION_FLAG -DOPTLY_GEN_VERSION_COMMAND generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 4
+help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+help run
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: run
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+run help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: run
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+--version
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 2
+-v
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+version
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 9
+--version
+:blob stderr_contains 21
+Show help for command
+:blob stderr_contains 16
+Show app version
+
+:test help_command__version_flag__version_command__no_auto_version
+:command compile
+:blob executable 2
+cc
+:blob args 205
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_COMMAND -DOPTLY_GEN_VERSION_FLAG -DOPTLY_GEN_VERSION_COMMAND -DOPTLY_NO_AUTO_VERSION generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 4
+help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+help run
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: run
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+run help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: run
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 12
+--version -v
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=0
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 16
+version_value=1
+
+:blob stdout_contains 18
+version_present=1
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+version
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 17
+command0=version
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 9
+--version
+:blob stderr_contains 21
+Show help for command
+:blob stderr_contains 16
+Show app version
+
+:test help_command__version_flag__version_command__no_auto_help
+:command compile
+:blob executable 2
+cc
+:blob args 202
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_COMMAND -DOPTLY_GEN_VERSION_FLAG -DOPTLY_GEN_VERSION_COMMAND -DOPTLY_NO_AUTO_HELP generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 4
+help
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+command0=help
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 19
+help_target=<none>
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+help run
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+command0=help
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 16
+help_target=run
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+run help
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 13
+command0=run
+
+:blob stdout_contains 14
+command1=help
+
+:blob stdout_contains 16
+help_parent=run
+
+:blob stdout_contains 19
+help_target=<none>
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+--version
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 2
+-v
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+version
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 9
+--version
+:blob stderr_contains 21
+Show help for command
+:blob stderr_contains 16
+Show app version
+
+:test help_command__version_flag__version_command__no_auto_help__no_auto_version
+:command compile
+:blob executable 2
+cc
+:blob args 226
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_COMMAND -DOPTLY_GEN_VERSION_FLAG -DOPTLY_GEN_VERSION_COMMAND -DOPTLY_NO_AUTO_HELP -DOPTLY_NO_AUTO_VERSION generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 4
+help
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+command0=help
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 19
+help_target=<none>
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+help run
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+command0=help
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 16
+help_target=run
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+run help
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 13
+command0=run
+
+:blob stdout_contains 14
+command1=help
+
+:blob stdout_contains 16
+help_parent=run
+
+:blob stdout_contains 19
+help_target=<none>
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 12
+--version -v
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=0
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 16
+version_value=1
+
+:blob stdout_contains 18
+version_present=1
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+version
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 17
+command0=version
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 9
+--version
+:blob stderr_contains 21
+Show help for command
+:blob stderr_contains 16
+Show app version
+
+:test help_flag
+:command compile
+:blob executable 2
+cc
+:blob args 125
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_FLAG generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 6
+--help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 2
+-h
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 6
+--help
+
+:test help_flag__no_auto_version
+:command compile
+:blob executable 2
+cc
+:blob args 149
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_FLAG -DOPTLY_NO_AUTO_VERSION generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 6
+--help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 2
+-h
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 6
+--help
+
+:test help_flag__no_auto_help
+:command compile
+:blob executable 2
+cc
+:blob args 146
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_FLAG -DOPTLY_NO_AUTO_HELP generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+--help -h
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=0
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 13
+help_value=1
+
+:blob stdout_contains 15
+help_present=1
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 6
+--help
+
+:test help_flag__no_auto_help__no_auto_version
+:command compile
+:blob executable 2
+cc
+:blob args 170
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_FLAG -DOPTLY_NO_AUTO_HELP -DOPTLY_NO_AUTO_VERSION generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+--help -h
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=0
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 13
+help_value=1
+
+:blob stdout_contains 15
+help_present=1
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 6
+--help
+
+:test help_flag__version_command
+:command compile
+:blob executable 2
+cc
+:blob args 153
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_FLAG -DOPTLY_GEN_VERSION_COMMAND generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 6
+--help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 2
+-h
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+version
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 6
+--help
+:blob stderr_contains 16
+Show app version
+
+:test help_flag__version_command__no_auto_version
+:command compile
+:blob executable 2
+cc
+:blob args 177
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_FLAG -DOPTLY_GEN_VERSION_COMMAND -DOPTLY_NO_AUTO_VERSION generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 6
+--help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 2
+-h
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+version
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 17
+command0=version
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 6
+--help
+:blob stderr_contains 16
+Show app version
+
+:test help_flag__version_command__no_auto_help
+:command compile
+:blob executable 2
+cc
+:blob args 174
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_FLAG -DOPTLY_GEN_VERSION_COMMAND -DOPTLY_NO_AUTO_HELP generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+--help -h
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=0
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 13
+help_value=1
+
+:blob stdout_contains 15
+help_present=1
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+version
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 6
+--help
+:blob stderr_contains 16
+Show app version
+
+:test help_flag__version_command__no_auto_help__no_auto_version
+:command compile
+:blob executable 2
+cc
+:blob args 198
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_FLAG -DOPTLY_GEN_VERSION_COMMAND -DOPTLY_NO_AUTO_HELP -DOPTLY_NO_AUTO_VERSION generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+--help -h
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=0
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 13
+help_value=1
+
+:blob stdout_contains 15
+help_present=1
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+version
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 17
+command0=version
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 6
+--help
+:blob stderr_contains 16
+Show app version
+
+:test help_flag__version_flag
+:command compile
+:blob executable 2
+cc
+:blob args 150
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_FLAG -DOPTLY_GEN_VERSION_FLAG generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 6
+--help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 2
+-h
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+--version
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 2
+-v
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 6
+--help
+:blob stderr_contains 9
+--version
+
+:test help_flag__version_flag__no_auto_version
+:command compile
+:blob executable 2
+cc
+:blob args 174
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_FLAG -DOPTLY_GEN_VERSION_FLAG -DOPTLY_NO_AUTO_VERSION generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 6
+--help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 2
+-h
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 12
+--version -v
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=0
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 16
+version_value=1
+
+:blob stdout_contains 18
+version_present=1
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 6
+--help
+:blob stderr_contains 9
+--version
+
+:test help_flag__version_flag__no_auto_help
+:command compile
+:blob executable 2
+cc
+:blob args 171
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_FLAG -DOPTLY_GEN_VERSION_FLAG -DOPTLY_NO_AUTO_HELP generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+--help -h
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=0
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 13
+help_value=1
+
+:blob stdout_contains 15
+help_present=1
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+--version
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 2
+-v
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 6
+--help
+:blob stderr_contains 9
+--version
+
+:test help_flag__version_flag__no_auto_help__no_auto_version
+:command compile
+:blob executable 2
+cc
+:blob args 195
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_FLAG -DOPTLY_GEN_VERSION_FLAG -DOPTLY_NO_AUTO_HELP -DOPTLY_NO_AUTO_VERSION generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+--help -h
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=0
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 13
+help_value=1
+
+:blob stdout_contains 15
+help_present=1
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 12
+--version -v
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=0
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 16
+version_value=1
+
+:blob stdout_contains 18
+version_present=1
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 22
+--help -h --version -v
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=0
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 13
+help_value=1
+
+:blob stdout_contains 15
+help_present=1
+
+:blob stdout_contains 16
+version_value=1
+
+:blob stdout_contains 18
+version_present=1
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 3
+-hv
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 13
+help_value=1
+
+:blob stdout_contains 15
+help_present=1
+
+:blob stdout_contains 16
+version_value=1
+
+:blob stdout_contains 18
+version_present=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 6
+--help
+:blob stderr_contains 9
+--version
+
+:test help_flag__version_flag__version_command
+:command compile
+:blob executable 2
+cc
+:blob args 178
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_FLAG -DOPTLY_GEN_VERSION_FLAG -DOPTLY_GEN_VERSION_COMMAND generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 6
+--help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 2
+-h
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+--version
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 2
+-v
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+version
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 6
+--help
+:blob stderr_contains 9
+--version
+:blob stderr_contains 16
+Show app version
+
+:test help_flag__version_flag__version_command__no_auto_version
+:command compile
+:blob executable 2
+cc
+:blob args 202
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_FLAG -DOPTLY_GEN_VERSION_FLAG -DOPTLY_GEN_VERSION_COMMAND -DOPTLY_NO_AUTO_VERSION generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 6
+--help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 2
+-h
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 12
+--version -v
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=0
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 16
+version_value=1
+
+:blob stdout_contains 18
+version_present=1
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+version
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 17
+command0=version
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 6
+--help
+:blob stderr_contains 9
+--version
+:blob stderr_contains 16
+Show app version
+
+:test help_flag__version_flag__version_command__no_auto_help
+:command compile
+:blob executable 2
+cc
+:blob args 199
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_FLAG -DOPTLY_GEN_VERSION_FLAG -DOPTLY_GEN_VERSION_COMMAND -DOPTLY_NO_AUTO_HELP generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+--help -h
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=0
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 13
+help_value=1
+
+:blob stdout_contains 15
+help_present=1
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+--version
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 2
+-v
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+version
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 6
+--help
+:blob stderr_contains 9
+--version
+:blob stderr_contains 16
+Show app version
+
+:test help_flag__version_flag__version_command__no_auto_help__no_auto_version
+:command compile
+:blob executable 2
+cc
+:blob args 223
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_FLAG -DOPTLY_GEN_VERSION_FLAG -DOPTLY_GEN_VERSION_COMMAND -DOPTLY_NO_AUTO_HELP -DOPTLY_NO_AUTO_VERSION generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+--help -h
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=0
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 13
+help_value=1
+
+:blob stdout_contains 15
+help_present=1
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 12
+--version -v
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=0
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 16
+version_value=1
+
+:blob stdout_contains 18
+version_present=1
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+version
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 17
+command0=version
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 22
+--help -h --version -v
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=0
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 13
+help_value=1
+
+:blob stdout_contains 15
+help_present=1
+
+:blob stdout_contains 16
+version_value=1
+
+:blob stdout_contains 18
+version_present=1
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 3
+-hv
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 13
+help_value=1
+
+:blob stdout_contains 15
+help_present=1
+
+:blob stdout_contains 16
+version_value=1
+
+:blob stdout_contains 18
+version_present=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 6
+--help
+:blob stderr_contains 9
+--version
+:blob stderr_contains 16
+Show app version
+
+:test help_flag__help_command
+:command compile
+:blob executable 2
+cc
+:blob args 150
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_FLAG -DOPTLY_GEN_HELP_COMMAND generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 6
+--help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 2
+-h
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 4
+help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+help run
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: run
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+run help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: run
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 6
+--help
+:blob stderr_contains 21
+Show help for command
+
+:test help_flag__help_command__no_auto_version
+:command compile
+:blob executable 2
+cc
+:blob args 174
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_FLAG -DOPTLY_GEN_HELP_COMMAND -DOPTLY_NO_AUTO_VERSION generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 6
+--help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 2
+-h
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 4
+help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+help run
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: run
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+run help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: run
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 6
+--help
+:blob stderr_contains 21
+Show help for command
+
+:test help_flag__help_command__no_auto_help
+:command compile
+:blob executable 2
+cc
+:blob args 171
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_FLAG -DOPTLY_GEN_HELP_COMMAND -DOPTLY_NO_AUTO_HELP generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+--help -h
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=0
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 13
+help_value=1
+
+:blob stdout_contains 15
+help_present=1
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 4
+help
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+command0=help
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 19
+help_target=<none>
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+help run
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+command0=help
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 16
+help_target=run
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+run help
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 13
+command0=run
+
+:blob stdout_contains 14
+command1=help
+
+:blob stdout_contains 16
+help_parent=run
+
+:blob stdout_contains 19
+help_target=<none>
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 6
+--help
+:blob stderr_contains 21
+Show help for command
+
+:test help_flag__help_command__no_auto_help__no_auto_version
+:command compile
+:blob executable 2
+cc
+:blob args 195
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_FLAG -DOPTLY_GEN_HELP_COMMAND -DOPTLY_NO_AUTO_HELP -DOPTLY_NO_AUTO_VERSION generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+--help -h
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=0
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 13
+help_value=1
+
+:blob stdout_contains 15
+help_present=1
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 4
+help
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+command0=help
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 19
+help_target=<none>
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+help run
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+command0=help
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 16
+help_target=run
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+run help
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 13
+command0=run
+
+:blob stdout_contains 14
+command1=help
+
+:blob stdout_contains 16
+help_parent=run
+
+:blob stdout_contains 19
+help_target=<none>
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 6
+--help
+:blob stderr_contains 21
+Show help for command
+
+:test help_flag__help_command__version_command
+:command compile
+:blob executable 2
+cc
+:blob args 178
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_FLAG -DOPTLY_GEN_HELP_COMMAND -DOPTLY_GEN_VERSION_COMMAND generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 6
+--help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 2
+-h
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 4
+help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+help run
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: run
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+run help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: run
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+version
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 6
+--help
+:blob stderr_contains 21
+Show help for command
+:blob stderr_contains 16
+Show app version
+
+:test help_flag__help_command__version_command__no_auto_version
+:command compile
+:blob executable 2
+cc
+:blob args 202
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_FLAG -DOPTLY_GEN_HELP_COMMAND -DOPTLY_GEN_VERSION_COMMAND -DOPTLY_NO_AUTO_VERSION generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 6
+--help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 2
+-h
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 4
+help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+help run
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: run
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+run help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: run
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+version
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 17
+command0=version
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 6
+--help
+:blob stderr_contains 21
+Show help for command
+:blob stderr_contains 16
+Show app version
+
+:test help_flag__help_command__version_command__no_auto_help
+:command compile
+:blob executable 2
+cc
+:blob args 199
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_FLAG -DOPTLY_GEN_HELP_COMMAND -DOPTLY_GEN_VERSION_COMMAND -DOPTLY_NO_AUTO_HELP generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+--help -h
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=0
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 13
+help_value=1
+
+:blob stdout_contains 15
+help_present=1
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 4
+help
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+command0=help
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 19
+help_target=<none>
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+help run
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+command0=help
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 16
+help_target=run
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+run help
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 13
+command0=run
+
+:blob stdout_contains 14
+command1=help
+
+:blob stdout_contains 16
+help_parent=run
+
+:blob stdout_contains 19
+help_target=<none>
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+version
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 6
+--help
+:blob stderr_contains 21
+Show help for command
+:blob stderr_contains 16
+Show app version
+
+:test help_flag__help_command__version_command__no_auto_help__no_auto_version
+:command compile
+:blob executable 2
+cc
+:blob args 223
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_FLAG -DOPTLY_GEN_HELP_COMMAND -DOPTLY_GEN_VERSION_COMMAND -DOPTLY_NO_AUTO_HELP -DOPTLY_NO_AUTO_VERSION generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+--help -h
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=0
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 13
+help_value=1
+
+:blob stdout_contains 15
+help_present=1
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 4
+help
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+command0=help
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 19
+help_target=<none>
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+help run
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+command0=help
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 16
+help_target=run
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+run help
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 13
+command0=run
+
+:blob stdout_contains 14
+command1=help
+
+:blob stdout_contains 16
+help_parent=run
+
+:blob stdout_contains 19
+help_target=<none>
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+version
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 17
+command0=version
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 6
+--help
+:blob stderr_contains 21
+Show help for command
+:blob stderr_contains 16
+Show app version
+
+:test help_flag__help_command__version_flag
+:command compile
+:blob executable 2
+cc
+:blob args 175
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_FLAG -DOPTLY_GEN_HELP_COMMAND -DOPTLY_GEN_VERSION_FLAG generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 6
+--help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 2
+-h
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 4
+help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+help run
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: run
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+run help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: run
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+--version
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 2
+-v
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 6
+--help
+:blob stderr_contains 9
+--version
+:blob stderr_contains 21
+Show help for command
+
+:test help_flag__help_command__version_flag__no_auto_version
+:command compile
+:blob executable 2
+cc
+:blob args 199
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_FLAG -DOPTLY_GEN_HELP_COMMAND -DOPTLY_GEN_VERSION_FLAG -DOPTLY_NO_AUTO_VERSION generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 6
+--help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 2
+-h
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 4
+help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+help run
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: run
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+run help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: run
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 12
+--version -v
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=0
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 16
+version_value=1
+
+:blob stdout_contains 18
+version_present=1
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 6
+--help
+:blob stderr_contains 9
+--version
+:blob stderr_contains 21
+Show help for command
+
+:test help_flag__help_command__version_flag__no_auto_help
+:command compile
+:blob executable 2
+cc
+:blob args 196
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_FLAG -DOPTLY_GEN_HELP_COMMAND -DOPTLY_GEN_VERSION_FLAG -DOPTLY_NO_AUTO_HELP generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+--help -h
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=0
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 13
+help_value=1
+
+:blob stdout_contains 15
+help_present=1
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 4
+help
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+command0=help
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 19
+help_target=<none>
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+help run
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+command0=help
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 16
+help_target=run
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+run help
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 13
+command0=run
+
+:blob stdout_contains 14
+command1=help
+
+:blob stdout_contains 16
+help_parent=run
+
+:blob stdout_contains 19
+help_target=<none>
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+--version
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 2
+-v
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 6
+--help
+:blob stderr_contains 9
+--version
+:blob stderr_contains 21
+Show help for command
+
+:test help_flag__help_command__version_flag__no_auto_help__no_auto_version
+:command compile
+:blob executable 2
+cc
+:blob args 220
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_FLAG -DOPTLY_GEN_HELP_COMMAND -DOPTLY_GEN_VERSION_FLAG -DOPTLY_NO_AUTO_HELP -DOPTLY_NO_AUTO_VERSION generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+--help -h
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=0
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 13
+help_value=1
+
+:blob stdout_contains 15
+help_present=1
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 4
+help
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+command0=help
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 19
+help_target=<none>
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+help run
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+command0=help
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 16
+help_target=run
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+run help
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 13
+command0=run
+
+:blob stdout_contains 14
+command1=help
+
+:blob stdout_contains 16
+help_parent=run
+
+:blob stdout_contains 19
+help_target=<none>
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 12
+--version -v
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=0
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 16
+version_value=1
+
+:blob stdout_contains 18
+version_present=1
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 22
+--help -h --version -v
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=0
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 13
+help_value=1
+
+:blob stdout_contains 15
+help_present=1
+
+:blob stdout_contains 16
+version_value=1
+
+:blob stdout_contains 18
+version_present=1
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 3
+-hv
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 13
+help_value=1
+
+:blob stdout_contains 15
+help_present=1
+
+:blob stdout_contains 16
+version_value=1
+
+:blob stdout_contains 18
+version_present=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 6
+--help
+:blob stderr_contains 9
+--version
+:blob stderr_contains 21
+Show help for command
+
+:test help_flag__help_command__version_flag__version_command
+:command compile
+:blob executable 2
+cc
+:blob args 203
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_FLAG -DOPTLY_GEN_HELP_COMMAND -DOPTLY_GEN_VERSION_FLAG -DOPTLY_GEN_VERSION_COMMAND generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 6
+--help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 2
+-h
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 4
+help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+help run
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: run
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+run help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: run
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+--version
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 2
+-v
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+version
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 6
+--help
+:blob stderr_contains 9
+--version
+:blob stderr_contains 21
+Show help for command
+:blob stderr_contains 16
+Show app version
+
+:test help_flag__help_command__version_flag__version_command__no_auto_version
+:command compile
+:blob executable 2
+cc
+:blob args 227
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_FLAG -DOPTLY_GEN_HELP_COMMAND -DOPTLY_GEN_VERSION_FLAG -DOPTLY_GEN_VERSION_COMMAND -DOPTLY_NO_AUTO_VERSION generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 6
+--help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 2
+-h
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 4
+help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: app
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+help run
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: run
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+run help
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+Usage: run
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 12
+--version -v
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=0
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 16
+version_value=1
+
+:blob stdout_contains 18
+version_present=1
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+version
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 17
+command0=version
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 6
+--help
+:blob stderr_contains 9
+--version
+:blob stderr_contains 21
+Show help for command
+:blob stderr_contains 16
+Show app version
+
+:test help_flag__help_command__version_flag__version_command__no_auto_help
+:command compile
+:blob executable 2
+cc
+:blob args 224
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_FLAG -DOPTLY_GEN_HELP_COMMAND -DOPTLY_GEN_VERSION_FLAG -DOPTLY_GEN_VERSION_COMMAND -DOPTLY_NO_AUTO_HELP generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+--help -h
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=0
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 13
+help_value=1
+
+:blob stdout_contains 15
+help_present=1
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 4
+help
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+command0=help
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 19
+help_target=<none>
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+help run
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+command0=help
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 16
+help_target=run
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+run help
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 13
+command0=run
+
+:blob stdout_contains 14
+command1=help
+
+:blob stdout_contains 16
+help_parent=run
+
+:blob stdout_contains 19
+help_target=<none>
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+--version
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 2
+-v
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+version
+:int return 0
+:blob stdout 0
+
+:blob stderr_contains 10
+app: 1.2.3
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 6
+--help
+:blob stderr_contains 9
+--version
+:blob stderr_contains 21
+Show help for command
+:blob stderr_contains 16
+Show app version
+
+:test help_flag__help_command__version_flag__version_command__no_auto_help__no_auto_version
+:command compile
+:blob executable 2
+cc
+:blob args 248
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_FLAG -DOPTLY_GEN_HELP_COMMAND -DOPTLY_GEN_VERSION_FLAG -DOPTLY_GEN_VERSION_COMMAND -DOPTLY_NO_AUTO_HELP -DOPTLY_NO_AUTO_VERSION generated_options.c -o .side_effects/generated_options
+:int return 0
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+input.txt
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 9
+--help -h
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=0
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 13
+help_value=1
+
+:blob stdout_contains 15
+help_present=1
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 4
+help
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+command0=help
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 19
+help_target=<none>
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+help run
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+command0=help
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 16
+help_target=run
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 8
+run help
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 13
+command0=run
+
+:blob stdout_contains 14
+command1=help
+
+:blob stdout_contains 16
+help_parent=run
+
+:blob stdout_contains 19
+help_target=<none>
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 12
+--version -v
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=0
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 16
+version_value=1
+
+:blob stdout_contains 18
+version_present=1
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+version
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 17
+command0=version
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 22
+--help -h --version -v
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 14
+input_count=0
+
+:blob stdout_contains 9
+errors=0
+
+:blob stdout_contains 13
+help_value=1
+
+:blob stdout_contains 15
+help_present=1
+
+:blob stdout_contains 16
+version_value=1
+
+:blob stdout_contains 18
+version_present=1
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 3
+-hv
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stdout_contains 13
+help_value=1
+
+:blob stdout_contains 15
+help_present=1
+
+:blob stdout_contains 16
+version_value=1
+
+:blob stdout_contains 18
+version_present=1
+
+:blob stdout_contains 9
+errors=0
+
+:command run
+:blob executable 31
+.side_effects/generated_options
+:blob args 7
+__usage
+:int return 0
+:blob stdout_contains 9
+returned
+
+:blob stderr_contains 10
+Usage: app
+:blob stderr_contains 6
+--help
+:blob stderr_contains 9
+--version
+:blob stderr_contains 21
+Show help for command
+:blob stderr_contains 16
+Show app version
+

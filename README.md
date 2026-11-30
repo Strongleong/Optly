@@ -229,24 +229,32 @@ optly_parse_args(argc, argv, &cmd, "1.0.0");
 
 ## Configuration
 
-Define these before including optly:
+Define these before including `optly.h`:
 
-| Macro                      | Default             | Effect                                                 |
-| -----                      | -------             | ------                                                 |
-| `OPTLY_USAGE_ON_ERROR`     | off                 | Automatically call `optly_uage()` on erros before exit |
-| `OPTLY_NO_EXIT`            | off                 | Never call `exit()`; return the errors instead         |
-| `OPTLY_MAX_POSITIONALS`    | 64                  | Values one positional can hold                         |
-| `OPTLY_MAX_ERRORS`         | 32                  | Errors collected before further ones are dropped       |
-| `OPTLY_FLAG_BUFFER_LENGTH` | 256                 | Buffer used while formatting help output               |
-| `OPTLY_LOG`                | `fprintf` to stderr | Where optly's own messages go                          |
-| `OPTLY_HELP_SHORT_FLAG`    | `"-h"`              | Short flag for generated help                          |
-| `OPTLY_VERSION_SHORT_FLAG` | `"-v"`              | Short flag for generated version                       |
-| `OPTLYDEF`                 | empty               | Linkage of the public functions                        |
+| Macro                       | Default             | Effect                                                    |
+| --------------------------- | ------------------- | --------------------------------------------------------- |
+| `OPTLY_IMPLEMENTATION`      | undefined           | Include function definitions in this translation unit     |
+| `OPTLY_GEN_HELP_FLAG`       | off                 | Generate the `--help` flag                                |
+| `OPTLY_GEN_HELP_COMMAND`    | off                 | Generate the `help` command                               |
+| `OPTLY_GEN_VERSION_FLAG`    | off                 | Generate the `--version` flag                             |
+| `OPTLY_GEN_VERSION_COMMAND` | off                 | Generate the `version` command                            |
+| `OPTLY_NO_AUTO_HELP`        | off                 | Do not automatically handle generated help options        |
+| `OPTLY_NO_AUTO_VERSION`     | off                 | Do not automatically handle generated version options     |
+| `OPTLY_HELP_SHORT_FLAG`     | `"-h"`              | Short flag for generated help                             |
+| `OPTLY_VERSION_SHORT_FLAG`  | `"-v"`              | Short flag for generated version                          |
+| `OPTLY_USAGE_ON_ERROR`      | off                 | Automatically call `optly_usage()` on errors before exit  |
+| `OPTLY_NO_EXIT`             | off                 | Do not call `exit()` on parsing errors                    |
+| `OPTLY_MAX_POSITIONALS`     | 64                  | Maximum values one positional argument can hold           |
+| `OPTLY_MAX_ERRORS`          | 32                  | Maximum errors collected before further ones are dropped  |
+| `OPTLY_FLAG_BUFFER_LENGTH`  | 256                 | Buffer used while formatting help output                  |
+| `OPTLY_LOG`                 | `fprintf` to stderr | Where Optly's own messages go                             |
+| `OPTLYDEF`                  | empty               | Linkage of the public functions                           |
 
 ## C only
 
-Optly is a C library. It is not tested as C++ and does not try to compile as
-C++ -- use argparse, CLI11 or cxxopts there.
+Optly targets C99. It is not intended or tested for use as C++.
+For C++, consider a dedicated argument-parsing library such as
+CLI11 or cxxopts.
 
 ## Building
 

@@ -2,8 +2,8 @@
 // Usage has to advertise the same forms the parser accepts.
 #define OPTLY_GEN_HELP_FLAG
 #define OPTLY_GEN_VERSION_FLAG
-#define OPTLY_HELP_SHORT_FLAG    "-?"
-#define OPTLY_VERSION_SHORT_FLAG "-V"
+#define OPTLY_HELP_SHORT_FLAG    '?'
+#define OPTLY_VERSION_SHORT_FLAG 'V'
 #define OPTLY_IMPLEMENTATION
 #include "optly.h"
 

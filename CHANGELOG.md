@@ -2,6 +2,32 @@
 
 ## Upcoming
 
+### Added
+
+- `OPTLY_NO_AUTO_HELP` and `OPTLY_NO_AUTO_VERSION`. When defined, generated
+  help/version flags and commands are parsed normally instead of being handled
+  automatically. This allows applications to implement their own help and
+  version handling.
+- Generated help commands now accept an optional command name, allowing help
+  output for specific commands and subcommands.
+- Tests covering all combinations of generated help/version flags and commands
+  with automatic handling enabled or disabled.
+
+### Changed
+
+- `optly_get_flag()` now accepts an `OptlyCommand` pointer as its first
+  argument, allowing flags to be looked up in the scope of a specific command.
+- `optly_parse_args()` now accepts the version string only when automatic
+  version handling is enabled. When `OPTLY_NO_AUTO_VERSION` is defined, the
+  version argument is no longer required.
+
+### Breaking
+
+- `optly_get_flag()` now requires an `OptlyCommand` pointer as its first
+  argument. Existing calls must be updated.
+- The `optly_parse_args()` signature depends on the version-handling
+  configuration. Update existing calls accordingly.
+
 ## v2.6.2
 
 ### Fixed

@@ -39,7 +39,7 @@
  * places for project-specific targets, commands and build steps.
  *
  * Run ./build --help for available options.
- * Run ./build tests to execute the .tspec test suite.
+ * Run ./build test to execute the .tspec test suite.
  *
  * License: MIT or public domain, at your choice.
  */
@@ -87,17 +87,22 @@
 #define BUILD_MAX_ARGS    256
 #define BUILD_MAX_TARGETS 256
 
-#define BUILD_DEFAULT_CC     "clang"
-#define BUILD_DEFAULT_CXX    "clang++"
-#define BUILD_DEFAULT_OUTDIR "out"
-#define BUILD_DEFAULT_TSPEC  "strum"
-#define BUILD_C_STANDARD     "c99"
-#define BUILD_CPP_STANDARD   "c++11"
+#define BUILD_DEFAULT_CC             "clang"
+#define BUILD_DEFAULT_CXX            "clang++"
+#define BUILD_DEFAULT_OUTDIR         "out"
+#define BUILD_DEFAULT_TSPEC_RUNNER   "strum"
+#define BUILD_GCC_CLANG_C_STANDARD   "c99"
+#define BUILD_GCC_CLANG_CPP_STANDARD "c++11"
 
-static const char *const build_common_flags[]  = {"-Wall", "-Wextra", NULL};
-static const char *const build_release_flags[] = {"-O3", NULL};
-static const char *const build_debug_flags[]   = {"-O0", "-g3", NULL};
-static const char *const build_include_flags[] = {"-I.", "-I./libs", NULL};
+static const char *const build_gcc_clang_common_flags[]  = {"-Wall", "-Wextra", NULL};
+static const char *const build_gcc_clang_release_flags[] = {"-O3", NULL};
+static const char *const build_gcc_clang_debug_flags[]   = {"-O0", "-g3", NULL};
+static const char *const build_gcc_clang_include_flags[] = {"-I.", "-I./libs", NULL};
+
+static const char *const build_msvc_common_flags[]  = {"/nologo", "/W4", NULL};
+static const char *const build_msvc_release_flags[] = {"/O2", NULL};
+static const char *const build_msvc_debug_flags[]   = {"/Od", "/Zi", NULL};
+static const char *const build_msvc_include_flags[] = {"/I.", "/I./libs", NULL};
 
 typedef enum BuildLogLevel {
   BUILD_LOG_TRACE,
@@ -110,7 +115,7 @@ typedef enum BuildLogLevel {
 } BuildLogLevel;
 
 // CHANGEME: Colors of logging levels
-//
+
 static const char *const build_log_levels[] = {
   "\x1b[90;20mTRACE\x1b[0m",
   "\x1b[90;20mDEBUG\x1b[0m",
@@ -604,18 +609,18 @@ static void optly_flag_set_value(OptlyFlag *flag, char *value, OptlyErrors *errs
   char *end = "";
 
   switch (flag->type) {
-    case OPTLY_TYPE_CHAR:   flag->value.as_char   = *value; break;
+    case OPTLY_TYPE_CHAR:   flag->value.as_char = *value; break;
     case OPTLY_TYPE_STRING: flag->value.as_string = value; break;
-    case OPTLY_TYPE_INT8:   flag->value.as_int8   = (int8_t)   strtoll(value,  &end,  10); break;
-    case OPTLY_TYPE_INT16:  flag->value.as_int16  = (int16_t)  strtoll(value,  &end,  10); break;
-    case OPTLY_TYPE_INT32:  flag->value.as_int32  = (int32_t)  strtoll(value,  &end,  10); break;
-    case OPTLY_TYPE_INT64:  flag->value.as_int64  = (int64_t)  strtoll(value,  &end,  10); break;
-    case OPTLY_TYPE_UINT8:  flag->value.as_uint8  = (uint8_t)  strtoull(value, &end,  10); break;
-    case OPTLY_TYPE_UINT16: flag->value.as_uint16 = (uint16_t) strtoull(value, &end,  10); break;
-    case OPTLY_TYPE_UINT32: flag->value.as_uint32 = (uint32_t) strtoull(value, &end,  10); break;
-    case OPTLY_TYPE_UINT64: flag->value.as_uint64 = (uint64_t) strtoull(value, &end,  10); break;
-    case OPTLY_TYPE_FLOAT:  flag->value.as_float  = (float)    strtof(value,   &end); break;
-    case OPTLY_TYPE_DOUBLE: flag->value.as_double = (double)   strtod(value,   &end); break;
+    case OPTLY_TYPE_INT8:   flag->value.as_int8 = (int8_t)strtoll(value, &end, 10); break;
+    case OPTLY_TYPE_INT16:  flag->value.as_int16 = (int16_t)strtoll(value, &end, 10); break;
+    case OPTLY_TYPE_INT32:  flag->value.as_int32 = (int32_t)strtoll(value, &end, 10); break;
+    case OPTLY_TYPE_INT64:  flag->value.as_int64 = (int64_t)strtoll(value, &end, 10); break;
+    case OPTLY_TYPE_UINT8:  flag->value.as_uint8 = (uint8_t)strtoull(value, &end, 10); break;
+    case OPTLY_TYPE_UINT16: flag->value.as_uint16 = (uint16_t)strtoull(value, &end, 10); break;
+    case OPTLY_TYPE_UINT32: flag->value.as_uint32 = (uint32_t)strtoull(value, &end, 10); break;
+    case OPTLY_TYPE_UINT64: flag->value.as_uint64 = (uint64_t)strtoull(value, &end, 10); break;
+    case OPTLY_TYPE_FLOAT:  flag->value.as_float = (float)strtof(value, &end); break;
+    case OPTLY_TYPE_DOUBLE: flag->value.as_double = (double)strtod(value, &end); break;
     case OPTLY_TYPE_BOOL:   flag->value.as_bool = true; break;
     case OPTLY_TYPE_ENUM:   {
       char **vals  = flag->value.as_enum;
@@ -1288,9 +1293,9 @@ static bool copy_file_mtime(const char *source, const char *destination) {
   }
 
 #if defined(__APPLE__)
-  times[0].tv_sec = st.st_atime;
+  times[0].tv_sec  = st.st_atime;
   times[0].tv_nsec = st.st_atimensec;
-  times[1].tv_sec = st.st_mtime;
+  times[1].tv_sec  = st.st_mtime;
   times[1].tv_nsec = st.st_mtimensec;
 #else
   times[0] = st.st_atim;
@@ -1492,6 +1497,81 @@ static bool command_add_many(BuildCommand *command, const char *const *args) {
   return true;
 }
 
+static bool compiler_uses_msvc_options(const char *compiler) {
+  const char *name = compiler;
+
+  for (const char *p = compiler; *p; p++) {
+    if (*p == '/' || *p == '\\') {
+      name = p + 1;
+    }
+  }
+
+  return strcmp(name, "cl") == 0 ||
+         strcmp(name, "cl.exe") == 0 ||
+         strcmp(name, "clang-cl") == 0 ||
+         strcmp(name, "clang-cl.exe") == 0;
+}
+
+static bool build_command_gcc_clang(BuildCommand *command, const char *compiler, BuildLanguage language, const BuildOptions *options, const char *output, const char *const sources[]) {
+  const char *standard_flag =
+    language == BUILD_CPP
+      ? "-std=" BUILD_GCC_CLANG_CPP_STANDARD
+      : "-std=" BUILD_GCC_CLANG_C_STANDARD;
+
+  if (
+    !command_add(command, compiler) ||
+    !command_add(command, standard_flag) ||
+    !command_add_many(command, build_gcc_clang_common_flags)
+  ) {
+    return false;
+  }
+
+  if (options->debug) {
+    if (!command_add_many(command, build_gcc_clang_debug_flags)) {
+      return false;
+    }
+
+    const char *sanitizer = debug_sanitizer(options->thread_sanitizer);
+
+    if (sanitizer != NULL && (!command_add(command, sanitizer) || !command_add(command, "-fno-omit-frame-pointer"))) {
+      return false;
+    }
+  } else if (!command_add_many(command, build_gcc_clang_release_flags)) {
+    return false;
+  }
+
+  return command_add_many(command, build_gcc_clang_include_flags) &&
+         command_add_many(command, sources) &&
+         command_add(command, "-o") &&
+         command_add(command, output);
+}
+
+static bool build_command_msvc(BuildCommand *command, const char *compiler, BuildLanguage language, const BuildOptions *options, const char *output, const char *const sources[]) {
+  const char *standard_flag = language == BUILD_CPP ? "/std:c++14" : "/std:c11";
+
+  const char *const *optimization_flags =
+    options->debug
+      ? build_msvc_debug_flags
+      : build_msvc_release_flags;
+
+  return command_add(command, compiler) &&
+         command_add(command, standard_flag) &&
+         command_add_many(command, build_msvc_common_flags) &&
+         command_add_many(command, optimization_flags) &&
+         command_add_many(command, build_msvc_include_flags) &&
+         command_add_many(command, sources) &&
+         command_add(command, "/Fe:") &&
+         command_add(command, output);
+}
+
+static bool build_command(BuildCommand *command, const char *compiler, BuildLanguage language, const BuildOptions *options, const char *output, const char *const sources[]) {
+  if (compiler_uses_msvc_options(compiler)) {
+    return build_command_msvc(command, compiler, language, options, output, sources);
+  }
+
+  return build_command_gcc_clang(command, compiler, language, options, output, sources);
+}
+
 static bool format_command(char *out, size_t cap, char *const argv[]) {
   size_t len = 0;
 
@@ -1663,8 +1743,6 @@ static bool compile_sources(const BuildOptions *options, const char *output_name
     return false;
   }
 
-  const char *standard_flag = language == BUILD_CPP ? "-std=" BUILD_CPP_STANDARD : "-std=" BUILD_C_STANDARD;
-
   char  flags_storage[BUILD_PATH_MAX];
   char *file_flags[BUILD_MAX_FLAGS];
   int   file_flag_count = 0;
@@ -1680,37 +1758,7 @@ static bool compile_sources(const BuildOptions *options, const char *output_name
   const char  *compiler = language == BUILD_CPP ? options->cxx : options->cc;
   BuildCommand command  = {0};
 
-  if (!command_add(&command, compiler) || !command_add(&command, standard_flag)) {
-    return false;
-  }
-
-  if (!command_add_many(&command, build_common_flags)) {
-    return false;
-  }
-
-  if (options->debug) {
-    if (!command_add_many(&command, build_debug_flags)) {
-      return false;
-    }
-
-    const char *sanitizer = debug_sanitizer(options->thread_sanitizer);
-
-    if (sanitizer != NULL) {
-      if (!command_add(&command, sanitizer) || !command_add(&command, "-fno-omit-frame-pointer")) {
-        return false;
-      }
-    }
-  } else {
-    if (!command_add_many(&command, build_release_flags)) {
-      return false;
-    }
-  }
-
-  if (!command_add_many(&command, build_include_flags) || !command_add_many(&command, sources)) {
-    return false;
-  }
-
-  if (!command_add(&command, "-o") || !command_add(&command, output)) {
+  if (!build_command(&command, compiler, language, options, output, sources)) {
     return false;
   }
 
@@ -2051,17 +2099,12 @@ static bool rebuild_if_needed(const char *compiler, int argc, char **argv, bool 
     return true;
   }
 
-  const char  *output  = self_rebuild_output(argv[0]);
-  BuildCommand command = {0};
+  const char  *output    = self_rebuild_output(argv[0]);
+  BuildOptions options   = {0};
+  BuildCommand command   = {0};
+  const char  *sources[] = {BUILD_SELF_SOURCE, NULL};
 
-  if (
-    !command_add(&command, compiler) ||
-    !command_add(&command, "-o") ||
-    !command_add(&command, output) ||
-    !command_add(&command, BUILD_SELF_SOURCE) ||
-    !command_add_many(&command, build_release_flags) ||
-    !command_add_many(&command, build_common_flags)
-  ) {
+  if (!build_command(&command, compiler, BUILD_C, &options, output, sources)) {
     return false;
   }
 
@@ -2096,10 +2139,10 @@ static OptlyCommand command = optly_command(
   ),
   .commands = optly_commands(
     optly_command(
-      "tests",
+      "test",
       .description = "Run the .tspec test suite",
       .flags       = optly_flags(
-        optly_flag_string("tspec-runner", .shortname = 't', .description = "Executable used to run .tspec files", .value.as_string = BUILD_DEFAULT_TSPEC)
+        optly_flag_string("tspec-runner", .shortname = 't', .description = "Executable used to run .tspec files", .value.as_string = BUILD_DEFAULT_TSPEC_RUNNER)
       ),
       .positionals = optly_positionals(
         optly_positional("target", .description = "Arguments passed through to the runner", .min = 0, .max = 0)
@@ -2144,7 +2187,7 @@ int main(int argc, char **argv) {
   OptlyCommand *subcommand = command.next_command;
 
   if (subcommand != NULL) {
-    if (optly_is_command(subcommand, "tests")) {
+    if (optly_is_command(subcommand, "test")) {
       return run_tests(&options, subcommand) ? 0 : 1;
     }
 
@@ -2173,7 +2216,7 @@ int main(int argc, char **argv) {
 
   // CHANGEME:  add root-level targets or pre-build step here.
 
-  if (!build_children(&options, "examples")) {
+  if (!build_children(&options, "examples", .suffix = NULL)) {
     goto failed;
   }
 

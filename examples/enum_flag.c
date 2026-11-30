@@ -26,7 +26,7 @@ int main(int argc, char **argv) {
   printf("level %s\n", optly_flag_value_enum(&cmd, "level"));
 
   // Or by hand.
-  const OptlyFlag *enumm = optly_get_flag(cmd.flags, "enum");
+  const OptlyFlag *enumm = optly_get_flag(&cmd, "enum");
   printf("enum %s", enumm->value.as_enum[0]);
 
   // Enum values are still intact and you can use them as you want
