@@ -71,6 +71,19 @@ jobs:
             exit 1
           fi
 
+      - name: Prepare release notes
+        run: |
+          awk -v heading="## ${GITHUB_REF_NAME}" '
+            $0 == heading { found=1; next }
+            found && /^## / { exit }
+            found { print }
+          ' CHANGELOG.md > release-notes.md
+
+          if ! grep -q '[^[:space:]]' release-notes.md; then
+            echo "::error::Could not extract changelog entry for ${GITHUB_REF_NAME}"
+            exit 1
+          fi
+
       # optly.h is the artifact. Shipping it as a release asset means a user
       # can pin a version without cloning or trusting a moving branch.
       - name: Package
@@ -81,11 +94,10 @@ jobs:
           sha256sum optly.h "optly-${GITHUB_REF_NAME}.tar.gz" > checksums.txt
 
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: |
             optly.h
             optly-${{ github.ref_name }}.tar.gz
             checksums.txt
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.GITHUB_TOKEN }}
