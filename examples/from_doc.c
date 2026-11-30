@@ -23,9 +23,9 @@ int main(int argc, char **argv) {
         // correct type some way
         {"threads", 't', "Worker threads", false, false, {.as_uint32 = 4}, OPTLY_TYPE_UINT32},
 
-        // Flag arrays should alwasy ends with NULL_FLAG. Try to not forget
+        // Flag arrays should alwasy ends with OPTLY_NULL_FLAG. Try to not forget
         // about it :)
-        NULL_FLAG,
+        OPTLY_NULL_FLAG,
       },
 
     // This is your commands. (git `commit`, docker `compose` `up`)
@@ -38,7 +38,7 @@ int main(int argc, char **argv) {
         "Runs server",
 
         // optly_flags macro deals with type castings and closing array with
-        // NULL_FLAG
+        // OPTLY_NULL_FLAG
         optly_flags(
 
           // This is *command* flag. `./app -p 8080 run` will not work,
