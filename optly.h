@@ -1,5 +1,5 @@
 /*
-  optly.h — v2.6.2
+  optly.h — v3.0.0
   Single-header command line argument parser for C.
 
   Features
@@ -263,9 +263,9 @@
 #endif  // OPTLYDEF
 
 // Versioning macros
-#define OPTLY_VERSION_MAJOR         2
-#define OPTLY_VERSION_MINOR         6
-#define OPTLY_VERSION_RELEASE       2
+#define OPTLY_VERSION_MAJOR         3
+#define OPTLY_VERSION_MINOR         0
+#define OPTLY_VERSION_RELEASE       0
 #define OPTLY_VERSION_NUMBER        (OPTLY_VERSION_MAJOR * 100 * 100 + OPTLY_VERSION_MINOR * 100 + OPTLY_VERSION_RELEASE)
 #define OPTLY_VERSION_FULL          OPTLY_VERSION_MAJOR.OPTLY_VERSION_MINOR.OPTLY_VERSION_RELEASE
 #define OPTLY_QUOTE(str)            #str
@@ -400,15 +400,6 @@ OPTLYDEF void        optly_error_print(const OptlyErrors *errs);
 #define OPTLY_NULL_FLAG       {.fullname = NULL, .shortname = 0, .value = {.as_int64 = 0}, .type = 0}
 #define OPTLY_NULL_COMMAND    {.name = NULL, .flags = NULL}
 #define OPTLY_NULL_POSITIONAL {.name = NULL}
-
-/**
- *  WARN: the unprefixed spellings are the original names and are kept so
- * existing code builds. They will be removed in v3
- * @deprecated
- */
-#define NULL_FLAG       OPTLY_NULL_FLAG
-#define NULL_COMMAND    OPTLY_NULL_COMMAND
-#define NULL_POSITIONAL OPTLY_NULL_POSITIONAL
 
 // NOTE: Forcing designated initializer for automatically zero-initializing missing fields
 #define optly_flag(name, ...)        \

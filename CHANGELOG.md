@@ -2,6 +2,8 @@
 
 ## Upcoming
 
+## v3.0.0
+
 ### Added
 
 - `OPTLY_NO_AUTO_HELP` and `OPTLY_NO_AUTO_VERSION`. When defined, generated
@@ -27,6 +29,8 @@
   argument. Existing calls must be updated.
 - The `optly_parse_args()` signature depends on the version-handling
   configuration. Update existing calls accordingly.
+- `NULL_FLAG`, `NULL_COMMAND` and `NULL_POSITIONAL` are removed as deprecated.
+  Use `OPTLY_NULL_FLAG`, `OPTLY_NULL_COMMAND` and `OPTLY_NULL_POSITIONAL` instead
 
 ## v2.6.2
 
