@@ -351,6 +351,9 @@ struct OptlyCommand {
   OptlyPositional *positionals;
 
   OptlyCommand *next_command;
+
+  OptlyCommand *help_target;
+  bool          version;
 };
 
 typedef enum OptlyErrorKind {
@@ -452,7 +455,7 @@ OPTLYDEF OptlyErrors optly_parse_args(int argc, char *argv[], OptlyCommand *main
 #endif
 
 OPTLYDEF bool             optly_is_command(OptlyCommand *command, const char *name);
-OPTLYDEF const OptlyFlag *optly_get_flag(const OptlyFlag *flags, const char *name);
+OPTLYDEF const OptlyFlag *optly_get_flag(const OptlyCommand *command, const char *name);
 OPTLYDEF OptlyPositional *optly_get_positional(OptlyCommand *command, const char *name);
 
 OPTLYDEF void optly_usage(OptlyCommand *command);
@@ -854,19 +857,19 @@ static void optly_flag_set_value(OptlyFlag *flag, char *value, OptlyErrors *errs
   char *end = "";
 
   switch (flag->type) {
-    case OPTLY_TYPE_CHAR:   flag->value.as_char   = *value; break;
+    case OPTLY_TYPE_CHAR:   flag->value.as_char = *value; break;
     case OPTLY_TYPE_STRING: flag->value.as_string = value; break;
-    case OPTLY_TYPE_INT8:   flag->value.as_int8   = (int8_t)   strtoll(value,  &end,  10); break;
-    case OPTLY_TYPE_INT16:  flag->value.as_int16  = (int16_t)  strtoll(value,  &end,  10); break;
-    case OPTLY_TYPE_INT32:  flag->value.as_int32  = (int32_t)  strtoll(value,  &end,  10); break;
-    case OPTLY_TYPE_INT64:  flag->value.as_int64  = (int64_t)  strtoll(value,  &end,  10); break;
-    case OPTLY_TYPE_UINT8:  flag->value.as_uint8  = (uint8_t)  strtoull(value, &end,  10); break;
-    case OPTLY_TYPE_UINT16: flag->value.as_uint16 = (uint16_t) strtoull(value, &end,  10); break;
-    case OPTLY_TYPE_UINT32: flag->value.as_uint32 = (uint32_t) strtoull(value, &end,  10); break;
-    case OPTLY_TYPE_UINT64: flag->value.as_uint64 = (uint64_t) strtoull(value, &end,  10); break;
-    case OPTLY_TYPE_FLOAT:  flag->value.as_float  = (float)    strtof(value,   &end); break;
-    case OPTLY_TYPE_DOUBLE: flag->value.as_double = (double)   strtod(value,   &end); break;
-    case OPTLY_TYPE_BOOL:   flag->value.as_bool   = true; break;
+    case OPTLY_TYPE_INT8:   flag->value.as_int8 = (int8_t)strtoll(value, &end, 10); break;
+    case OPTLY_TYPE_INT16:  flag->value.as_int16 = (int16_t)strtoll(value, &end, 10); break;
+    case OPTLY_TYPE_INT32:  flag->value.as_int32 = (int32_t)strtoll(value, &end, 10); break;
+    case OPTLY_TYPE_INT64:  flag->value.as_int64 = (int64_t)strtoll(value, &end, 10); break;
+    case OPTLY_TYPE_UINT8:  flag->value.as_uint8 = (uint8_t)strtoull(value, &end, 10); break;
+    case OPTLY_TYPE_UINT16: flag->value.as_uint16 = (uint16_t)strtoull(value, &end, 10); break;
+    case OPTLY_TYPE_UINT32: flag->value.as_uint32 = (uint32_t)strtoull(value, &end, 10); break;
+    case OPTLY_TYPE_UINT64: flag->value.as_uint64 = (uint64_t)strtoull(value, &end, 10); break;
+    case OPTLY_TYPE_FLOAT:  flag->value.as_float = (float)strtof(value, &end); break;
+    case OPTLY_TYPE_DOUBLE: flag->value.as_double = (double)strtod(value, &end); break;
+    case OPTLY_TYPE_BOOL:   flag->value.as_bool = true; break;
     case OPTLY_TYPE_ENUM:   {
       char **vals  = flag->value.as_enum;
       bool   valid = false;
@@ -1142,8 +1145,8 @@ OPTLYDEF bool optly_is_command(OptlyCommand *command, const char *name) {
   return command && strcmp(command->name, name) == 0;
 }
 
-const OptlyFlag *optly_get_flag(const OptlyFlag *flags, const char *name) {
-  for (const OptlyFlag *flag = flags; !optly_is_flag_null(flag); flag++) {
+const OptlyFlag *optly_get_flag(const OptlyCommand *command, const char *name) {
+  for (const OptlyFlag *flag = command->flags; !optly_is_flag_null(flag); flag++) {
     if (strcmp(flag->fullname, name) == 0) {
       return flag;
     }
@@ -1153,72 +1156,72 @@ const OptlyFlag *optly_get_flag(const OptlyFlag *flags, const char *name) {
 }
 
 OPTLYDEF bool optly_flag_value_bool(const OptlyCommand *command, const char *name) {
-  const OptlyFlag *flag = optly_get_flag(command->flags, name);
+  const OptlyFlag *flag = optly_get_flag(command, name);
   return flag ? flag->value.as_bool : false;
 }
 
 OPTLYDEF char optly_flag_value_char(const OptlyCommand *command, const char *name) {
-  const OptlyFlag *flag = optly_get_flag(command->flags, name);
+  const OptlyFlag *flag = optly_get_flag(command, name);
   return flag ? flag->value.as_char : '\0';
 }
 
 OPTLYDEF char *optly_flag_value_string(const OptlyCommand *command, const char *name) {
-  const OptlyFlag *flag = optly_get_flag(command->flags, name);
+  const OptlyFlag *flag = optly_get_flag(command, name);
   return flag ? flag->value.as_string : "";
 }
 
 OPTLYDEF int8_t optly_flag_value_int8(const OptlyCommand *command, const char *name) {
-  const OptlyFlag *flag = optly_get_flag(command->flags, name);
+  const OptlyFlag *flag = optly_get_flag(command, name);
   return flag ? flag->value.as_int8 : 0;
 }
 
 OPTLYDEF int16_t optly_flag_value_int16(const OptlyCommand *command, const char *name) {
-  const OptlyFlag *flag = optly_get_flag(command->flags, name);
+  const OptlyFlag *flag = optly_get_flag(command, name);
   return flag ? flag->value.as_int16 : 0;
 }
 
 OPTLYDEF int32_t optly_flag_value_int32(const OptlyCommand *command, const char *name) {
-  const OptlyFlag *flag = optly_get_flag(command->flags, name);
+  const OptlyFlag *flag = optly_get_flag(command, name);
   return flag ? flag->value.as_int32 : 0;
 }
 
 OPTLYDEF int64_t optly_flag_value_int64(const OptlyCommand *command, const char *name) {
-  const OptlyFlag *flag = optly_get_flag(command->flags, name);
+  const OptlyFlag *flag = optly_get_flag(command, name);
   return flag ? flag->value.as_int64 : 0;
 }
 
 OPTLYDEF uint8_t optly_flag_value_uint8(const OptlyCommand *command, const char *name) {
-  const OptlyFlag *flag = optly_get_flag(command->flags, name);
+  const OptlyFlag *flag = optly_get_flag(command, name);
   return flag ? flag->value.as_uint8 : 0;
 }
 
 OPTLYDEF uint16_t optly_flag_value_uint16(const OptlyCommand *command, const char *name) {
-  const OptlyFlag *flag = optly_get_flag(command->flags, name);
+  const OptlyFlag *flag = optly_get_flag(command, name);
   return flag ? flag->value.as_uint16 : 0;
 }
 
 OPTLYDEF uint32_t optly_flag_value_uint32(const OptlyCommand *command, const char *name) {
-  const OptlyFlag *flag = optly_get_flag(command->flags, name);
+  const OptlyFlag *flag = optly_get_flag(command, name);
   return flag ? flag->value.as_uint32 : 0;
 }
 
 OPTLYDEF uint64_t optly_flag_value_uint64(const OptlyCommand *command, const char *name) {
-  const OptlyFlag *flag = optly_get_flag(command->flags, name);
+  const OptlyFlag *flag = optly_get_flag(command, name);
   return flag ? flag->value.as_uint64 : 0;
 }
 
 OPTLYDEF float optly_flag_value_float(const OptlyCommand *command, const char *name) {
-  const OptlyFlag *flag = optly_get_flag(command->flags, name);
+  const OptlyFlag *flag = optly_get_flag(command, name);
   return flag ? flag->value.as_float : 0;
 }
 
 OPTLYDEF double optly_flag_value_double(const OptlyCommand *command, const char *name) {
-  const OptlyFlag *flag = optly_get_flag(command->flags, name);
+  const OptlyFlag *flag = optly_get_flag(command, name);
   return flag ? flag->value.as_double : 0;
 }
 
 OPTLYDEF char *optly_flag_value_enum(const OptlyCommand *command, const char *name) {
-  const OptlyFlag *flag = optly_get_flag(command->flags, name);
+  const OptlyFlag *flag = optly_get_flag(command, name);
   return flag ? flag->value.as_enum[0] : "";
 }
 
@@ -1349,10 +1352,10 @@ OPTLYDEF OptlyErrors optly_parse_args(int argc, char *argv[], OptlyCommand *main
 
 #ifndef OPTLY_NO_EXIT
   if (errs.count > 0) {
-    #ifdef OPTLY_USAGE_ON_ERROR
-      optly_usage(current_cmd);
-    #endif
-    exit(EXIT_FAILURE);
+#ifdef OPTLY_USAGE_ON_ERROR
+    optly_usage(current_cmd);
+#endif
+    exit(1);
   }
 #endif
 
