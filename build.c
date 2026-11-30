@@ -1237,12 +1237,12 @@ static int compare_file_times(const char *source, const char *binary) {
   }
 
 #if defined(__APPLE__)
-  if (source_stat.st_mtimespec.tv_sec != binary_stat.st_mtimespec.tv_sec) {
-    return source_stat.st_mtimespec.tv_sec > binary_stat.st_mtimespec.tv_sec ? 1 : -1;
+  if (source_stat.st_mtime != binary_stat.st_mtime) {
+    return source_stat.st_mtime > binary_stat.st_mtime ? 1 : -1;
   }
 
-  if (source_stat.st_mtimespec.tv_nsec != binary_stat.st_mtimespec.tv_nsec) {
-    return source_stat.st_mtimespec.tv_nsec > binary_stat.st_mtimespec.tv_nsec ? 1 : -1;
+  if (source_stat.st_mtimensec != binary_stat.st_mtimensec) {
+    return source_stat.st_mtimensec > binary_stat.st_mtimensec ? 1 : -1;
   }
 #else
   if (source_stat.st_mtim.tv_sec != binary_stat.st_mtim.tv_sec) {
@@ -1284,8 +1284,10 @@ static bool copy_file_mtime(const char *source, const char *destination) {
   }
 
 #if defined(__APPLE__)
-  times[0] = st.st_atimespec;
-  times[1] = st.st_mtimespec;
+  times[0].tv_sec = st.st_atime;
+  times[0].tv_nsec = st.st_atimensec;
+  times[1].tv_sec = st.st_mtime;
+  times[1].tv_nsec = st.st_mtimensec;
 #else
   times[0] = st.st_atim;
   times[1] = st.st_mtim;
@@ -2130,9 +2132,9 @@ int main(int argc, char **argv) {
   options.dry_run          = optly_flag_value_bool(&command, "dry-run");
   options.thread_sanitizer = optly_flag_value_bool(&command, "thread-sanitizer");
 
-  /* if (!rebuild_if_needed(options.cc, argc, argv, options.silent)) { */
-  /*   return 1; */
-  /* } */
+  if (!rebuild_if_needed(options.cc, argc, argv, options.silent)) {
+    return 1;
+  }
 
   OptlyCommand *subcommand = command.next_command;
 
