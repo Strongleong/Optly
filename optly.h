@@ -15,6 +15,10 @@
   * Positional arguments
   * Optional commands
   * Optional flags
+  * Generated help and version flags/commands
+  * Accumulated parsing errors
+  * Command-specific positional arguments
+  * Configurable error handling
   * No dynamic memory allocation
   * Portable C (C99)
 
@@ -108,7 +112,8 @@
         printf("Command: %s\n", cmd.next_command->next_command->name);
       }
 
-      OptlyPositional *address = optly_get_positional(&cmd, "address");
+      OptlyCommand *run = cmd.next_command;
+      OptlyPositional *address = run ? optly_get_positional(run, "address") : NULL;
 
       if (address && address->count == 1) {
         printf("Address: %s\n", address->values[0]);
@@ -180,17 +185,26 @@
 
   to generate version flag `--version | -v` and/or version command `version`.
 
-  If help/version command/flag would be found during parsing usage would be
-  automatically called and `exit(0)` is called.
+  When a generated help or version flag/command is encountered, Optly
+  automatically handles it and calls exit(0).
+
+  Define OPTLY_NO_AUTO_HELP and/or OPTLY_NO_AUTO_VERSION to disable
+  automatic handling of the corresponding feature. The generated
+  flags and commands are still available and are parsed normally,
+  allowing the application to handle them itself.
 
   Note that user defined flags with `-h`/`-v` would interfere with generated flags.
+  To escape this issue change shortname for help/version flags with:
+
+  #define OPTLY_HELP_SHORT_FLAG    '?'
+  #define OPTLY_VERSION_SHORT_FLAG 'V'
 
   Error and logging handling
   --------------
 
   This library always logs errors internally using OPTLY_LOG.
 
-  Instead of failing on first error, Optly now accumulates all errors during parsing.
+  Optly accumulates parsing errors and returns them in an OptlyErrors structure.
 
   `optly_parse_args()` returns an `OptlyErrors` struct:
 
@@ -227,8 +241,9 @@
   C only
   ------
 
-  Optly is a C library. It is not tested as C++ and does not try to compli as C++. User argparse,
-  CLI11 or cxxorts there.
+  Optly targets C99. It is not intended or tested for use as C++.
+  For C++, consider a dedicated argument-parsing library such as
+  CLI11 or cxxopts.
 
   License
   ------
