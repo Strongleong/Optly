@@ -1166,7 +1166,7 @@ static OptlyCommand *optly_parse_command(const char *name, OptlyCommand *command
   return cmd ? cmd : optly_find_command_in_list(name, commands);
 }
 
-#if defined(OPTLY_GEN_HELP_COMMAND) && defined(OPTLY_NO_AUTO_HELP)
+#if (defined(OPTLY_GEN_HELP_COMMAND) && defined(OPTLY_NO_AUTO_HELP)) || (defined(OPTLY_GEN_VERSION_COMMAND) && defined(OPTLY_NO_AUTO_VERSION))
 static bool optly_command_chain_has_builtin(const OptlyCommand *command, const char *name) {
   OptlyCommand *builtin = optly_find_builtin_command(name);
 
