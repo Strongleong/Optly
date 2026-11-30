@@ -39,7 +39,7 @@
  * places for project-specific targets, commands and build steps.
  *
  * Run ./build --help for available options.
- * Run ./build tests to execute the .tspec test suite.
+ * Run ./build test to execute the .tspec test suite.
  *
  * License: MIT or public domain, at your choice.
  */
@@ -2096,7 +2096,7 @@ static OptlyCommand command = optly_command(
   ),
   .commands = optly_commands(
     optly_command(
-      "tests",
+      "test",
       .description = "Run the .tspec test suite",
       .flags       = optly_flags(
         optly_flag_string("tspec-runner", .shortname = 't', .description = "Executable used to run .tspec files", .value.as_string = BUILD_DEFAULT_TSPEC)
@@ -2144,7 +2144,7 @@ int main(int argc, char **argv) {
   OptlyCommand *subcommand = command.next_command;
 
   if (subcommand != NULL) {
-    if (optly_is_command(subcommand, "tests")) {
+    if (optly_is_command(subcommand, "test")) {
       return run_tests(&options, subcommand) ? 0 : 1;
     }
 
