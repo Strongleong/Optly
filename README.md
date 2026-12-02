@@ -195,6 +195,10 @@ optly_usage(cmd.next_command);     // usage for the selected command
 ```
 
 
+When defining `OptlyCommand` you can add fields `.usage_pre` and/or `.usage_post`
+to add some additional info on help text.
+
+
 ## Help and version command/flag generation
 
 You can define
