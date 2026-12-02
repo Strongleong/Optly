@@ -1,3 +1,4 @@
+#define OPTLY_GEN_HELP_FLAG
 #define OPTLY_IMPLEMENTATION
 #include "optly.h"
 
@@ -61,15 +62,28 @@ int main(int argc, char **argv) {
           optly_command("check", NULL),
 
           // `./app run dump_config` subcommands
-          optly_command("dump_config",
+          optly_command(
+            "dump_config",
 
-                        // We skipped description, so we need to specify fileds now
-                        .flags = optly_flags(optly_flag_bool("color", 'c', "Show colors", .value.as_bool = false)))
+            // We skipped description, so we need to specify fileds now
+            .flags = optly_flags(optly_flag_bool("color", 'c', "Show colors", .value.as_bool = false)),
+
+            // Here we basically "moved" description below usage line.
+            // This can be helpful to tell some additional info that does not belong
+            // to any flag/command description
+            .usage_pre = "Dumps current config",
+
+            // Same as .usage_pre but at the bottom of help text
+            .usage_post = "Note: this command does nothing"
+          )
         ),
 
         // Positioanl arguments can be defined lilke this
         optly_positionals(optly_positional("address", "Address to listen on", .min = 0, .max = 1)),
       ),
+
+      // If commands array is defined manually you need to make sure that you end it with this
+      OPTLY_NULL_COMMAND
     }
   };
 

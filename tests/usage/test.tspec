@@ -9,10 +9,12 @@ cc
 :blob executable 19
 .side_effects/usage
 :int return 0
-:blob stderr 281
+:blob stderr 330
 Example application
 
 Usage: app [FLAGS] [files...] <COMMAND>
+
+Example pre-usage text
 
 COMMANDS
   run  Run server
@@ -25,4 +27,6 @@ FLAGS
   -t --threads <u32>    Worker threads (default: 4)
 
   -h --help             Show this message
+
+Example post-usage text
 

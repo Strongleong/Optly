@@ -191,7 +191,10 @@ int main(int argc, char *argv[]) {
           optly_positional("service", "Service name", 0, 1)
         )
       )
-    )
+    ),
+
+    .usage_pre  = "You can put some additional info before main usage body",
+    .usage_post = "And you can put it after usage"
   );
 
   optly_parse_args(argc, argv, &cmd, "v1.0.0");

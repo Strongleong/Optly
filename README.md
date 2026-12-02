@@ -156,9 +156,13 @@ Commands are positional tokens:
 
 Each command may define its own:
 
+-   name
+-   description
 -   flags
 -   subcommands
 -   positional arguments
+-   [additional info before usage](#usage-helpers)
+-   [additional info after usage](#usage-helpers)
 
 ## Positional Arguments
 
@@ -193,6 +197,10 @@ for (size_t i = 0; i < p->count; i++) {
 optly_usage(&cmd);                 // usage for the whole program
 optly_usage(cmd.next_command);     // usage for the selected command
 ```
+
+
+When defining `OptlyCommand` you can add fields `.usage_pre` and/or `.usage_post`
+to add some additional info on help text.
 
 
 ## Help and version command/flag generation
