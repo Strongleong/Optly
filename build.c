@@ -1256,46 +1256,46 @@ static bool rebuild_if_needed(const char *compiler, int argc, char **argv, bool 
   return false;
 }
 
-static OptlyCommand command = optly_command(
-  "build",
-  .description = "Build project targets",
-  .flags       = optly_flags(
-    optly_flag_bool("debug", .shortname = 'd', .description = "Compile with debug flags"),
-    optly_flag_bool("silent", .shortname = 's', .description = "Hide command output"),
-    optly_flag_string("outdir", .shortname = 'o', .description = "Set output directory", .value.as_string = BUILD_DEFAULT_OUTDIR),
-    optly_flag_string("c-compiler", .shortname = 'c', .description = "Set C compiler", .value.as_string = BUILD_DEFAULT_CC),
-    optly_flag_string("cpp-compiler", .shortname = 'x', .description = "Set C++ compiler", .value.as_string = BUILD_DEFAULT_CXX),
-    optly_flag_bool("dry-run", .shortname = 'r', .description = "Show commands without running them"),
-    optly_flag_bool("thread-sanitizer", .shortname = 't', .description = "Use thread sanitizer instead of address sanitizer")
-  ),
-  .commands = optly_commands(
-    optly_command(
-      "test",
-      .description = "Run the .tspec test suite",
-      .flags       = optly_flags(
-        optly_flag_string("tspec-runner", .shortname = 't', .description = "Executable used to run .tspec files", .value.as_string = BUILD_DEFAULT_TSPEC_RUNNER)
-      ),
-      .positionals = optly_positionals(
-        optly_positional("target", .description = "Arguments passed through to the runner", .min = 0, .max = 0)
-      )
-    )
-
-    /* CHANGEME: Add another command here, e.g.:
-    , optly_command(
-        "nginx",
-        .description = "Control nginx",
-        .flags = optly_flags(
-          optly_flag_string("action",
-            .shortname = 'a',
-            .description = "start, stop, reload or status"
-          )
+int main(int argc, char **argv) {
+  OptlyCommand command = optly_command(
+    "build",
+    .description = "Build project targets",
+    .flags       = optly_flags(
+      optly_flag_bool("debug", .shortname = 'd', .description = "Compile with debug flags"),
+      optly_flag_bool("silent", .shortname = 's', .description = "Hide command output"),
+      optly_flag_string("outdir", .shortname = 'o', .description = "Set output directory", .value.as_string = BUILD_DEFAULT_OUTDIR),
+      optly_flag_string("c-compiler", .shortname = 'c', .description = "Set C compiler", .value.as_string = BUILD_DEFAULT_CC),
+      optly_flag_string("cpp-compiler", .shortname = 'x', .description = "Set C++ compiler", .value.as_string = BUILD_DEFAULT_CXX),
+      optly_flag_bool("dry-run", .shortname = 'r', .description = "Show commands without running them"),
+      optly_flag_bool("thread-sanitizer", .shortname = 't', .description = "Use thread sanitizer instead of address sanitizer")
+    ),
+    .commands = optly_commands(
+      optly_command(
+        "test",
+        .description = "Run the .tspec test suite",
+        .flags       = optly_flags(
+          optly_flag_string("tspec-runner", .shortname = 't', .description = "Executable used to run .tspec files", .value.as_string = BUILD_DEFAULT_TSPEC_RUNNER)
+        ),
+        .positionals = optly_positionals(
+          optly_positional("target", .description = "Arguments passed through to the runner", .min = 0, .max = 0)
         )
       )
-    */
-  )
-);
 
-int main(int argc, char **argv) {
+      /* CHANGEME: Add another command here, e.g.:
+      , optly_command(
+          "nginx",
+          .description = "Control nginx",
+          .flags = optly_flags(
+            optly_flag_string("action",
+              .shortname = 'a',
+              .description = "start, stop, reload or status"
+            )
+          )
+        )
+      */
+    )
+  );
+
   OptlyErrors errors = optly_parse_args(argc, argv, &command);
 
   if (errors.count > 0) {
