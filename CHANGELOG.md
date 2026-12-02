@@ -2,6 +2,8 @@
 
 ## Upcoming
 
+## v3.1.0
+
 ## Added
 
 - Introduced `usage_pre` and `usage_post` in `OptlyCommand`. With `usage_pre` you can
