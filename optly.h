@@ -366,6 +366,9 @@ struct OptlyCommand {
   OptlyPositional *positionals;
 
   OptlyCommand *next_command;
+
+  char *usage_pre;
+  char *usage_post;
 };
 
 typedef enum OptlyErrorKind {
@@ -893,9 +896,17 @@ OPTLYDEF void optly_usage(OptlyCommand *command) {
 
   optly_usage_signature(command);
 
+  if (command->usage_pre) {
+    fprintf(stderr, "\n%s\n", command->usage_pre);
+  }
+
   optly_usage_commands_list(command->commands);
   optly_usage_positionals(command->positionals);
   optly_usage_flags(command->flags);
+
+  if (command->usage_post) {
+    fprintf(stderr, "\n%s\n", command->usage_post);
+  }
 
 #ifdef OPTLY_GEN_HELP_COMMAND
   fprintf(stderr, "\nRun '%s help <command>' for more information.\n", command->name);
