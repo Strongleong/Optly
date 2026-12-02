@@ -21,7 +21,9 @@ int main(int argc, char **argv) {
     ),
     .positionals = optly_positionals(
       optly_positional("files", "Files to process", .min = 0, .max = 0)
-    )
+    ),
+    .usage_pre = "Example pre-usage text",
+    .usage_post = "Example post-usage text",
   };
 
   optly_parse_args(argc, argv, &cmd);
