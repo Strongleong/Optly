@@ -4,7 +4,7 @@
 
 ## v3.1.0
 
-## Added
+### Added
 
 - Introduced `usage_pre` and `usage_post` in `OptlyCommand`. With `usage_pre` you can
   Add addinional info in usage before "main" body of help info, just above
