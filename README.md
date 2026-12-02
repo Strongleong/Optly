@@ -156,9 +156,13 @@ Commands are positional tokens:
 
 Each command may define its own:
 
+-   name
+-   description
 -   flags
 -   subcommands
 -   positional arguments
+-   [additional info before usage](#usage-helpers)
+-   [additional info after usage](#usage-helpers)
 
 ## Positional Arguments
 
