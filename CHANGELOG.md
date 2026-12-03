@@ -2,6 +2,8 @@
 
 ## Upcoming
 
+## v3.2.1
+
 ### Fixed
 
 - Usage shows the description of positional arguments, names aligned:
