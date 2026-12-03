@@ -2,6 +2,8 @@
 
 ## Upcoming
 
+## v3.2.0
+
 ### Added
 
 - A flag of a parent command given after a subcommand gets a hint:
