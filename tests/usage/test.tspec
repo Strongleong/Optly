@@ -9,7 +9,7 @@ cc
 :blob executable 19
 .side_effects/usage
 :int return 0
-:blob stderr 324
+:blob stderr 341
 Example application
 
 Usage: app [FLAGS] [files...] [COMMAND]
@@ -20,7 +20,7 @@ COMMANDS
   run  Run server
 
 POSITIONAL ARGUMENTS
-  files  (0.. values)
+  files  Files to process (0.. values)
 
 FLAGS
   -v --verbose        Enable verbose output

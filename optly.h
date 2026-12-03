@@ -902,13 +902,26 @@ static void optly_usage_flags(OptlyFlag *flags) {
 static void optly_usage_positionals(OptlyPositional *pos) {
   if (!pos) return;
 
+  int pad = 0;
+
+  for (OptlyPositional *p = pos; p->name; p++) {
+    int len = (int)strlen(p->name);
+    pad = len > pad ? len : pad;
+  }
+
   fprintf(stderr, "\nPOSITIONAL ARGUMENTS\n");
 
   for (; pos->name; pos++) {
+    fprintf(stderr, "  %-*s  ", pad, pos->name);
+
+    if (pos->description) {
+      fprintf(stderr, "%s ", pos->description);
+    }
+
     if (pos->max == 0) {
-      fprintf(stderr, "  %s  (%zu.. values)\n", pos->name, pos->min);
+      fprintf(stderr, "(%zu.. values)\n", pos->min);
     } else {
-      fprintf(stderr, "  %s  (%zu..%zu values)\n", pos->name, pos->min, pos->max);
+      fprintf(stderr, "(%zu..%zu values)\n", pos->min, pos->max);
     }
   }
 }

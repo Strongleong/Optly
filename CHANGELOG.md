@@ -2,6 +2,11 @@
 
 ## Upcoming
 
+### Fixed
+
+- Usage shows the description of positional arguments, names aligned:
+  `files  Files to process (0.. values)`.
+
 ## v3.2.0
 
 ### Added
