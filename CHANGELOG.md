@@ -2,6 +2,27 @@
 
 ## Upcoming
 
+### Added
+
+- A flag of a parent command given after a subcommand gets a hint:
+  `Unknown flag: -r (a flag of 'app', put it before 'run')`. Its value is
+  skipped too, so it is not reported as an unknown command.
+- `OptlyCommand.parent`, set while parsing (and by the help command).
+
+### Changed
+
+- Usage shows the whole command path (`Usage: app run [FLAGS]`), also in the
+  help command's footer.
+- `[COMMAND]` instead of `<COMMAND>`: optly never requires a command.
+- Unknown flags, batching a non-boolean flag and a missing flag value are
+  logged as ERROR (were WARN, and FATAL for a missing value).
+
+### Fixed
+
+- The flag column is wide enough for enum values and types, so descriptions
+  line up. Bool flags no longer carry a trailing space.
+- No blank line under `FLAGS` when a command has no flags of its own.
+
 ## v3.1.0
 
 ### Added
