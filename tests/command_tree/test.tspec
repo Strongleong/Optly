@@ -1,0 +1,158 @@
+:test flag_column_fits_enum_values
+:command compile
+:blob executable 2
+cc
+:blob args 77
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. tree.c -o .side_effects/tree
+:int return 0
+:command run
+:blob executable 18
+.side_effects/tree
+:int return 0
+:blob stderr 280
+Usage: app [FLAGS] [COMMAND]
+
+COMMANDS
+  run  Run things
+
+FLAGS
+  -l --level [debug|info|warn]  Log level (default: info)
+  -o --output <str>             Output directory (default: out)
+  -r --dry-run                  Do nothing
+
+  -h --help                     Show this message
+
+
+:test usage_shows_the_command_path_and_no_empty_flag_list
+:command compile
+:blob executable 2
+cc
+:blob args 77
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. tree.c -o .side_effects/tree
+:int return 0
+:command run
+:blob executable 18
+.side_effects/tree
+:blob args 3
+run
+:int return 0
+:blob stderr 110
+Run things
+
+Usage: app run [FLAGS] [COMMAND]
+
+COMMANDS
+  fast  Run fast
+
+FLAGS
+  -h --help  Show this message
+
+
+:test usage_of_a_nested_command
+:command compile
+:blob executable 2
+cc
+:blob args 77
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. tree.c -o .side_effects/tree
+:int return 0
+:command run
+:blob executable 18
+.side_effects/tree
+:blob args 8
+run fast
+:int return 0
+:blob stderr 103
+Run fast
+
+Usage: app run fast [FLAGS]
+
+FLAGS
+  -f --force  Do not ask
+
+  -h --help   Show this message
+
+
+:test unknown_flag_is_an_error
+:command compile
+:blob executable 2
+cc
+:blob args 77
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. tree.c -o .side_effects/tree
+:int return 0
+:command run
+:blob executable 18
+.side_effects/tree
+:blob args 6
+--nope
+:int return 1
+:blob stderr 28
+ERROR: Unknown flag: --nope
+
+
+:test parent_flag_after_a_command_gets_a_hint
+:command compile
+:blob executable 2
+cc
+:blob args 77
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. tree.c -o .side_effects/tree
+:int return 0
+:command run
+:blob executable 18
+.side_effects/tree
+:blob args 6
+run -r
+:int return 1
+:blob stderr 63
+ERROR: Unknown flag: -r (a flag of 'app', put it before 'run')
+
+
+:test parent_flag_value_is_not_taken_for_a_command
+:command compile
+:blob executable 2
+cc
+:blob args 77
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. tree.c -o .side_effects/tree
+:int return 0
+:command run
+:blob executable 18
+.side_effects/tree
+:blob args 22
+run fast --level debug
+:int return 1
+:blob stderr 68
+ERROR: Unknown flag: --level (a flag of 'app', put it before 'run')
+
+
+:test missing_value_is_an_error
+:command compile
+:blob executable 2
+cc
+:blob args 77
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. tree.c -o .side_effects/tree
+:int return 0
+:command run
+:blob executable 18
+.side_effects/tree
+:blob args 2
+-o
+:int return 1
+:blob stderr 36
+ERROR: Flag --output requires value
+
+
+:test batched_non_bool_flag_is_an_error
+:command compile
+:blob executable 2
+cc
+:blob args 77
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. tree.c -o .side_effects/tree
+:int return 0
+:command run
+:blob executable 18
+.side_effects/tree
+:blob args 3
+-lr
+:int return 1
+:blob stderr 47
+ERROR: Cannot batch non-boolean flag -l in -lr
+
