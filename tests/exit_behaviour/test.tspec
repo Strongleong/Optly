@@ -44,11 +44,11 @@ cc
 :blob args 6
 --nope
 :int return 1
-:blob stderr 105
-WARN: Unknown flag: --nope
+:blob stderr 104
+ERROR: Unknown flag: --nope
 Usage: app [FLAGS]
 
 FLAGS
-  -t --threads <u32>    Worker threads (default: 4)
+  -t --threads <u32>  Worker threads (default: 4)
 
 

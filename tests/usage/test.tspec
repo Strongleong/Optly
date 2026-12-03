@@ -9,10 +9,10 @@ cc
 :blob executable 19
 .side_effects/usage
 :int return 0
-:blob stderr 330
+:blob stderr 324
 Example application
 
-Usage: app [FLAGS] [files...] <COMMAND>
+Usage: app [FLAGS] [files...] [COMMAND]
 
 Example pre-usage text
 
@@ -23,10 +23,10 @@ POSITIONAL ARGUMENTS
   files  (0.. values)
 
 FLAGS
-  -v --verbose          Enable verbose output
-  -t --threads <u32>    Worker threads (default: 4)
+  -v --verbose        Enable verbose output
+  -t --threads <u32>  Worker threads (default: 4)
 
-  -h --help             Show this message
+  -h --help           Show this message
 
 Example post-usage text
 

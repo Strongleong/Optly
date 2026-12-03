@@ -9,14 +9,14 @@ cc
 :blob executable 33
 .side_effects/short_flag_override
 :int return 0
-:blob stderr 138
+:blob stderr 114
 Usage: app [FLAGS]
 
 FLAGS
-  -v --verbose          Verbose
+  -v --verbose  Verbose
 
-  -? --help             Show this message
-  -V --version          Show version
+  -? --help     Show this message
+  -V --version  Show version
 
 :test the_overridden_help_short_flag_is_accepted
 :command compile
@@ -31,12 +31,12 @@ cc
 :blob args 2
 -?
 :int return 0
-:blob stderr 138
+:blob stderr 114
 Usage: app [FLAGS]
 
 FLAGS
-  -v --verbose          Verbose
+  -v --verbose  Verbose
 
-  -? --help             Show this message
-  -V --version          Show version
+  -? --help     Show this message
+  -V --version  Show version
 

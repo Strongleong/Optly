@@ -878,8 +878,8 @@ help run
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
-Usage: run
+:blob stderr_contains 14
+Usage: app run
 :command run
 :blob executable 31
 .side_effects/generated_options
@@ -888,8 +888,8 @@ run help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
-Usage: run
+:blob stderr_contains 14
+Usage: app run
 :command run
 :blob executable 31
 .side_effects/generated_options
@@ -944,8 +944,8 @@ help run
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
-Usage: run
+:blob stderr_contains 14
+Usage: app run
 :command run
 :blob executable 31
 .side_effects/generated_options
@@ -954,8 +954,8 @@ run help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
-Usage: run
+:blob stderr_contains 14
+Usage: app run
 :command run
 :blob executable 31
 .side_effects/generated_options
@@ -1202,8 +1202,8 @@ help run
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
-Usage: run
+:blob stderr_contains 14
+Usage: app run
 :command run
 :blob executable 31
 .side_effects/generated_options
@@ -1212,8 +1212,8 @@ run help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
-Usage: run
+:blob stderr_contains 14
+Usage: app run
 :command run
 :blob executable 31
 .side_effects/generated_options
@@ -1280,8 +1280,8 @@ help run
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
-Usage: run
+:blob stderr_contains 14
+Usage: app run
 :command run
 :blob executable 31
 .side_effects/generated_options
@@ -1290,8 +1290,8 @@ run help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
-Usage: run
+:blob stderr_contains 14
+Usage: app run
 :command run
 :blob executable 31
 .side_effects/generated_options
@@ -1584,8 +1584,8 @@ help run
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
-Usage: run
+:blob stderr_contains 14
+Usage: app run
 :command run
 :blob executable 31
 .side_effects/generated_options
@@ -1594,8 +1594,8 @@ run help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
-Usage: run
+:blob stderr_contains 14
+Usage: app run
 :command run
 :blob executable 31
 .side_effects/generated_options
@@ -1672,8 +1672,8 @@ help run
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
-Usage: run
+:blob stderr_contains 14
+Usage: app run
 :command run
 :blob executable 31
 .side_effects/generated_options
@@ -1682,8 +1682,8 @@ run help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
-Usage: run
+:blob stderr_contains 14
+Usage: app run
 :command run
 :blob executable 31
 .side_effects/generated_options
@@ -1998,8 +1998,8 @@ help run
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
-Usage: run
+:blob stderr_contains 14
+Usage: app run
 :command run
 :blob executable 31
 .side_effects/generated_options
@@ -2008,8 +2008,8 @@ run help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
-Usage: run
+:blob stderr_contains 14
+Usage: app run
 :command run
 :blob executable 31
 .side_effects/generated_options
@@ -2098,8 +2098,8 @@ help run
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
-Usage: run
+:blob stderr_contains 14
+Usage: app run
 :command run
 :blob executable 31
 .side_effects/generated_options
@@ -2108,8 +2108,8 @@ run help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
-Usage: run
+:blob stderr_contains 14
+Usage: app run
 :command run
 :blob executable 31
 .side_effects/generated_options
@@ -3792,8 +3792,8 @@ help run
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
-Usage: run
+:blob stderr_contains 14
+Usage: app run
 :command run
 :blob executable 31
 .side_effects/generated_options
@@ -3802,8 +3802,8 @@ run help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
-Usage: run
+:blob stderr_contains 14
+Usage: app run
 :command run
 :blob executable 31
 .side_effects/generated_options
@@ -3880,8 +3880,8 @@ help run
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
-Usage: run
+:blob stderr_contains 14
+Usage: app run
 :command run
 :blob executable 31
 .side_effects/generated_options
@@ -3890,8 +3890,8 @@ run help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
-Usage: run
+:blob stderr_contains 14
+Usage: app run
 :command run
 :blob executable 31
 .side_effects/generated_options
@@ -4206,8 +4206,8 @@ help run
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
-Usage: run
+:blob stderr_contains 14
+Usage: app run
 :command run
 :blob executable 31
 .side_effects/generated_options
@@ -4216,8 +4216,8 @@ run help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
-Usage: run
+:blob stderr_contains 14
+Usage: app run
 :command run
 :blob executable 31
 .side_effects/generated_options
@@ -4306,8 +4306,8 @@ help run
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
-Usage: run
+:blob stderr_contains 14
+Usage: app run
 :command run
 :blob executable 31
 .side_effects/generated_options
@@ -4316,8 +4316,8 @@ run help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
-Usage: run
+:blob stderr_contains 14
+Usage: app run
 :command run
 :blob executable 31
 .side_effects/generated_options
@@ -4678,8 +4678,8 @@ help run
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
-Usage: run
+:blob stderr_contains 14
+Usage: app run
 :command run
 :blob executable 31
 .side_effects/generated_options
@@ -4688,8 +4688,8 @@ run help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
-Usage: run
+:blob stderr_contains 14
+Usage: app run
 :command run
 :blob executable 31
 .side_effects/generated_options
@@ -4788,8 +4788,8 @@ help run
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
-Usage: run
+:blob stderr_contains 14
+Usage: app run
 :command run
 :blob executable 31
 .side_effects/generated_options
@@ -4798,8 +4798,8 @@ run help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
-Usage: run
+:blob stderr_contains 14
+Usage: app run
 :command run
 :blob executable 31
 .side_effects/generated_options
@@ -5233,8 +5233,8 @@ help run
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
-Usage: run
+:blob stderr_contains 14
+Usage: app run
 :command run
 :blob executable 31
 .side_effects/generated_options
@@ -5243,8 +5243,8 @@ run help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
-Usage: run
+:blob stderr_contains 14
+Usage: app run
 :command run
 :blob executable 31
 .side_effects/generated_options
@@ -5355,8 +5355,8 @@ help run
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
-Usage: run
+:blob stderr_contains 14
+Usage: app run
 :command run
 :blob executable 31
 .side_effects/generated_options
@@ -5365,8 +5365,8 @@ run help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
-Usage: run
+:blob stderr_contains 14
+Usage: app run
 :command run
 :blob executable 31
 .side_effects/generated_options
