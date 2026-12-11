@@ -12,6 +12,9 @@
   value for flag`. The value was ignored and the flag was set to true.
 - A batch may end with an inline value: `-vo=bin/app` is `-v -o bin/app`.
   A batch with `=` was skipped without an error.
+- With the generated `--help` or `--version` flag, an inline value with an
+  `h` or a `v` in it (`-o=hello`) is a value: it showed the help or the
+  version.
 
 ## v3.2.1
 

@@ -1075,7 +1075,7 @@ static bool optly_is_help_flag(const char *arg) {
   return strcmp(arg, "--help") == 0 ||
          (arg[0] == '-' && arg[1] == OPTLY_HELP_SHORT_FLAG && arg[2] == '\0') ||
          (arg[0] == '-' && arg[1] != '-' && arg[2] != '\0' &&
-          strchr(arg + 1, OPTLY_HELP_SHORT_FLAG) != NULL);
+          memchr(arg + 1, OPTLY_HELP_SHORT_FLAG, strcspn(arg + 1, "=")) != NULL);
 }
 #endif
 
@@ -1084,7 +1084,7 @@ static bool optly_is_version_flag(const char *arg) {
   return strcmp(arg, "--version") == 0 ||
          (arg[0] == '-' && arg[1] == OPTLY_VERSION_SHORT_FLAG && arg[2] == '\0') ||
          (arg[0] == '-' && arg[1] != '-' && arg[2] != '\0' &&
-          strchr(arg + 1, OPTLY_VERSION_SHORT_FLAG) != NULL);
+          memchr(arg + 1, OPTLY_VERSION_SHORT_FLAG, strcspn(arg + 1, "=")) != NULL);
 }
 #endif
 
