@@ -96,3 +96,21 @@ count=2
 files[0]=a.txt
 files[1]=--help
 
+:test the_last_positional_gives_extra_values_to_the_one_before_it
+:command compile
+:blob executable 2
+cc
+:blob args 79
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. split.c -o .side_effects/split
+:int return 0
+:command run
+:blob executable 19
+.side_effects/split
+:blob args 5
+a b c
+:int return 0
+:blob stdout 33
+sources[0]=a
+sources[1]=b
+dest=c
+

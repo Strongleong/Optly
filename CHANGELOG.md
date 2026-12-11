@@ -2,6 +2,13 @@
 
 ## Upcoming
 
+### Fixed
+
+- With two positionals, extra values of the last one go to the first, so
+  `sources` (variadic) and `dest` (one value) split `a b c` into `a b` and
+  `c`. It was an error: `Too many values for positional 'dest'`. Three or
+  more positionals already worked, except between the first two.
+
 ## v3.2.1
 
 ### Fixed

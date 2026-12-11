@@ -1287,7 +1287,7 @@ static void optly_push_positional(OptlyCommand *cmd, char *value) {
   OptlyPositional *last_p         = &cmd->positionals[pos_count - 1];
   last_p->values[last_p->count++] = value;
 
-  for (size_t i = pos_count - 1; i > 1; i--) {
+  for (size_t i = pos_count - 1; i > 0; i--) {
     OptlyPositional *p      = &cmd->positionals[i];
     OptlyPositional *p_prev = &cmd->positionals[i - 1];
 
