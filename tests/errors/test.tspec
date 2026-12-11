@@ -190,3 +190,21 @@ cc
 errors=1
 0: Invalid value for flag (no)
 
+:test errors_in_a_batch_with_an_inline_value_are_reported
+:command compile
+:blob executable 2
+cc
+:blob args 81
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. errors.c -o .side_effects/errors
+:int return 0
+:command run
+:blob executable 20
+.side_effects/errors
+:blob args 17
+-tv=no -T x a.txt
+:int return 0
+:blob stdout 78
+errors=2
+0: Cannot batch non-boolean flags (t)
+1: Invalid value for flag (no)
+

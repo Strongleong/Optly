@@ -196,3 +196,23 @@ force=0
 threads=4
 out=bin/app
 
+:test a_batch_may_end_with_an_inline_value
+:command compile
+:blob executable 2
+cc
+:blob args 79
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. flags.c -o .side_effects/flags
+:int return 0
+:command run
+:blob executable 19
+.side_effects/flags
+:blob args 12
+-vqo=bin/app
+:int return 0
+:blob stdout 48
+verbose=1
+quiet=1
+force=0
+threads=4
+out=bin/app
+

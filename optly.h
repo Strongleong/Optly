@@ -1089,18 +1089,17 @@ static bool optly_is_version_flag(const char *arg) {
 #endif
 
 // A batch is short bool flags with one optional value-taking flag at the end,
-// the way tar spells -xzvf archive.tar. Only the last character may be
-// non-boolean: anything earlier has no way to say where its value stops.
+// the way tar spells -xzvf archive.tar (or -xzvf=archive.tar). Only the last
+// character may be non-boolean: anything earlier has no way to say where its
+// value stops.
 static void optly_parse_batch_flags(char ***argv_ptr, int *argc_ptr, OptlyCommand *command, OptlyErrors *errs) {
   char **argv = *argv_ptr;
   int    argc = *argc_ptr;
   char  *arg  = *argv;
+  char  *eq   = strchr(arg, '=');
+  char  *end  = eq ? eq : arg + strlen(arg);
 
-  if (strchr(arg, '=') != NULL) {
-    return;
-  }
-
-  for (char *c = &arg[1]; *c; c++) {
+  for (char *c = &arg[1]; c < end; c++) {
     char sarg[3];
     snprintf(sarg, sizeof(sarg), "-%c", *c);
 
@@ -1113,8 +1112,13 @@ static void optly_parse_batch_flags(char ***argv_ptr, int *argc_ptr, OptlyComman
       continue;
     }
 
+    if (c + 1 == end && eq) {
+      optly_flag_set_value(flag, eq + 1, errs);
+      break;
+    }
+
     if (flag->type != OPTLY_TYPE_BOOL) {
-      if (c[1] != '\0') {
+      if (c + 1 != end) {
         OPTLY_LOG(ERROR, "Cannot batch non-boolean flag %s in %s", sarg, arg);
         optly_push_error(errs, OPTLY_ERR_BATCH_NON_BOOL, &flag->shortname);
         continue;

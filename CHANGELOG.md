@@ -10,6 +10,8 @@
   more positionals already worked, except between the first two.
 - A value on a bool flag (`--verbose=no`, `-v=no`) is an error: `Invalid
   value for flag`. The value was ignored and the flag was set to true.
+- A batch may end with an inline value: `-vo=bin/app` is `-v -o bin/app`.
+  A batch with `=` was skipped without an error.
 
 ## v3.2.1
 
