@@ -424,15 +424,16 @@ OPTLYDEF void        optly_error_print(const OptlyErrors *errs);
 #define OPTLY_NULL_POSITIONAL {.name = NULL}
 
 // NOTE: Forcing designated initializer for automatically zero-initializing missing fields
-#define optly_flag(name, ...)        \
-  (OptlyFlag) {                      \
-    .fullname = (name), __VA_ARGS__, \
-    .present  = false                \
+// NOTE: The name is part of the "...": ISO C99 needs at least one argument there.
+#define optly_flag(...)         \
+  (OptlyFlag) {                 \
+    .fullname = __VA_ARGS__,    \
+    .present  = false           \
   }
 
-#define optly_command(namme, ...) \
-  (OptlyCommand) {                \
-    .name = (namme), __VA_ARGS__  \
+#define optly_command(...) \
+  (OptlyCommand) {         \
+    .name = __VA_ARGS__    \
   }
 
 #define optly_flags(...)         \
@@ -444,33 +445,33 @@ OPTLYDEF void        optly_error_print(const OptlyErrors *errs);
     __VA_ARGS__, OPTLY_NULL_COMMAND \
   }
 
-#define optly_positional(namme, ...) \
-  (OptlyPositional) {                \
-    .name = (namme), __VA_ARGS__     \
+#define optly_positional(...) \
+  (OptlyPositional) {         \
+    .name = __VA_ARGS__       \
   }
 #define optly_positionals(...)         \
   (OptlyPositional[]) {                \
     __VA_ARGS__, OPTLY_NULL_POSITIONAL \
   }
 
-#define optly_flag_bool(name, ...)   optly_flag(name, __VA_ARGS__, .type = OPTLY_TYPE_BOOL)
-#define optly_flag_char(name, ...)   optly_flag(name, __VA_ARGS__, .type = OPTLY_TYPE_CHAR)
-#define optly_flag_string(name, ...) optly_flag(name, __VA_ARGS__, .type = OPTLY_TYPE_STRING)
-#define optly_flag_int8(name, ...)   optly_flag(name, __VA_ARGS__, .type = OPTLY_TYPE_INT8)
-#define optly_flag_int16(name, ...)  optly_flag(name, __VA_ARGS__, .type = OPTLY_TYPE_INT16)
-#define optly_flag_int32(name, ...)  optly_flag(name, __VA_ARGS__, .type = OPTLY_TYPE_INT32)
-#define optly_flag_int64(name, ...)  optly_flag(name, __VA_ARGS__, .type = OPTLY_TYPE_INT64)
-#define optly_flag_uint8(name, ...)  optly_flag(name, __VA_ARGS__, .type = OPTLY_TYPE_UINT8)
-#define optly_flag_uint16(name, ...) optly_flag(name, __VA_ARGS__, .type = OPTLY_TYPE_UINT16)
-#define optly_flag_uint32(name, ...) optly_flag(name, __VA_ARGS__, .type = OPTLY_TYPE_UINT32)
-#define optly_flag_uint64(name, ...) optly_flag(name, __VA_ARGS__, .type = OPTLY_TYPE_UINT64)
-#define optly_flag_float(name, ...)  optly_flag(name, __VA_ARGS__, .type = OPTLY_TYPE_FLOAT)
-#define optly_flag_double(name, ...) optly_flag(name, __VA_ARGS__, .type = OPTLY_TYPE_DOUBLE)
-#define optly_flag_enum(name, ...)   optly_flag(name, __VA_ARGS__, .type = OPTLY_TYPE_ENUM)
+#define optly_flag_bool(...)   optly_flag(__VA_ARGS__, .type = OPTLY_TYPE_BOOL)
+#define optly_flag_char(...)   optly_flag(__VA_ARGS__, .type = OPTLY_TYPE_CHAR)
+#define optly_flag_string(...) optly_flag(__VA_ARGS__, .type = OPTLY_TYPE_STRING)
+#define optly_flag_int8(...)   optly_flag(__VA_ARGS__, .type = OPTLY_TYPE_INT8)
+#define optly_flag_int16(...)  optly_flag(__VA_ARGS__, .type = OPTLY_TYPE_INT16)
+#define optly_flag_int32(...)  optly_flag(__VA_ARGS__, .type = OPTLY_TYPE_INT32)
+#define optly_flag_int64(...)  optly_flag(__VA_ARGS__, .type = OPTLY_TYPE_INT64)
+#define optly_flag_uint8(...)  optly_flag(__VA_ARGS__, .type = OPTLY_TYPE_UINT8)
+#define optly_flag_uint16(...) optly_flag(__VA_ARGS__, .type = OPTLY_TYPE_UINT16)
+#define optly_flag_uint32(...) optly_flag(__VA_ARGS__, .type = OPTLY_TYPE_UINT32)
+#define optly_flag_uint64(...) optly_flag(__VA_ARGS__, .type = OPTLY_TYPE_UINT64)
+#define optly_flag_float(...)  optly_flag(__VA_ARGS__, .type = OPTLY_TYPE_FLOAT)
+#define optly_flag_double(...) optly_flag(__VA_ARGS__, .type = OPTLY_TYPE_DOUBLE)
+#define optly_flag_enum(...)   optly_flag(__VA_ARGS__, .type = OPTLY_TYPE_ENUM)
 
-#define optly_enum_values(default, ...) \
-  .value.as_enum = (char *[]) {         \
-    default, __VA_ARGS__, NULL          \
+#define optly_enum_values(...)  \
+  .value.as_enum = (char *[]) { \
+    __VA_ARGS__, NULL           \
   }
 
 #if (defined(OPTLY_GEN_VERSION_FLAG) || defined(OPTLY_GEN_VERSION_COMMAND)) && !defined(OPTLY_NO_AUTO_VERSION)

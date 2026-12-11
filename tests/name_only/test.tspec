@@ -1,0 +1,18 @@
+:test macros_take_only_a_name
+:command compile
+:blob executable 2
+cc
+:blob args 87
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. name_only.c -o .side_effects/name_only
+:int return 0
+:command run
+:blob executable 23
+.side_effects/name_only
+:blob args 9
+--all run
+:int return 0
+:blob stdout 29
+all=1
+color=auto
+command=run
+

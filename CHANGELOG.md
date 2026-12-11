@@ -15,6 +15,9 @@
 - With the generated `--help` or `--version` flag, an inline value with an
   `h` or a `v` in it (`-o=hello`) is a value: it showed the help or the
   version.
+- The macros take only a name in ISO C99 (`optly_command("run")`,
+  `optly_flag_bool("all")`, `optly_enum_values("auto")`). That was a
+  `-pedantic` warning, and an error for the flag and enum macros.
 
 ## v3.2.1
 
