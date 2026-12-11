@@ -1013,6 +1013,12 @@ static void optly_flag_set_value(OptlyFlag *flag, char *value, OptlyErrors *errs
     return;
   }
 
+  if (flag->type == OPTLY_TYPE_BOOL && value) {
+    OPTLY_LOG(ERROR, "Flag --%s takes no value, got '%s'", flag->fullname, value);
+    optly_push_error(errs, OPTLY_ERR_INVALID_VALUE, value);
+    return;
+  }
+
   if (flag->type != OPTLY_TYPE_ENUM) {
     flag->value.as_int64 = 0;
   }

@@ -156,3 +156,37 @@ errors=4
 2: Required flag is not present (token)
 3: Not enough positional arguments (files)
 
+:test a_value_on_a_bool_flag_is_reported
+:command compile
+:blob executable 2
+cc
+:blob args 81
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. errors.c -o .side_effects/errors
+:int return 0
+:command run
+:blob executable 20
+.side_effects/errors
+:blob args 23
+--verbose=no -T x a.txt
+:int return 0
+:blob stdout 40
+errors=1
+0: Invalid value for flag (no)
+
+:test a_value_on_a_short_bool_flag_is_reported
+:command compile
+:blob executable 2
+cc
+:blob args 81
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. errors.c -o .side_effects/errors
+:int return 0
+:command run
+:blob executable 20
+.side_effects/errors
+:blob args 16
+-v=no -T x a.txt
+:int return 0
+:blob stdout 40
+errors=1
+0: Invalid value for flag (no)
+
