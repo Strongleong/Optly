@@ -2,6 +2,23 @@
 
 ## Upcoming
 
+### Fixed
+
+- With two positionals, extra values of the last one go to the first, so
+  `sources` (variadic) and `dest` (one value) split `a b c` into `a b` and
+  `c`. It was an error: `Too many values for positional 'dest'`. Three or
+  more positionals already worked, except between the first two.
+- A value on a bool flag (`--verbose=no`, `-v=no`) is an error: `Invalid
+  value for flag`. The value was ignored and the flag was set to true.
+- A batch may end with an inline value: `-vo=bin/app` is `-v -o bin/app`.
+  A batch with `=` was skipped without an error.
+- With the generated `--help` or `--version` flag, an inline value with an
+  `h` or a `v` in it (`-o=hello`) is a value: it showed the help or the
+  version.
+- The macros take only a name in ISO C99 (`optly_command("run")`,
+  `optly_flag_bool("all")`, `optly_enum_values("auto")`). That was a
+  `-pedantic` warning, and an error for the flag and enum macros.
+
 ## v3.2.1
 
 ### Fixed

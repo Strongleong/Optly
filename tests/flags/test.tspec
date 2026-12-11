@@ -196,3 +196,57 @@ force=0
 threads=4
 out=bin/app
 
+:test a_batch_may_end_with_an_inline_value
+:command compile
+:blob executable 2
+cc
+:blob args 79
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. flags.c -o .side_effects/flags
+:int return 0
+:command run
+:blob executable 19
+.side_effects/flags
+:blob args 12
+-vqo=bin/app
+:int return 0
+:blob stdout 48
+verbose=1
+quiet=1
+force=0
+threads=4
+out=bin/app
+
+:test an_inline_value_is_not_taken_for_help_or_version
+:command compile
+:blob executable 2
+cc
+:blob args 87
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. generated.c -o .side_effects/generated
+:int return 0
+:command run
+:blob executable 23
+.side_effects/generated
+:blob args 5
+-o=hv
+:int return 0
+:blob stdout 15
+quiet=0
+out=hv
+
+:test an_inline_value_in_a_batch_is_not_taken_for_help_or_version
+:command compile
+:blob executable 2
+cc
+:blob args 87
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. generated.c -o .side_effects/generated
+:int return 0
+:command run
+:blob executable 23
+.side_effects/generated
+:blob args 6
+-qo=hv
+:int return 0
+:blob stdout 15
+quiet=1
+out=hv
+
