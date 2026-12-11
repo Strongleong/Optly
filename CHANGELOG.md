@@ -2,6 +2,8 @@
 
 ## Upcoming
 
+## v3.2.2
+
 ### Fixed
 
 - With two positionals, extra values of the last one go to the first, so
