@@ -1,0 +1,3 @@
+# NOTE: no line ending conversion in the tests. Sizes in .tspec count bytes, fixtures are compared byte for byte, and
+# Git for Windows would turn \n into \r\n on checkout. Unlike "binary", diffs still work.
+tests/** -text
