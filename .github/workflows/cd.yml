@@ -32,7 +32,7 @@ jobs:
 
       - name: Build Strum
         run: |
-          git clone --depth 1 https://github.com/Strongleong/Strum strum
+          git clone --depth 1 --branch v1.4.0 https://github.com/Strongleong/Strum strum
           cd strum
           cc build.c -o build
           ./build -c cc
