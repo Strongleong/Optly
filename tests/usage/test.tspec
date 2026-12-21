@@ -1,3 +1,5 @@
+:version 2
+
 :test usage_lists_flags_commands_and_positionals
 :command compile
 :blob executable 2
@@ -9,7 +11,7 @@ cc
 :blob executable 19
 .side_effects/usage
 :int return 0
-:blob stderr 341
+:text stderr 341
 Example application
 
 Usage: app [FLAGS] [files...] [COMMAND]
@@ -30,3 +32,74 @@ FLAGS
 
 Example post-usage text
 
+
+:test enum_values_wrap_at_80_columns_by_default
+:command compile
+:blob executable 2
+cc
+:blob args 77
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. enum.c -o .side_effects/enum
+:int return 0
+:command run
+:blob executable 18
+.side_effects/enum
+:text stderr 206
+Usage: app [FLAGS]
+
+FLAGS
+  -f --format <enum>  Output format (required)
+      [text|json|json5|jsonl|xml|csv|tsv|html|markdown|yaml|toml|ini|properties|
+       binary|raw]
+  -q --quiet          Quiet mode
+
+:int return 0
+
+:test narrow_enum_lines_keep_each_value_whole
+:command compile
+:blob executable 2
+cc
+:blob args 99
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_ENUM_WIDTH=17 enum.c -o .side_effects/enum
+:int return 0
+:command run
+:blob executable 18
+.side_effects/enum
+:text stderr 278
+Usage: app [FLAGS]
+
+FLAGS
+  -f --format <enum>  Output format (required)
+      [text|json|
+       json5|
+       jsonl|xml|
+       csv|tsv|
+       html|
+       markdown|
+       yaml|toml|
+       ini|
+       properties|
+       binary|
+       raw]
+  -q --quiet          Quiet mode
+
+:int return 0
+
+:test zero_width_prints_all_values_on_one_line
+:command compile
+:blob executable 2
+cc
+:blob args 128
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_ENUM_WIDTH=0 -DOPTLY_FLAG_BUFFER_LENGTH=16 enum.c -o .side_effects/enum
+:int return 0
+:command run
+:blob executable 18
+.side_effects/enum
+:text stderr 198
+Usage: app [FLAGS]
+
+FLAGS
+  -f --format <enum>  Output format (required)
+      [text|json|json5|jsonl|xml|csv|tsv|html|markdown|yaml|toml|ini|properties|binary|raw]
+  -q --quiet          Quiet mode
+
+:int return 0

@@ -1,4 +1,6 @@
-:test flag_column_fits_enum_values
+:version 2
+
+:test enum_values_do_not_widen_the_flag_column
 :command compile
 :blob executable 2
 cc
@@ -9,18 +11,19 @@ cc
 :blob executable 18
 .side_effects/tree
 :int return 0
-:blob stderr 280
+:text stderr 260
 Usage: app [FLAGS] [COMMAND]
 
 COMMANDS
   run  Run things
 
 FLAGS
-  -l --level [debug|info|warn]  Log level (default: info)
-  -o --output <str>             Output directory (default: out)
-  -r --dry-run                  Do nothing
+  -l --level <enum>  Log level (default: info)
+      [debug|info|warn]
+  -o --output <str>  Output directory (default: out)
+  -r --dry-run       Do nothing
 
-  -h --help                     Show this message
+  -h --help          Show this message
 
 
 :test usage_shows_the_command_path_and_no_empty_flag_list

@@ -2,6 +2,17 @@
 
 ## Upcoming
 
+### Changed
+
+- Help shows `<enum>` next to the flag and lists the values underneath.
+  Long lists wrap after `|` at 80 bytes, including indentation. Define
+  `OPTLY_ENUM_WIDTH` to change the width or set it to 0 to disable wrapping.
+
+### Fixed
+
+- Help prints all enum values even when the list is longer than
+  `OPTLY_FLAG_BUFFER_LENGTH`.
+
 ## v3.2.2
 
 ### Fixed
