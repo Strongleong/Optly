@@ -39,7 +39,7 @@ cc
 :blob args 3
 run
 :int return 0
-:blob stderr 110
+:text stderr 110
 Run things
 
 Usage: app run [FLAGS] [COMMAND]
@@ -64,7 +64,7 @@ cc
 :blob args 8
 run fast
 :int return 0
-:blob stderr 103
+:text stderr 103
 Run fast
 
 Usage: app run fast [FLAGS]
@@ -88,7 +88,7 @@ cc
 :blob args 6
 --nope
 :int return 1
-:blob stderr 28
+:text stderr 28
 ERROR: Unknown flag: --nope
 
 
@@ -105,7 +105,7 @@ cc
 :blob args 6
 run -r
 :int return 1
-:blob stderr 63
+:text stderr 63
 ERROR: Unknown flag: -r (a flag of 'app', put it before 'run')
 
 
@@ -122,7 +122,7 @@ cc
 :blob args 22
 run fast --level debug
 :int return 1
-:blob stderr 68
+:text stderr 68
 ERROR: Unknown flag: --level (a flag of 'app', put it before 'run')
 
 
@@ -139,7 +139,7 @@ cc
 :blob args 2
 -o
 :int return 1
-:blob stderr 36
+:text stderr 36
 ERROR: Flag --output requires value
 
 
@@ -156,6 +156,6 @@ cc
 :blob args 3
 -lr
 :int return 1
-:blob stderr 47
+:text stderr 47
 ERROR: Cannot batch non-boolean flag -l in -lr
 

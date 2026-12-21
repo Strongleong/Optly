@@ -1,3 +1,5 @@
+:version 2
+
 :test every_type_round_trips_from_an_inline_value
 :command compile
 :blob executable 2
@@ -11,7 +13,7 @@ cc
 :blob args 98
 --ch=Z --i8=-8 --i16=-16 --i32=-32 --i64=-64 --u8=8 --u16=16 --u32=32 --u64=64 --f32=1.5 --f64=2.5
 :int return 0
-:blob stdout 79
+:text stdout 79
 ch=Z
 i8=-8
 i16=-16

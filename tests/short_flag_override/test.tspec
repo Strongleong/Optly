@@ -1,3 +1,5 @@
+:version 2
+
 :test usage_advertises_the_overridden_short_flags
 :command compile
 :blob executable 2
@@ -9,7 +11,7 @@ cc
 :blob executable 33
 .side_effects/short_flag_override
 :int return 0
-:blob stderr 114
+:text stderr 114
 Usage: app [FLAGS]
 
 FLAGS
@@ -31,7 +33,7 @@ cc
 :blob args 2
 -?
 :int return 0
-:blob stderr 114
+:text stderr 114
 Usage: app [FLAGS]
 
 FLAGS

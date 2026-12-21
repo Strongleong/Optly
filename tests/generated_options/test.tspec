@@ -1,3 +1,5 @@
+:version 2
+
 :test defaults
 :command compile
 :blob executable 2
@@ -11,13 +13,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -26,10 +28,10 @@ errors=0
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 
 :test no_auto_version
@@ -45,13 +47,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -60,10 +62,10 @@ errors=0
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 
 :test no_auto_help
@@ -79,13 +81,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -94,10 +96,10 @@ errors=0
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 
 :test no_auto_help__no_auto_version
@@ -113,13 +115,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -128,10 +130,10 @@ errors=0
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 
 :test version_command
@@ -147,13 +149,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -164,7 +166,7 @@ version
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -172,12 +174,12 @@ app: 1.2.3
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 16
+:text stderr_contains 16
 Show app version
 
 :test version_command__no_auto_version
@@ -193,13 +195,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -208,13 +210,13 @@ errors=0
 :blob args 7
 version
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 17
+:text stdout_contains 17
 command0=version
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -223,12 +225,12 @@ errors=0
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 16
+:text stderr_contains 16
 Show app version
 
 :test version_command__no_auto_help
@@ -244,13 +246,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -261,7 +263,7 @@ version
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -269,12 +271,12 @@ app: 1.2.3
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 16
+:text stderr_contains 16
 Show app version
 
 :test version_command__no_auto_help__no_auto_version
@@ -290,13 +292,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -305,13 +307,13 @@ errors=0
 :blob args 7
 version
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 17
+:text stdout_contains 17
 command0=version
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -320,12 +322,12 @@ errors=0
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 16
+:text stderr_contains 16
 Show app version
 
 :test version_flag
@@ -341,13 +343,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -358,7 +360,7 @@ errors=0
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -368,7 +370,7 @@ app: 1.2.3
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -376,12 +378,12 @@ app: 1.2.3
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 9
+:text stderr_contains 9
 --version
 
 :test version_flag__no_auto_version
@@ -397,13 +399,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -412,19 +414,19 @@ errors=0
 :blob args 12
 --version -v
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=0
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 16
+:text stdout_contains 16
 version_value=1
 
-:blob stdout_contains 18
+:text stdout_contains 18
 version_present=1
 
 :command run
@@ -433,12 +435,12 @@ version_present=1
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 9
+:text stderr_contains 9
 --version
 
 :test version_flag__no_auto_help
@@ -454,13 +456,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -471,7 +473,7 @@ errors=0
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -481,7 +483,7 @@ app: 1.2.3
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -489,12 +491,12 @@ app: 1.2.3
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 9
+:text stderr_contains 9
 --version
 
 :test version_flag__no_auto_help__no_auto_version
@@ -510,13 +512,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -525,19 +527,19 @@ errors=0
 :blob args 12
 --version -v
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=0
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 16
+:text stdout_contains 16
 version_value=1
 
-:blob stdout_contains 18
+:text stdout_contains 18
 version_present=1
 
 :command run
@@ -546,12 +548,12 @@ version_present=1
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 9
+:text stderr_contains 9
 --version
 
 :test version_flag__version_command
@@ -567,13 +569,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -584,7 +586,7 @@ errors=0
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -594,7 +596,7 @@ app: 1.2.3
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -604,7 +606,7 @@ version
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -612,14 +614,14 @@ app: 1.2.3
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 9
+:text stderr_contains 9
 --version
-:blob stderr_contains 16
+:text stderr_contains 16
 Show app version
 
 :test version_flag__version_command__no_auto_version
@@ -635,13 +637,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -650,19 +652,19 @@ errors=0
 :blob args 12
 --version -v
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=0
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 16
+:text stdout_contains 16
 version_value=1
 
-:blob stdout_contains 18
+:text stdout_contains 18
 version_present=1
 
 :command run
@@ -671,13 +673,13 @@ version_present=1
 :blob args 7
 version
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 17
+:text stdout_contains 17
 command0=version
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -686,14 +688,14 @@ errors=0
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 9
+:text stderr_contains 9
 --version
-:blob stderr_contains 16
+:text stderr_contains 16
 Show app version
 
 :test version_flag__version_command__no_auto_help
@@ -709,13 +711,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -726,7 +728,7 @@ errors=0
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -736,7 +738,7 @@ app: 1.2.3
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -746,7 +748,7 @@ version
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -754,14 +756,14 @@ app: 1.2.3
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 9
+:text stderr_contains 9
 --version
-:blob stderr_contains 16
+:text stderr_contains 16
 Show app version
 
 :test version_flag__version_command__no_auto_help__no_auto_version
@@ -777,13 +779,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -792,19 +794,19 @@ errors=0
 :blob args 12
 --version -v
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=0
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 16
+:text stdout_contains 16
 version_value=1
 
-:blob stdout_contains 18
+:text stdout_contains 18
 version_present=1
 
 :command run
@@ -813,13 +815,13 @@ version_present=1
 :blob args 7
 version
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 17
+:text stdout_contains 17
 command0=version
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -828,14 +830,14 @@ errors=0
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 9
+:text stderr_contains 9
 --version
-:blob stderr_contains 16
+:text stderr_contains 16
 Show app version
 
 :test help_command
@@ -851,13 +853,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -868,7 +870,7 @@ help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -878,7 +880,7 @@ help run
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 14
+:text stderr_contains 14
 Usage: app run
 :command run
 :blob executable 31
@@ -888,7 +890,7 @@ run help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 14
+:text stderr_contains 14
 Usage: app run
 :command run
 :blob executable 31
@@ -896,12 +898,12 @@ Usage: app run
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 21
+:text stderr_contains 21
 Show help for command
 
 :test help_command__no_auto_version
@@ -917,13 +919,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -934,7 +936,7 @@ help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -944,7 +946,7 @@ help run
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 14
+:text stderr_contains 14
 Usage: app run
 :command run
 :blob executable 31
@@ -954,7 +956,7 @@ run help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 14
+:text stderr_contains 14
 Usage: app run
 :command run
 :blob executable 31
@@ -962,12 +964,12 @@ Usage: app run
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 21
+:text stderr_contains 21
 Show help for command
 
 :test help_command__no_auto_help
@@ -983,13 +985,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -998,16 +1000,16 @@ errors=0
 :blob args 4
 help
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command0=help
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 19
+:text stdout_contains 19
 help_target=<none>
 
 :command run
@@ -1016,16 +1018,16 @@ help_target=<none>
 :blob args 8
 help run
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command0=help
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 16
+:text stdout_contains 16
 help_target=run
 
 :command run
@@ -1034,22 +1036,22 @@ help_target=run
 :blob args 8
 run help
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 13
+:text stdout_contains 13
 command0=run
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command1=help
 
-:blob stdout_contains 16
+:text stdout_contains 16
 help_parent=run
 
-:blob stdout_contains 19
+:text stdout_contains 19
 help_target=<none>
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -1058,12 +1060,12 @@ errors=0
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 21
+:text stderr_contains 21
 Show help for command
 
 :test help_command__no_auto_help__no_auto_version
@@ -1079,13 +1081,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -1094,16 +1096,16 @@ errors=0
 :blob args 4
 help
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command0=help
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 19
+:text stdout_contains 19
 help_target=<none>
 
 :command run
@@ -1112,16 +1114,16 @@ help_target=<none>
 :blob args 8
 help run
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command0=help
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 16
+:text stdout_contains 16
 help_target=run
 
 :command run
@@ -1130,22 +1132,22 @@ help_target=run
 :blob args 8
 run help
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 13
+:text stdout_contains 13
 command0=run
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command1=help
 
-:blob stdout_contains 16
+:text stdout_contains 16
 help_parent=run
 
-:blob stdout_contains 19
+:text stdout_contains 19
 help_target=<none>
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -1154,12 +1156,12 @@ errors=0
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 21
+:text stderr_contains 21
 Show help for command
 
 :test help_command__version_command
@@ -1175,13 +1177,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -1192,7 +1194,7 @@ help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -1202,7 +1204,7 @@ help run
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 14
+:text stderr_contains 14
 Usage: app run
 :command run
 :blob executable 31
@@ -1212,7 +1214,7 @@ run help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 14
+:text stderr_contains 14
 Usage: app run
 :command run
 :blob executable 31
@@ -1222,7 +1224,7 @@ version
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -1230,14 +1232,14 @@ app: 1.2.3
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 21
+:text stderr_contains 21
 Show help for command
-:blob stderr_contains 16
+:text stderr_contains 16
 Show app version
 
 :test help_command__version_command__no_auto_version
@@ -1253,13 +1255,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -1270,7 +1272,7 @@ help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -1280,7 +1282,7 @@ help run
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 14
+:text stderr_contains 14
 Usage: app run
 :command run
 :blob executable 31
@@ -1290,7 +1292,7 @@ run help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 14
+:text stderr_contains 14
 Usage: app run
 :command run
 :blob executable 31
@@ -1298,13 +1300,13 @@ Usage: app run
 :blob args 7
 version
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 17
+:text stdout_contains 17
 command0=version
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -1313,14 +1315,14 @@ errors=0
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 21
+:text stderr_contains 21
 Show help for command
-:blob stderr_contains 16
+:text stderr_contains 16
 Show app version
 
 :test help_command__version_command__no_auto_help
@@ -1336,13 +1338,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -1351,16 +1353,16 @@ errors=0
 :blob args 4
 help
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command0=help
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 19
+:text stdout_contains 19
 help_target=<none>
 
 :command run
@@ -1369,16 +1371,16 @@ help_target=<none>
 :blob args 8
 help run
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command0=help
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 16
+:text stdout_contains 16
 help_target=run
 
 :command run
@@ -1387,22 +1389,22 @@ help_target=run
 :blob args 8
 run help
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 13
+:text stdout_contains 13
 command0=run
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command1=help
 
-:blob stdout_contains 16
+:text stdout_contains 16
 help_parent=run
 
-:blob stdout_contains 19
+:text stdout_contains 19
 help_target=<none>
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -1413,7 +1415,7 @@ version
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -1421,14 +1423,14 @@ app: 1.2.3
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 21
+:text stderr_contains 21
 Show help for command
-:blob stderr_contains 16
+:text stderr_contains 16
 Show app version
 
 :test help_command__version_command__no_auto_help__no_auto_version
@@ -1444,13 +1446,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -1459,16 +1461,16 @@ errors=0
 :blob args 4
 help
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command0=help
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 19
+:text stdout_contains 19
 help_target=<none>
 
 :command run
@@ -1477,16 +1479,16 @@ help_target=<none>
 :blob args 8
 help run
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command0=help
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 16
+:text stdout_contains 16
 help_target=run
 
 :command run
@@ -1495,22 +1497,22 @@ help_target=run
 :blob args 8
 run help
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 13
+:text stdout_contains 13
 command0=run
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command1=help
 
-:blob stdout_contains 16
+:text stdout_contains 16
 help_parent=run
 
-:blob stdout_contains 19
+:text stdout_contains 19
 help_target=<none>
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -1519,13 +1521,13 @@ errors=0
 :blob args 7
 version
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 17
+:text stdout_contains 17
 command0=version
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -1534,14 +1536,14 @@ errors=0
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 21
+:text stderr_contains 21
 Show help for command
-:blob stderr_contains 16
+:text stderr_contains 16
 Show app version
 
 :test help_command__version_flag
@@ -1557,13 +1559,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -1574,7 +1576,7 @@ help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -1584,7 +1586,7 @@ help run
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 14
+:text stderr_contains 14
 Usage: app run
 :command run
 :blob executable 31
@@ -1594,7 +1596,7 @@ run help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 14
+:text stderr_contains 14
 Usage: app run
 :command run
 :blob executable 31
@@ -1604,7 +1606,7 @@ Usage: app run
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -1614,7 +1616,7 @@ app: 1.2.3
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -1622,14 +1624,14 @@ app: 1.2.3
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 9
+:text stderr_contains 9
 --version
-:blob stderr_contains 21
+:text stderr_contains 21
 Show help for command
 
 :test help_command__version_flag__no_auto_version
@@ -1645,13 +1647,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -1662,7 +1664,7 @@ help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -1672,7 +1674,7 @@ help run
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 14
+:text stderr_contains 14
 Usage: app run
 :command run
 :blob executable 31
@@ -1682,7 +1684,7 @@ run help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 14
+:text stderr_contains 14
 Usage: app run
 :command run
 :blob executable 31
@@ -1690,19 +1692,19 @@ Usage: app run
 :blob args 12
 --version -v
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=0
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 16
+:text stdout_contains 16
 version_value=1
 
-:blob stdout_contains 18
+:text stdout_contains 18
 version_present=1
 
 :command run
@@ -1711,14 +1713,14 @@ version_present=1
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 9
+:text stderr_contains 9
 --version
-:blob stderr_contains 21
+:text stderr_contains 21
 Show help for command
 
 :test help_command__version_flag__no_auto_help
@@ -1734,13 +1736,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -1749,16 +1751,16 @@ errors=0
 :blob args 4
 help
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command0=help
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 19
+:text stdout_contains 19
 help_target=<none>
 
 :command run
@@ -1767,16 +1769,16 @@ help_target=<none>
 :blob args 8
 help run
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command0=help
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 16
+:text stdout_contains 16
 help_target=run
 
 :command run
@@ -1785,22 +1787,22 @@ help_target=run
 :blob args 8
 run help
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 13
+:text stdout_contains 13
 command0=run
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command1=help
 
-:blob stdout_contains 16
+:text stdout_contains 16
 help_parent=run
 
-:blob stdout_contains 19
+:text stdout_contains 19
 help_target=<none>
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -1811,7 +1813,7 @@ errors=0
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -1821,7 +1823,7 @@ app: 1.2.3
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -1829,14 +1831,14 @@ app: 1.2.3
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 9
+:text stderr_contains 9
 --version
-:blob stderr_contains 21
+:text stderr_contains 21
 Show help for command
 
 :test help_command__version_flag__no_auto_help__no_auto_version
@@ -1852,13 +1854,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -1867,16 +1869,16 @@ errors=0
 :blob args 4
 help
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command0=help
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 19
+:text stdout_contains 19
 help_target=<none>
 
 :command run
@@ -1885,16 +1887,16 @@ help_target=<none>
 :blob args 8
 help run
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command0=help
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 16
+:text stdout_contains 16
 help_target=run
 
 :command run
@@ -1903,22 +1905,22 @@ help_target=run
 :blob args 8
 run help
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 13
+:text stdout_contains 13
 command0=run
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command1=help
 
-:blob stdout_contains 16
+:text stdout_contains 16
 help_parent=run
 
-:blob stdout_contains 19
+:text stdout_contains 19
 help_target=<none>
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -1927,19 +1929,19 @@ errors=0
 :blob args 12
 --version -v
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=0
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 16
+:text stdout_contains 16
 version_value=1
 
-:blob stdout_contains 18
+:text stdout_contains 18
 version_present=1
 
 :command run
@@ -1948,14 +1950,14 @@ version_present=1
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 9
+:text stderr_contains 9
 --version
-:blob stderr_contains 21
+:text stderr_contains 21
 Show help for command
 
 :test help_command__version_flag__version_command
@@ -1971,13 +1973,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -1988,7 +1990,7 @@ help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -1998,7 +2000,7 @@ help run
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 14
+:text stderr_contains 14
 Usage: app run
 :command run
 :blob executable 31
@@ -2008,7 +2010,7 @@ run help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 14
+:text stderr_contains 14
 Usage: app run
 :command run
 :blob executable 31
@@ -2018,7 +2020,7 @@ Usage: app run
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -2028,7 +2030,7 @@ app: 1.2.3
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -2038,7 +2040,7 @@ version
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -2046,16 +2048,16 @@ app: 1.2.3
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 9
+:text stderr_contains 9
 --version
-:blob stderr_contains 21
+:text stderr_contains 21
 Show help for command
-:blob stderr_contains 16
+:text stderr_contains 16
 Show app version
 
 :test help_command__version_flag__version_command__no_auto_version
@@ -2071,13 +2073,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -2088,7 +2090,7 @@ help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -2098,7 +2100,7 @@ help run
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 14
+:text stderr_contains 14
 Usage: app run
 :command run
 :blob executable 31
@@ -2108,7 +2110,7 @@ run help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 14
+:text stderr_contains 14
 Usage: app run
 :command run
 :blob executable 31
@@ -2116,19 +2118,19 @@ Usage: app run
 :blob args 12
 --version -v
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=0
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 16
+:text stdout_contains 16
 version_value=1
 
-:blob stdout_contains 18
+:text stdout_contains 18
 version_present=1
 
 :command run
@@ -2137,13 +2139,13 @@ version_present=1
 :blob args 7
 version
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 17
+:text stdout_contains 17
 command0=version
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -2152,16 +2154,16 @@ errors=0
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 9
+:text stderr_contains 9
 --version
-:blob stderr_contains 21
+:text stderr_contains 21
 Show help for command
-:blob stderr_contains 16
+:text stderr_contains 16
 Show app version
 
 :test help_command__version_flag__version_command__no_auto_help
@@ -2177,13 +2179,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -2192,16 +2194,16 @@ errors=0
 :blob args 4
 help
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command0=help
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 19
+:text stdout_contains 19
 help_target=<none>
 
 :command run
@@ -2210,16 +2212,16 @@ help_target=<none>
 :blob args 8
 help run
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command0=help
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 16
+:text stdout_contains 16
 help_target=run
 
 :command run
@@ -2228,22 +2230,22 @@ help_target=run
 :blob args 8
 run help
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 13
+:text stdout_contains 13
 command0=run
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command1=help
 
-:blob stdout_contains 16
+:text stdout_contains 16
 help_parent=run
 
-:blob stdout_contains 19
+:text stdout_contains 19
 help_target=<none>
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -2254,7 +2256,7 @@ errors=0
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -2264,7 +2266,7 @@ app: 1.2.3
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -2274,7 +2276,7 @@ version
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -2282,16 +2284,16 @@ app: 1.2.3
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 9
+:text stderr_contains 9
 --version
-:blob stderr_contains 21
+:text stderr_contains 21
 Show help for command
-:blob stderr_contains 16
+:text stderr_contains 16
 Show app version
 
 :test help_command__version_flag__version_command__no_auto_help__no_auto_version
@@ -2307,13 +2309,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -2322,16 +2324,16 @@ errors=0
 :blob args 4
 help
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command0=help
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 19
+:text stdout_contains 19
 help_target=<none>
 
 :command run
@@ -2340,16 +2342,16 @@ help_target=<none>
 :blob args 8
 help run
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command0=help
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 16
+:text stdout_contains 16
 help_target=run
 
 :command run
@@ -2358,22 +2360,22 @@ help_target=run
 :blob args 8
 run help
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 13
+:text stdout_contains 13
 command0=run
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command1=help
 
-:blob stdout_contains 16
+:text stdout_contains 16
 help_parent=run
 
-:blob stdout_contains 19
+:text stdout_contains 19
 help_target=<none>
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -2382,19 +2384,19 @@ errors=0
 :blob args 12
 --version -v
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=0
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 16
+:text stdout_contains 16
 version_value=1
 
-:blob stdout_contains 18
+:text stdout_contains 18
 version_present=1
 
 :command run
@@ -2403,13 +2405,13 @@ version_present=1
 :blob args 7
 version
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 17
+:text stdout_contains 17
 command0=version
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -2418,16 +2420,16 @@ errors=0
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 9
+:text stderr_contains 9
 --version
-:blob stderr_contains 21
+:text stderr_contains 21
 Show help for command
-:blob stderr_contains 16
+:text stderr_contains 16
 Show app version
 
 :test help_flag
@@ -2443,13 +2445,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -2460,7 +2462,7 @@ errors=0
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -2470,7 +2472,7 @@ Usage: app
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -2478,12 +2480,12 @@ Usage: app
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 6
+:text stderr_contains 6
 --help
 
 :test help_flag__no_auto_version
@@ -2499,13 +2501,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -2516,7 +2518,7 @@ errors=0
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -2526,7 +2528,7 @@ Usage: app
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -2534,12 +2536,12 @@ Usage: app
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 6
+:text stderr_contains 6
 --help
 
 :test help_flag__no_auto_help
@@ -2555,13 +2557,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -2570,19 +2572,19 @@ errors=0
 :blob args 9
 --help -h
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=0
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 13
+:text stdout_contains 13
 help_value=1
 
-:blob stdout_contains 15
+:text stdout_contains 15
 help_present=1
 
 :command run
@@ -2591,12 +2593,12 @@ help_present=1
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 6
+:text stderr_contains 6
 --help
 
 :test help_flag__no_auto_help__no_auto_version
@@ -2612,13 +2614,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -2627,19 +2629,19 @@ errors=0
 :blob args 9
 --help -h
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=0
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 13
+:text stdout_contains 13
 help_value=1
 
-:blob stdout_contains 15
+:text stdout_contains 15
 help_present=1
 
 :command run
@@ -2648,12 +2650,12 @@ help_present=1
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 6
+:text stderr_contains 6
 --help
 
 :test help_flag__version_command
@@ -2669,13 +2671,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -2686,7 +2688,7 @@ errors=0
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -2696,7 +2698,7 @@ Usage: app
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -2706,7 +2708,7 @@ version
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -2714,14 +2716,14 @@ app: 1.2.3
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 6
+:text stderr_contains 6
 --help
-:blob stderr_contains 16
+:text stderr_contains 16
 Show app version
 
 :test help_flag__version_command__no_auto_version
@@ -2737,13 +2739,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -2754,7 +2756,7 @@ errors=0
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -2764,7 +2766,7 @@ Usage: app
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -2772,13 +2774,13 @@ Usage: app
 :blob args 7
 version
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 17
+:text stdout_contains 17
 command0=version
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -2787,14 +2789,14 @@ errors=0
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 6
+:text stderr_contains 6
 --help
-:blob stderr_contains 16
+:text stderr_contains 16
 Show app version
 
 :test help_flag__version_command__no_auto_help
@@ -2810,13 +2812,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -2825,19 +2827,19 @@ errors=0
 :blob args 9
 --help -h
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=0
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 13
+:text stdout_contains 13
 help_value=1
 
-:blob stdout_contains 15
+:text stdout_contains 15
 help_present=1
 
 :command run
@@ -2848,7 +2850,7 @@ version
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -2856,14 +2858,14 @@ app: 1.2.3
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 6
+:text stderr_contains 6
 --help
-:blob stderr_contains 16
+:text stderr_contains 16
 Show app version
 
 :test help_flag__version_command__no_auto_help__no_auto_version
@@ -2879,13 +2881,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -2894,19 +2896,19 @@ errors=0
 :blob args 9
 --help -h
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=0
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 13
+:text stdout_contains 13
 help_value=1
 
-:blob stdout_contains 15
+:text stdout_contains 15
 help_present=1
 
 :command run
@@ -2915,13 +2917,13 @@ help_present=1
 :blob args 7
 version
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 17
+:text stdout_contains 17
 command0=version
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -2930,14 +2932,14 @@ errors=0
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 6
+:text stderr_contains 6
 --help
-:blob stderr_contains 16
+:text stderr_contains 16
 Show app version
 
 :test help_flag__version_flag
@@ -2953,13 +2955,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -2970,7 +2972,7 @@ errors=0
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -2980,7 +2982,7 @@ Usage: app
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -2990,7 +2992,7 @@ Usage: app
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -3000,7 +3002,7 @@ app: 1.2.3
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -3008,14 +3010,14 @@ app: 1.2.3
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 6
+:text stderr_contains 6
 --help
-:blob stderr_contains 9
+:text stderr_contains 9
 --version
 
 :test help_flag__version_flag__no_auto_version
@@ -3031,13 +3033,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -3048,7 +3050,7 @@ errors=0
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -3058,7 +3060,7 @@ Usage: app
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -3066,19 +3068,19 @@ Usage: app
 :blob args 12
 --version -v
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=0
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 16
+:text stdout_contains 16
 version_value=1
 
-:blob stdout_contains 18
+:text stdout_contains 18
 version_present=1
 
 :command run
@@ -3087,14 +3089,14 @@ version_present=1
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 6
+:text stderr_contains 6
 --help
-:blob stderr_contains 9
+:text stderr_contains 9
 --version
 
 :test help_flag__version_flag__no_auto_help
@@ -3110,13 +3112,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -3125,19 +3127,19 @@ errors=0
 :blob args 9
 --help -h
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=0
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 13
+:text stdout_contains 13
 help_value=1
 
-:blob stdout_contains 15
+:text stdout_contains 15
 help_present=1
 
 :command run
@@ -3148,7 +3150,7 @@ help_present=1
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -3158,7 +3160,7 @@ app: 1.2.3
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -3166,14 +3168,14 @@ app: 1.2.3
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 6
+:text stderr_contains 6
 --help
-:blob stderr_contains 9
+:text stderr_contains 9
 --version
 
 :test help_flag__version_flag__no_auto_help__no_auto_version
@@ -3189,13 +3191,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -3204,19 +3206,19 @@ errors=0
 :blob args 9
 --help -h
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=0
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 13
+:text stdout_contains 13
 help_value=1
 
-:blob stdout_contains 15
+:text stdout_contains 15
 help_present=1
 
 :command run
@@ -3225,19 +3227,19 @@ help_present=1
 :blob args 12
 --version -v
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=0
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 16
+:text stdout_contains 16
 version_value=1
 
-:blob stdout_contains 18
+:text stdout_contains 18
 version_present=1
 
 :command run
@@ -3246,25 +3248,25 @@ version_present=1
 :blob args 22
 --help -h --version -v
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=0
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 13
+:text stdout_contains 13
 help_value=1
 
-:blob stdout_contains 15
+:text stdout_contains 15
 help_present=1
 
-:blob stdout_contains 16
+:text stdout_contains 16
 version_value=1
 
-:blob stdout_contains 18
+:text stdout_contains 18
 version_present=1
 
 :command run
@@ -3273,22 +3275,22 @@ version_present=1
 :blob args 3
 -hv
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 13
+:text stdout_contains 13
 help_value=1
 
-:blob stdout_contains 15
+:text stdout_contains 15
 help_present=1
 
-:blob stdout_contains 16
+:text stdout_contains 16
 version_value=1
 
-:blob stdout_contains 18
+:text stdout_contains 18
 version_present=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -3297,14 +3299,14 @@ errors=0
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 6
+:text stderr_contains 6
 --help
-:blob stderr_contains 9
+:text stderr_contains 9
 --version
 
 :test help_flag__version_flag__version_command
@@ -3320,13 +3322,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -3337,7 +3339,7 @@ errors=0
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -3347,7 +3349,7 @@ Usage: app
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -3357,7 +3359,7 @@ Usage: app
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -3367,7 +3369,7 @@ app: 1.2.3
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -3377,7 +3379,7 @@ version
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -3385,16 +3387,16 @@ app: 1.2.3
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 6
+:text stderr_contains 6
 --help
-:blob stderr_contains 9
+:text stderr_contains 9
 --version
-:blob stderr_contains 16
+:text stderr_contains 16
 Show app version
 
 :test help_flag__version_flag__version_command__no_auto_version
@@ -3410,13 +3412,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -3427,7 +3429,7 @@ errors=0
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -3437,7 +3439,7 @@ Usage: app
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -3445,19 +3447,19 @@ Usage: app
 :blob args 12
 --version -v
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=0
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 16
+:text stdout_contains 16
 version_value=1
 
-:blob stdout_contains 18
+:text stdout_contains 18
 version_present=1
 
 :command run
@@ -3466,13 +3468,13 @@ version_present=1
 :blob args 7
 version
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 17
+:text stdout_contains 17
 command0=version
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -3481,16 +3483,16 @@ errors=0
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 6
+:text stderr_contains 6
 --help
-:blob stderr_contains 9
+:text stderr_contains 9
 --version
-:blob stderr_contains 16
+:text stderr_contains 16
 Show app version
 
 :test help_flag__version_flag__version_command__no_auto_help
@@ -3506,13 +3508,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -3521,19 +3523,19 @@ errors=0
 :blob args 9
 --help -h
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=0
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 13
+:text stdout_contains 13
 help_value=1
 
-:blob stdout_contains 15
+:text stdout_contains 15
 help_present=1
 
 :command run
@@ -3544,7 +3546,7 @@ help_present=1
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -3554,7 +3556,7 @@ app: 1.2.3
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -3564,7 +3566,7 @@ version
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -3572,16 +3574,16 @@ app: 1.2.3
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 6
+:text stderr_contains 6
 --help
-:blob stderr_contains 9
+:text stderr_contains 9
 --version
-:blob stderr_contains 16
+:text stderr_contains 16
 Show app version
 
 :test help_flag__version_flag__version_command__no_auto_help__no_auto_version
@@ -3597,13 +3599,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -3612,19 +3614,19 @@ errors=0
 :blob args 9
 --help -h
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=0
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 13
+:text stdout_contains 13
 help_value=1
 
-:blob stdout_contains 15
+:text stdout_contains 15
 help_present=1
 
 :command run
@@ -3633,19 +3635,19 @@ help_present=1
 :blob args 12
 --version -v
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=0
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 16
+:text stdout_contains 16
 version_value=1
 
-:blob stdout_contains 18
+:text stdout_contains 18
 version_present=1
 
 :command run
@@ -3654,13 +3656,13 @@ version_present=1
 :blob args 7
 version
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 17
+:text stdout_contains 17
 command0=version
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -3669,25 +3671,25 @@ errors=0
 :blob args 22
 --help -h --version -v
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=0
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 13
+:text stdout_contains 13
 help_value=1
 
-:blob stdout_contains 15
+:text stdout_contains 15
 help_present=1
 
-:blob stdout_contains 16
+:text stdout_contains 16
 version_value=1
 
-:blob stdout_contains 18
+:text stdout_contains 18
 version_present=1
 
 :command run
@@ -3696,22 +3698,22 @@ version_present=1
 :blob args 3
 -hv
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 13
+:text stdout_contains 13
 help_value=1
 
-:blob stdout_contains 15
+:text stdout_contains 15
 help_present=1
 
-:blob stdout_contains 16
+:text stdout_contains 16
 version_value=1
 
-:blob stdout_contains 18
+:text stdout_contains 18
 version_present=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -3720,16 +3722,16 @@ errors=0
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 6
+:text stderr_contains 6
 --help
-:blob stderr_contains 9
+:text stderr_contains 9
 --version
-:blob stderr_contains 16
+:text stderr_contains 16
 Show app version
 
 :test help_flag__help_command
@@ -3745,13 +3747,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -3762,7 +3764,7 @@ errors=0
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -3772,7 +3774,7 @@ Usage: app
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -3782,7 +3784,7 @@ help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -3792,7 +3794,7 @@ help run
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 14
+:text stderr_contains 14
 Usage: app run
 :command run
 :blob executable 31
@@ -3802,7 +3804,7 @@ run help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 14
+:text stderr_contains 14
 Usage: app run
 :command run
 :blob executable 31
@@ -3810,14 +3812,14 @@ Usage: app run
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 6
+:text stderr_contains 6
 --help
-:blob stderr_contains 21
+:text stderr_contains 21
 Show help for command
 
 :test help_flag__help_command__no_auto_version
@@ -3833,13 +3835,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -3850,7 +3852,7 @@ errors=0
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -3860,7 +3862,7 @@ Usage: app
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -3870,7 +3872,7 @@ help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -3880,7 +3882,7 @@ help run
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 14
+:text stderr_contains 14
 Usage: app run
 :command run
 :blob executable 31
@@ -3890,7 +3892,7 @@ run help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 14
+:text stderr_contains 14
 Usage: app run
 :command run
 :blob executable 31
@@ -3898,14 +3900,14 @@ Usage: app run
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 6
+:text stderr_contains 6
 --help
-:blob stderr_contains 21
+:text stderr_contains 21
 Show help for command
 
 :test help_flag__help_command__no_auto_help
@@ -3921,13 +3923,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -3936,19 +3938,19 @@ errors=0
 :blob args 9
 --help -h
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=0
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 13
+:text stdout_contains 13
 help_value=1
 
-:blob stdout_contains 15
+:text stdout_contains 15
 help_present=1
 
 :command run
@@ -3957,16 +3959,16 @@ help_present=1
 :blob args 4
 help
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command0=help
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 19
+:text stdout_contains 19
 help_target=<none>
 
 :command run
@@ -3975,16 +3977,16 @@ help_target=<none>
 :blob args 8
 help run
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command0=help
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 16
+:text stdout_contains 16
 help_target=run
 
 :command run
@@ -3993,22 +3995,22 @@ help_target=run
 :blob args 8
 run help
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 13
+:text stdout_contains 13
 command0=run
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command1=help
 
-:blob stdout_contains 16
+:text stdout_contains 16
 help_parent=run
 
-:blob stdout_contains 19
+:text stdout_contains 19
 help_target=<none>
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -4017,14 +4019,14 @@ errors=0
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 6
+:text stderr_contains 6
 --help
-:blob stderr_contains 21
+:text stderr_contains 21
 Show help for command
 
 :test help_flag__help_command__no_auto_help__no_auto_version
@@ -4040,13 +4042,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -4055,19 +4057,19 @@ errors=0
 :blob args 9
 --help -h
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=0
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 13
+:text stdout_contains 13
 help_value=1
 
-:blob stdout_contains 15
+:text stdout_contains 15
 help_present=1
 
 :command run
@@ -4076,16 +4078,16 @@ help_present=1
 :blob args 4
 help
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command0=help
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 19
+:text stdout_contains 19
 help_target=<none>
 
 :command run
@@ -4094,16 +4096,16 @@ help_target=<none>
 :blob args 8
 help run
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command0=help
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 16
+:text stdout_contains 16
 help_target=run
 
 :command run
@@ -4112,22 +4114,22 @@ help_target=run
 :blob args 8
 run help
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 13
+:text stdout_contains 13
 command0=run
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command1=help
 
-:blob stdout_contains 16
+:text stdout_contains 16
 help_parent=run
 
-:blob stdout_contains 19
+:text stdout_contains 19
 help_target=<none>
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -4136,14 +4138,14 @@ errors=0
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 6
+:text stderr_contains 6
 --help
-:blob stderr_contains 21
+:text stderr_contains 21
 Show help for command
 
 :test help_flag__help_command__version_command
@@ -4159,13 +4161,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -4176,7 +4178,7 @@ errors=0
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -4186,7 +4188,7 @@ Usage: app
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -4196,7 +4198,7 @@ help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -4206,7 +4208,7 @@ help run
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 14
+:text stderr_contains 14
 Usage: app run
 :command run
 :blob executable 31
@@ -4216,7 +4218,7 @@ run help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 14
+:text stderr_contains 14
 Usage: app run
 :command run
 :blob executable 31
@@ -4226,7 +4228,7 @@ version
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -4234,16 +4236,16 @@ app: 1.2.3
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 6
+:text stderr_contains 6
 --help
-:blob stderr_contains 21
+:text stderr_contains 21
 Show help for command
-:blob stderr_contains 16
+:text stderr_contains 16
 Show app version
 
 :test help_flag__help_command__version_command__no_auto_version
@@ -4259,13 +4261,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -4276,7 +4278,7 @@ errors=0
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -4286,7 +4288,7 @@ Usage: app
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -4296,7 +4298,7 @@ help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -4306,7 +4308,7 @@ help run
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 14
+:text stderr_contains 14
 Usage: app run
 :command run
 :blob executable 31
@@ -4316,7 +4318,7 @@ run help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 14
+:text stderr_contains 14
 Usage: app run
 :command run
 :blob executable 31
@@ -4324,13 +4326,13 @@ Usage: app run
 :blob args 7
 version
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 17
+:text stdout_contains 17
 command0=version
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -4339,16 +4341,16 @@ errors=0
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 6
+:text stderr_contains 6
 --help
-:blob stderr_contains 21
+:text stderr_contains 21
 Show help for command
-:blob stderr_contains 16
+:text stderr_contains 16
 Show app version
 
 :test help_flag__help_command__version_command__no_auto_help
@@ -4364,13 +4366,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -4379,19 +4381,19 @@ errors=0
 :blob args 9
 --help -h
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=0
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 13
+:text stdout_contains 13
 help_value=1
 
-:blob stdout_contains 15
+:text stdout_contains 15
 help_present=1
 
 :command run
@@ -4400,16 +4402,16 @@ help_present=1
 :blob args 4
 help
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command0=help
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 19
+:text stdout_contains 19
 help_target=<none>
 
 :command run
@@ -4418,16 +4420,16 @@ help_target=<none>
 :blob args 8
 help run
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command0=help
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 16
+:text stdout_contains 16
 help_target=run
 
 :command run
@@ -4436,22 +4438,22 @@ help_target=run
 :blob args 8
 run help
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 13
+:text stdout_contains 13
 command0=run
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command1=help
 
-:blob stdout_contains 16
+:text stdout_contains 16
 help_parent=run
 
-:blob stdout_contains 19
+:text stdout_contains 19
 help_target=<none>
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -4462,7 +4464,7 @@ version
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -4470,16 +4472,16 @@ app: 1.2.3
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 6
+:text stderr_contains 6
 --help
-:blob stderr_contains 21
+:text stderr_contains 21
 Show help for command
-:blob stderr_contains 16
+:text stderr_contains 16
 Show app version
 
 :test help_flag__help_command__version_command__no_auto_help__no_auto_version
@@ -4495,13 +4497,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -4510,19 +4512,19 @@ errors=0
 :blob args 9
 --help -h
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=0
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 13
+:text stdout_contains 13
 help_value=1
 
-:blob stdout_contains 15
+:text stdout_contains 15
 help_present=1
 
 :command run
@@ -4531,16 +4533,16 @@ help_present=1
 :blob args 4
 help
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command0=help
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 19
+:text stdout_contains 19
 help_target=<none>
 
 :command run
@@ -4549,16 +4551,16 @@ help_target=<none>
 :blob args 8
 help run
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command0=help
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 16
+:text stdout_contains 16
 help_target=run
 
 :command run
@@ -4567,22 +4569,22 @@ help_target=run
 :blob args 8
 run help
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 13
+:text stdout_contains 13
 command0=run
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command1=help
 
-:blob stdout_contains 16
+:text stdout_contains 16
 help_parent=run
 
-:blob stdout_contains 19
+:text stdout_contains 19
 help_target=<none>
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -4591,13 +4593,13 @@ errors=0
 :blob args 7
 version
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 17
+:text stdout_contains 17
 command0=version
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -4606,16 +4608,16 @@ errors=0
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 6
+:text stderr_contains 6
 --help
-:blob stderr_contains 21
+:text stderr_contains 21
 Show help for command
-:blob stderr_contains 16
+:text stderr_contains 16
 Show app version
 
 :test help_flag__help_command__version_flag
@@ -4631,13 +4633,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -4648,7 +4650,7 @@ errors=0
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -4658,7 +4660,7 @@ Usage: app
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -4668,7 +4670,7 @@ help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -4678,7 +4680,7 @@ help run
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 14
+:text stderr_contains 14
 Usage: app run
 :command run
 :blob executable 31
@@ -4688,7 +4690,7 @@ run help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 14
+:text stderr_contains 14
 Usage: app run
 :command run
 :blob executable 31
@@ -4698,7 +4700,7 @@ Usage: app run
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -4708,7 +4710,7 @@ app: 1.2.3
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -4716,16 +4718,16 @@ app: 1.2.3
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 6
+:text stderr_contains 6
 --help
-:blob stderr_contains 9
+:text stderr_contains 9
 --version
-:blob stderr_contains 21
+:text stderr_contains 21
 Show help for command
 
 :test help_flag__help_command__version_flag__no_auto_version
@@ -4741,13 +4743,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -4758,7 +4760,7 @@ errors=0
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -4768,7 +4770,7 @@ Usage: app
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -4778,7 +4780,7 @@ help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -4788,7 +4790,7 @@ help run
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 14
+:text stderr_contains 14
 Usage: app run
 :command run
 :blob executable 31
@@ -4798,7 +4800,7 @@ run help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 14
+:text stderr_contains 14
 Usage: app run
 :command run
 :blob executable 31
@@ -4806,19 +4808,19 @@ Usage: app run
 :blob args 12
 --version -v
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=0
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 16
+:text stdout_contains 16
 version_value=1
 
-:blob stdout_contains 18
+:text stdout_contains 18
 version_present=1
 
 :command run
@@ -4827,16 +4829,16 @@ version_present=1
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 6
+:text stderr_contains 6
 --help
-:blob stderr_contains 9
+:text stderr_contains 9
 --version
-:blob stderr_contains 21
+:text stderr_contains 21
 Show help for command
 
 :test help_flag__help_command__version_flag__no_auto_help
@@ -4852,13 +4854,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -4867,19 +4869,19 @@ errors=0
 :blob args 9
 --help -h
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=0
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 13
+:text stdout_contains 13
 help_value=1
 
-:blob stdout_contains 15
+:text stdout_contains 15
 help_present=1
 
 :command run
@@ -4888,16 +4890,16 @@ help_present=1
 :blob args 4
 help
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command0=help
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 19
+:text stdout_contains 19
 help_target=<none>
 
 :command run
@@ -4906,16 +4908,16 @@ help_target=<none>
 :blob args 8
 help run
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command0=help
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 16
+:text stdout_contains 16
 help_target=run
 
 :command run
@@ -4924,22 +4926,22 @@ help_target=run
 :blob args 8
 run help
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 13
+:text stdout_contains 13
 command0=run
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command1=help
 
-:blob stdout_contains 16
+:text stdout_contains 16
 help_parent=run
 
-:blob stdout_contains 19
+:text stdout_contains 19
 help_target=<none>
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -4950,7 +4952,7 @@ errors=0
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -4960,7 +4962,7 @@ app: 1.2.3
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -4968,16 +4970,16 @@ app: 1.2.3
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 6
+:text stderr_contains 6
 --help
-:blob stderr_contains 9
+:text stderr_contains 9
 --version
-:blob stderr_contains 21
+:text stderr_contains 21
 Show help for command
 
 :test help_flag__help_command__version_flag__no_auto_help__no_auto_version
@@ -4993,13 +4995,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -5008,19 +5010,19 @@ errors=0
 :blob args 9
 --help -h
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=0
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 13
+:text stdout_contains 13
 help_value=1
 
-:blob stdout_contains 15
+:text stdout_contains 15
 help_present=1
 
 :command run
@@ -5029,16 +5031,16 @@ help_present=1
 :blob args 4
 help
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command0=help
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 19
+:text stdout_contains 19
 help_target=<none>
 
 :command run
@@ -5047,16 +5049,16 @@ help_target=<none>
 :blob args 8
 help run
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command0=help
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 16
+:text stdout_contains 16
 help_target=run
 
 :command run
@@ -5065,22 +5067,22 @@ help_target=run
 :blob args 8
 run help
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 13
+:text stdout_contains 13
 command0=run
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command1=help
 
-:blob stdout_contains 16
+:text stdout_contains 16
 help_parent=run
 
-:blob stdout_contains 19
+:text stdout_contains 19
 help_target=<none>
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -5089,19 +5091,19 @@ errors=0
 :blob args 12
 --version -v
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=0
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 16
+:text stdout_contains 16
 version_value=1
 
-:blob stdout_contains 18
+:text stdout_contains 18
 version_present=1
 
 :command run
@@ -5110,25 +5112,25 @@ version_present=1
 :blob args 22
 --help -h --version -v
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=0
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 13
+:text stdout_contains 13
 help_value=1
 
-:blob stdout_contains 15
+:text stdout_contains 15
 help_present=1
 
-:blob stdout_contains 16
+:text stdout_contains 16
 version_value=1
 
-:blob stdout_contains 18
+:text stdout_contains 18
 version_present=1
 
 :command run
@@ -5137,22 +5139,22 @@ version_present=1
 :blob args 3
 -hv
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 13
+:text stdout_contains 13
 help_value=1
 
-:blob stdout_contains 15
+:text stdout_contains 15
 help_present=1
 
-:blob stdout_contains 16
+:text stdout_contains 16
 version_value=1
 
-:blob stdout_contains 18
+:text stdout_contains 18
 version_present=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -5161,16 +5163,16 @@ errors=0
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 6
+:text stderr_contains 6
 --help
-:blob stderr_contains 9
+:text stderr_contains 9
 --version
-:blob stderr_contains 21
+:text stderr_contains 21
 Show help for command
 
 :test help_flag__help_command__version_flag__version_command
@@ -5186,13 +5188,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -5203,7 +5205,7 @@ errors=0
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -5213,7 +5215,7 @@ Usage: app
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -5223,7 +5225,7 @@ help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -5233,7 +5235,7 @@ help run
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 14
+:text stderr_contains 14
 Usage: app run
 :command run
 :blob executable 31
@@ -5243,7 +5245,7 @@ run help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 14
+:text stderr_contains 14
 Usage: app run
 :command run
 :blob executable 31
@@ -5253,7 +5255,7 @@ Usage: app run
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -5263,7 +5265,7 @@ app: 1.2.3
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -5273,7 +5275,7 @@ version
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -5281,18 +5283,18 @@ app: 1.2.3
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 6
+:text stderr_contains 6
 --help
-:blob stderr_contains 9
+:text stderr_contains 9
 --version
-:blob stderr_contains 21
+:text stderr_contains 21
 Show help for command
-:blob stderr_contains 16
+:text stderr_contains 16
 Show app version
 
 :test help_flag__help_command__version_flag__version_command__no_auto_version
@@ -5308,13 +5310,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -5325,7 +5327,7 @@ errors=0
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -5335,7 +5337,7 @@ Usage: app
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -5345,7 +5347,7 @@ help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
 :command run
 :blob executable 31
@@ -5355,7 +5357,7 @@ help run
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 14
+:text stderr_contains 14
 Usage: app run
 :command run
 :blob executable 31
@@ -5365,7 +5367,7 @@ run help
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 14
+:text stderr_contains 14
 Usage: app run
 :command run
 :blob executable 31
@@ -5373,19 +5375,19 @@ Usage: app run
 :blob args 12
 --version -v
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=0
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 16
+:text stdout_contains 16
 version_value=1
 
-:blob stdout_contains 18
+:text stdout_contains 18
 version_present=1
 
 :command run
@@ -5394,13 +5396,13 @@ version_present=1
 :blob args 7
 version
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 17
+:text stdout_contains 17
 command0=version
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -5409,18 +5411,18 @@ errors=0
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 6
+:text stderr_contains 6
 --help
-:blob stderr_contains 9
+:text stderr_contains 9
 --version
-:blob stderr_contains 21
+:text stderr_contains 21
 Show help for command
-:blob stderr_contains 16
+:text stderr_contains 16
 Show app version
 
 :test help_flag__help_command__version_flag__version_command__no_auto_help
@@ -5436,13 +5438,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -5451,19 +5453,19 @@ errors=0
 :blob args 9
 --help -h
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=0
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 13
+:text stdout_contains 13
 help_value=1
 
-:blob stdout_contains 15
+:text stdout_contains 15
 help_present=1
 
 :command run
@@ -5472,16 +5474,16 @@ help_present=1
 :blob args 4
 help
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command0=help
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 19
+:text stdout_contains 19
 help_target=<none>
 
 :command run
@@ -5490,16 +5492,16 @@ help_target=<none>
 :blob args 8
 help run
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command0=help
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 16
+:text stdout_contains 16
 help_target=run
 
 :command run
@@ -5508,22 +5510,22 @@ help_target=run
 :blob args 8
 run help
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 13
+:text stdout_contains 13
 command0=run
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command1=help
 
-:blob stdout_contains 16
+:text stdout_contains 16
 help_parent=run
 
-:blob stdout_contains 19
+:text stdout_contains 19
 help_target=<none>
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -5534,7 +5536,7 @@ errors=0
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -5544,7 +5546,7 @@ app: 1.2.3
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -5554,7 +5556,7 @@ version
 :int return 0
 :blob stdout 0
 
-:blob stderr_contains 10
+:text stderr_contains 10
 app: 1.2.3
 :command run
 :blob executable 31
@@ -5562,18 +5564,18 @@ app: 1.2.3
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 6
+:text stderr_contains 6
 --help
-:blob stderr_contains 9
+:text stderr_contains 9
 --version
-:blob stderr_contains 21
+:text stderr_contains 21
 Show help for command
-:blob stderr_contains 16
+:text stderr_contains 16
 Show app version
 
 :test help_flag__help_command__version_flag__version_command__no_auto_help__no_auto_version
@@ -5589,13 +5591,13 @@ cc
 :blob args 9
 input.txt
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -5604,19 +5606,19 @@ errors=0
 :blob args 9
 --help -h
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=0
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 13
+:text stdout_contains 13
 help_value=1
 
-:blob stdout_contains 15
+:text stdout_contains 15
 help_present=1
 
 :command run
@@ -5625,16 +5627,16 @@ help_present=1
 :blob args 4
 help
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command0=help
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 19
+:text stdout_contains 19
 help_target=<none>
 
 :command run
@@ -5643,16 +5645,16 @@ help_target=<none>
 :blob args 8
 help run
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command0=help
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 16
+:text stdout_contains 16
 help_target=run
 
 :command run
@@ -5661,22 +5663,22 @@ help_target=run
 :blob args 8
 run help
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 13
+:text stdout_contains 13
 command0=run
 
-:blob stdout_contains 14
+:text stdout_contains 14
 command1=help
 
-:blob stdout_contains 16
+:text stdout_contains 16
 help_parent=run
 
-:blob stdout_contains 19
+:text stdout_contains 19
 help_target=<none>
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -5685,19 +5687,19 @@ errors=0
 :blob args 12
 --version -v
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=0
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 16
+:text stdout_contains 16
 version_value=1
 
-:blob stdout_contains 18
+:text stdout_contains 18
 version_present=1
 
 :command run
@@ -5706,13 +5708,13 @@ version_present=1
 :blob args 7
 version
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 17
+:text stdout_contains 17
 command0=version
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -5721,25 +5723,25 @@ errors=0
 :blob args 22
 --help -h --version -v
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 14
+:text stdout_contains 14
 input_count=0
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
-:blob stdout_contains 13
+:text stdout_contains 13
 help_value=1
 
-:blob stdout_contains 15
+:text stdout_contains 15
 help_present=1
 
-:blob stdout_contains 16
+:text stdout_contains 16
 version_value=1
 
-:blob stdout_contains 18
+:text stdout_contains 18
 version_present=1
 
 :command run
@@ -5748,22 +5750,22 @@ version_present=1
 :blob args 3
 -hv
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stdout_contains 13
+:text stdout_contains 13
 help_value=1
 
-:blob stdout_contains 15
+:text stdout_contains 15
 help_present=1
 
-:blob stdout_contains 16
+:text stdout_contains 16
 version_value=1
 
-:blob stdout_contains 18
+:text stdout_contains 18
 version_present=1
 
-:blob stdout_contains 9
+:text stdout_contains 9
 errors=0
 
 :command run
@@ -5772,17 +5774,17 @@ errors=0
 :blob args 7
 __usage
 :int return 0
-:blob stdout_contains 9
+:text stdout_contains 9
 returned
 
-:blob stderr_contains 10
+:text stderr_contains 10
 Usage: app
-:blob stderr_contains 6
+:text stderr_contains 6
 --help
-:blob stderr_contains 9
+:text stderr_contains 9
 --version
-:blob stderr_contains 21
+:text stderr_contains 21
 Show help for command
-:blob stderr_contains 16
+:text stderr_contains 16
 Show app version
 

@@ -1,3 +1,5 @@
+:version 2
+
 :test an_unknown_token_is_reported_as_an_unknown_command
 :command compile
 :blob executable 2
@@ -11,7 +13,7 @@ cc
 :blob args 4
 nope
 :int return 0
-:blob stdout 50
+:text stdout 50
 errors=1
 0: Unknown command (nope)
 command=<none>
@@ -29,7 +31,7 @@ cc
 :blob args 3
 run
 :int return 0
-:blob stdout 21
+:text stdout 21
 errors=0
 command=run
 
@@ -46,7 +48,7 @@ cc
 :blob args 8
 run nope
 :int return 0
-:blob stdout 47
+:text stdout 47
 errors=1
 0: Unknown command (nope)
 command=run

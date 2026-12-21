@@ -1,3 +1,5 @@
+:version 2
+
 :test values_are_collected_in_order
 :command compile
 :blob executable 2
@@ -11,7 +13,7 @@ cc
 :blob args 17
 a.txt b.txt c.txt
 :int return 0
-:blob stdout 63
+:text stdout 63
 verbose=0
 count=3
 files[0]=a.txt
@@ -31,7 +33,7 @@ cc
 :blob args 21
 a.txt --verbose b.txt
 :int return 0
-:blob stdout 48
+:text stdout 48
 verbose=1
 count=2
 files[0]=a.txt
@@ -50,7 +52,7 @@ cc
 :blob args 27
 -- --not-a-flag a.txt b.txt
 :int return 0
-:blob stdout 70
+:text stdout 70
 verbose=0
 count=3
 files[0]=--not-a-flag
@@ -70,7 +72,7 @@ cc
 :blob args 11
 a.txt -- -v
 :int return 0
-:blob stdout 45
+:text stdout 45
 verbose=0
 count=2
 files[0]=a.txt
@@ -90,7 +92,7 @@ cc
 :blob args 15
 a.txt -- --help
 :int return 0
-:blob stdout 49
+:text stdout 49
 verbose=0
 count=2
 files[0]=a.txt
@@ -109,7 +111,7 @@ cc
 :blob args 5
 a b c
 :int return 0
-:blob stdout 33
+:text stdout 33
 sources[0]=a
 sources[1]=b
 dest=c

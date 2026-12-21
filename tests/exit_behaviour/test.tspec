@@ -1,3 +1,5 @@
+:version 2
+
 :test bad_flag_exits_nonzero_by_default
 :command compile
 :blob executable 2
@@ -13,7 +15,7 @@ cc
 :int return 1
 :blob stdout 0
 
-:blob stderr_contains 12
+:text stderr_contains 12
 Unknown flag
 :test valid_arguments_return_to_the_caller
 :command compile
@@ -28,7 +30,7 @@ cc
 :blob args 4
 -t 8
 :int return 0
-:blob stdout 9
+:text stdout 9
 survived
 
 :test usage_on_error_exit_shows
@@ -44,7 +46,7 @@ cc
 :blob args 6
 --nope
 :int return 1
-:blob stderr 104
+:text stderr 104
 ERROR: Unknown flag: --nope
 Usage: app [FLAGS]
 

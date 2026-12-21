@@ -1,3 +1,5 @@
+:version 2
+
 :test no_command_leaves_next_command_null
 :command compile
 :blob executable 2
@@ -9,7 +11,7 @@ cc
 :blob executable 22
 .side_effects/commands
 :int return 0
-:blob stdout 32
+:text stdout 32
 global.verbose=0
 command=<none>
 
@@ -26,7 +28,7 @@ cc
 :blob args 5
 build
 :int return 0
-:blob stdout 31
+:text stdout 31
 global.verbose=0
 command=build
 
@@ -43,7 +45,7 @@ cc
 :blob args 11
 run -p 9000
 :int return 0
-:blob stdout 57
+:text stdout 57
 global.verbose=0
 command=run
 run.port=9000
@@ -62,7 +64,7 @@ cc
 :blob args 13
 --verbose run
 :int return 0
-:blob stdout 57
+:text stdout 57
 global.verbose=1
 command=run
 run.port=8080
@@ -81,7 +83,7 @@ cc
 :blob args 9
 -v run -v
 :int return 0
-:blob stdout 57
+:text stdout 57
 global.verbose=1
 command=run
 run.port=8080
@@ -100,7 +102,7 @@ cc
 :blob args 18
 run check --strict
 :int return 0
-:blob stdout 89
+:text stdout 89
 global.verbose=0
 command=run
 run.port=8080

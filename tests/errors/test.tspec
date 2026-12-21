@@ -1,3 +1,5 @@
+:version 2
+
 :test unknown_flag_is_reported
 :command compile
 :blob executable 2
@@ -11,7 +13,7 @@ cc
 :blob args 17
 -T x a.txt --nope
 :int return 0
-:blob stdout 34
+:text stdout 34
 errors=1
 0: Unknown flag (--nope)
 
@@ -28,7 +30,7 @@ cc
 :blob args 20
 -T x a.txt --threads
 :int return 0
-:blob stdout 44
+:text stdout 44
 errors=1
 0: Flag requires a value (threads)
 
@@ -45,7 +47,7 @@ cc
 :blob args 24
 -T x a.txt --threads=abc
 :int return 0
-:blob stdout 41
+:text stdout 41
 errors=1
 0: Invalid value for flag (abc)
 
@@ -62,7 +64,7 @@ cc
 :blob args 5
 a.txt
 :int return 0
-:blob stdout 49
+:text stdout 49
 errors=1
 0: Required flag is not present (token)
 
@@ -79,7 +81,7 @@ cc
 :blob args 11
 -tT x a.txt
 :int return 0
-:blob stdout 47
+:text stdout 47
 errors=1
 0: Cannot batch non-boolean flags (t)
 
@@ -96,7 +98,7 @@ cc
 :blob args 3
 -vT
 :int return 0
-:blob stdout 125
+:text stdout 125
 errors=3
 0: Flag requires a value (token)
 1: Required flag is not present (token)
@@ -115,7 +117,7 @@ cc
 :blob args 4
 -T x
 :int return 0
-:blob stdout 52
+:text stdout 52
 errors=1
 0: Not enough positional arguments (files)
 
@@ -132,7 +134,7 @@ cc
 :blob args 22
 -T x a.txt b.txt c.txt
 :int return 0
-:blob stdout 50
+:text stdout 50
 errors=1
 0: Too many positional arguments (files)
 
@@ -149,7 +151,7 @@ cc
 :blob args 20
 --nope --threads=abc
 :int return 0
-:blob stdout 149
+:text stdout 149
 errors=4
 0: Unknown flag (--nope)
 1: Invalid value for flag (abc)
@@ -169,7 +171,7 @@ cc
 :blob args 23
 --verbose=no -T x a.txt
 :int return 0
-:blob stdout 40
+:text stdout 40
 errors=1
 0: Invalid value for flag (no)
 
@@ -186,7 +188,7 @@ cc
 :blob args 16
 -v=no -T x a.txt
 :int return 0
-:blob stdout 40
+:text stdout 40
 errors=1
 0: Invalid value for flag (no)
 
@@ -203,7 +205,7 @@ cc
 :blob args 17
 -tv=no -T x a.txt
 :int return 0
-:blob stdout 78
+:text stdout 78
 errors=2
 0: Cannot batch non-boolean flags (t)
 1: Invalid value for flag (no)
