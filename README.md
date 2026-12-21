@@ -274,11 +274,11 @@ Compile it once, then use the binary:
 cc build.c -o build
 
 ./build          # compile every example into ./out
-./build tests    # run the .tspec suite
+./build test    # run the .tspec suite
 ./build clean    # empty the output directory
 ```
 
-Run `./build help` for more info.
+Run `./build --help` for more info.
 
 ## Tests
 
@@ -289,7 +289,7 @@ bytes it writes.
 They are written in the .tspec format and run with strum:
 
 ``` bash
-./build tests
+./build test
 ```
 
 strum has to be on your `PATH`. Use `--tspec-runner` to point at a different
