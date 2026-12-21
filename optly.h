@@ -300,6 +300,10 @@
 #define OPTLY_FLAG_BUFFER_LENGTH 256
 #endif
 
+#ifndef OPTLY_ENUM_WIDTH
+#define OPTLY_ENUM_WIDTH 80
+#endif
+
 #ifndef OPTLY_MAX_ERRORS
 #define OPTLY_MAX_ERRORS 32
 #endif
@@ -740,24 +744,9 @@ static const char *optly_flag_type_name(OptlyFlagType type) {
   return "";
 }
 
-// NOTE: Writes the left column of a flag's usage line, e.g. "-l --level [debug|info]".
+// NOTE: Writes the left column of a flag's usage line, e.g. "-l --level <enum>".
 static size_t optly_flag_signature(const OptlyFlag *flag, char *buf, size_t cap) {
-  char type[OPTLY_FLAG_BUFFER_LENGTH] = "";
-
-  if (flag->type == OPTLY_TYPE_ENUM && flag->value.as_enum) {
-    size_t offset = 0;
-
-    for (char **v = flag->value.as_enum + 1; *v && offset < sizeof(type); v++) {
-      offset += snprintf(type + offset, sizeof(type) - offset, "%s%s", v == flag->value.as_enum + 1 ? "[" : "|", *v);
-    }
-
-    if (offset < sizeof(type)) {
-      snprintf(type + offset, sizeof(type) - offset, "]");
-    }
-  } else {
-    snprintf(type, sizeof(type), "%s", optly_flag_type_name(flag->type));
-  }
-
+  const char *type  = optly_flag_type_name(flag->type);
   const char *space = type[0] ? " " : "";
 
   if (flag->shortname && flag->fullname) {
@@ -855,6 +844,29 @@ static void optly_usage_commands_list(OptlyCommand *commands) {
   }
 }
 
+static void optly_usage_enum_values(char *const *values) {
+  const char   prefix[] = "      [";
+  const size_t indent   = sizeof(prefix) - 1;
+  size_t       column   = indent;
+
+  fputs(prefix, stderr);
+
+  for (char *const *v = values; *v; v++) {
+    // NOTE: Include the following '|' or ']'.
+    size_t len = strlen(*v) + 1;
+
+    if (OPTLY_ENUM_WIDTH && v != values && column + len > OPTLY_ENUM_WIDTH) {
+      fprintf(stderr, "\n%*s", (int)indent, "");
+      column = indent;
+    }
+
+    fprintf(stderr, "%s%c", *v, v[1] ? '|' : ']');
+    column += len;
+  }
+
+  fputc('\n', stderr);
+}
+
 static void optly_usage_flag(OptlyFlag *flag, size_t pad) {
   char buf[OPTLY_FLAG_BUFFER_LENGTH + 16];
 
@@ -872,6 +884,10 @@ static void optly_usage_flag(OptlyFlag *flag, size_t pad) {
   }
 
   fprintf(stderr, "\n");
+
+  if (flag->type == OPTLY_TYPE_ENUM && flag->value.as_enum && flag->value.as_enum[1]) {
+    optly_usage_enum_values(flag->value.as_enum + 1);
+  }
 }
 
 static void optly_usage_flags(OptlyFlag *flags) {

@@ -202,6 +202,19 @@ optly_usage(cmd.next_command);     // usage for the selected command
 When defining `OptlyCommand` you can add fields `.usage_pre` and/or `.usage_post`
 to add some additional info on help text.
 
+Enum values go below the flag so long lists don't push the descriptions to the right.
+
+```text
+FLAGS
+  -l --level <enum>  Log level (default: info)
+      [debug|info|warn]
+  -o --output <str>  Output directory (default: out)
+  -r --dry-run       Do nothing
+```
+
+`OPTLY_ENUM_WIDTH` defaults to 80 bytes per line, including indentation and
+brackets. Lists wrap after `|`. A single value is never split. Set it to
+`0` to keep the list on one line.
 
 ## Help and version command/flag generation
 
@@ -254,7 +267,8 @@ Define these before including `optly.h`:
 | `OPTLY_NO_EXIT`             | off                 | Do not call `exit()` on parsing errors                    |
 | `OPTLY_MAX_POSITIONALS`     | 64                  | Maximum values one positional argument can hold           |
 | `OPTLY_MAX_ERRORS`          | 32                  | Maximum errors collected before further ones are dropped  |
-| `OPTLY_FLAG_BUFFER_LENGTH`  | 256                 | Buffer used while formatting help output                  |
+| `OPTLY_ENUM_WIDTH`          | 80                  | Line width for enum values in help. 0 disables wrapping   |
+| `OPTLY_FLAG_BUFFER_LENGTH`  | 256                 | Buffer for inline flag arguments and flag names in help   |
 | `OPTLY_LOG`                 | `fprintf` to stderr | Where Optly's own messages go                             |
 | `OPTLYDEF`                  | empty               | Linkage of the public functions                           |
 
