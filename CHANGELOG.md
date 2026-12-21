@@ -2,6 +2,8 @@
 
 ## Upcoming
 
+## v3.3.0
+
 ### Changed
 
 - Help shows `<enum>` next to the flag and lists the values underneath.
