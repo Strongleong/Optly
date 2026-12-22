@@ -107,3 +107,38 @@ errors=0
 log=warn
 force=1
 
+:test commented_enum_is_checked_without_changing_the_selection
+:command compile
+:blob executable 2
+cc
+:blob args 79
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. enums.c -o .side_effects/enums
+:int return 0
+:command valid
+:blob executable 19
+.side_effects/enums
+:blob args 23
+--log=warn --/log debug
+:int return 0
+:text stdout 26
+errors=0
+log=warn
+force=0
+
+:blob stderr 0
+
+:command invalid
+:blob executable 19
+.side_effects/enums
+:blob args 9
+-f/l=nope
+:text stdout 62
+errors=1
+0: Invalid value for flag (nope)
+log=verbose
+force=1
+
+:text stderr 43
+ERROR: Invalid enum value 'nope' for --log
+
+:int return 0

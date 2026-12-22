@@ -18,6 +18,7 @@ making it ideal for small CLI tools and embedded-style programs.
 -   Long flags (`--verbose`)
 -   Short flags (`-v`)
 -   Batched short flags (`-abc`)
+-   Commented-out flags (`--/threads 8`, `-a/bc`)
 -   Inline flag values (`--threads=4`)
 -   Separate flag values (`--threads 4`)
 -   Typed flag values
@@ -146,6 +147,27 @@ The last flag in a batch may take a value, the way tar does it:
 Everything before the last one must be boolean -- a flag in the middle has no
 way to say where its value ends.
 
+### Commenting out flags
+
+Put `/` before a flag name to comment out one occurrence. In a batch,
+`-a/bc` comments out only `-b`.
+
+    --/threads 8        --/threads=8
+    -/t 8               -/t=8
+
+Optly still checks the flag name and consumes and validates its value.
+`--/threads=abc` is an error. `--threads 4 --/threads 8` leaves the value at 4.
+
+Only an active occurrence sets `present` and satisfies `required`.
+For a required `--token`, `--/token x` reports a missing flag, while
+`--token a --/token b` keeps `a` and passes validation.
+
+`disabled` tells you whether the last occurrence was commented out.
+Commented help and version flags leave normal argument validation in effect.
+
+Define `OPTLY_NO_FLAG_COMMENTS` before including the implementation to use
+`/` as an ordinary flag character.
+
 ## Commands
 
 Commands are positional tokens:
@@ -259,6 +281,7 @@ Define these before including `optly.h`:
 | `OPTLY_GEN_HELP_COMMAND`    | off                 | Generate the `help` command                               |
 | `OPTLY_GEN_VERSION_FLAG`    | off                 | Generate the `--version` flag                             |
 | `OPTLY_GEN_VERSION_COMMAND` | off                 | Generate the `version` command                            |
+| `OPTLY_NO_FLAG_COMMENTS`    | off                 | Treat `/` as an ordinary flag character                   |
 | `OPTLY_NO_AUTO_HELP`        | off                 | Do not automatically handle generated help options        |
 | `OPTLY_NO_AUTO_VERSION`     | off                 | Do not automatically handle generated version options     |
 | `OPTLY_HELP_SHORT_FLAG`     | `"-h"`              | Short flag for generated help                             |

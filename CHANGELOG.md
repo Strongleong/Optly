@@ -2,6 +2,25 @@
 
 ## Upcoming
 
+### Added
+
+- Comment out a flag with `/` (`--/threads 8`, `-/t=8`). In `-a/bc` only
+  `-b` is commented out. Optly still checks the value but leaves the
+  previous value and `present` unchanged. A commented flag alone cannot
+  satisfy a required flag.
+- `OptlyFlag.disabled` tells you whether the last occurrence was commented out.
+- Define `OPTLY_NO_FLAG_COMMENTS` to treat `/` as an ordinary flag character.
+
+### Fixed
+
+- An empty numeric value (`--threads=`) was accepted as zero. Invalid
+  numbers no longer overwrite the previous value.
+
+### Breaking
+
+- `OptlyFlag` has a new field between `present` and `value`. If you initialize
+  it by position, insert `false` before `value`. The flag macros need no changes.
+
 ## v3.3.0
 
 ### Changed
