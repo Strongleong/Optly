@@ -252,3 +252,249 @@ cc
 quiet=1
 out=hv
 
+:test commented_flags_do_not_count_as_present
+:command compile
+:blob executable 2
+cc
+:blob args 85
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. comments.c -o .side_effects/comments
+:int return 0
+:command short
+:blob executable 22
+.side_effects/comments
+:blob args 16
+-/q --/threads 8
+:int return 0
+:text stdout 133
+Required flag is not present (quiet)
+quiet present=0 disabled=1
+threads present=0 disabled=1
+/literal present=0 disabled=0
+threads=4
+
+:text stderr 46
+ERROR: Required flag '--quiet' is not present
+
+:command long
+:blob executable 22
+.side_effects/comments
+:blob args 14
+--/quiet -/t=8
+:int return 0
+:text stdout 133
+Required flag is not present (quiet)
+quiet present=0 disabled=1
+threads present=0 disabled=1
+/literal present=0 disabled=0
+threads=4
+
+:text stderr 46
+ERROR: Required flag '--quiet' is not present
+
+:command batch
+:blob executable 22
+.side_effects/comments
+:blob args 7
+-/q/t 8
+:int return 0
+:text stdout 133
+Required flag is not present (quiet)
+quiet present=0 disabled=1
+threads present=0 disabled=1
+/literal present=0 disabled=0
+threads=4
+
+:text stderr 46
+ERROR: Required flag '--quiet' is not present
+
+:test only_the_marked_occurrence_is_commented
+:command compile
+:blob executable 2
+cc
+:blob args 85
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. comments.c -o .side_effects/comments
+:int return 0
+:command active_first
+:blob executable 22
+.side_effects/comments
+:blob args 31
+-q --threads 7 --/threads=8 -/q
+:int return 0
+:text stdout 96
+quiet present=1 disabled=1
+threads present=1 disabled=1
+/literal present=0 disabled=0
+threads=7
+
+:blob stderr 0
+
+:command active_last
+:blob executable 22
+.side_effects/comments
+:blob args 36
+-/q --/threads=8 --threads 7 --quiet
+:int return 0
+:text stdout 96
+quiet present=1 disabled=0
+threads present=1 disabled=0
+/literal present=0 disabled=0
+threads=7
+
+:blob stderr 0
+
+:command mixed_batch
+:blob executable 22
+.side_effects/comments
+:blob args 8
+-/qq/t=8
+:int return 0
+:text stdout 96
+quiet present=1 disabled=0
+threads present=0 disabled=1
+/literal present=0 disabled=0
+threads=4
+
+:blob stderr 0
+
+:test slash_is_literal_with_flag_comments_turned_off
+:command compile
+:blob executable 2
+cc
+:blob args 110
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_NO_FLAG_COMMENTS comments.c -o .side_effects/comments
+:int return 0
+:command short
+:blob executable 22
+.side_effects/comments
+:blob args 8
+-/q -t 7
+:int return 0
+:text stdout 96
+quiet present=1 disabled=0
+threads present=1 disabled=0
+/literal present=1 disabled=0
+threads=7
+
+:blob stderr 0
+
+:command long
+:blob executable 22
+.side_effects/comments
+:blob args 18
+--/literal --quiet
+:int return 0
+:text stdout 96
+quiet present=1 disabled=0
+threads present=0 disabled=0
+/literal present=1 disabled=0
+threads=4
+
+:blob stderr 0
+
+:command unknown
+:blob executable 22
+.side_effects/comments
+:blob args 15
+-q --/threads=8
+:int return 0
+:text stdout 124
+Unknown flag (--/threads=8)
+quiet present=1 disabled=0
+threads present=0 disabled=0
+/literal present=0 disabled=0
+threads=4
+
+:text stderr 32
+ERROR: Unknown flag: --/threads
+
+:test a_slash_in_a_batch_comments_only_the_next_flag
+:command compile
+:blob executable 2
+cc
+:blob args 79
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. flags.c -o .side_effects/flags
+:int return 0
+:command middle
+:blob executable 19
+.side_effects/flags
+:blob args 20
+-v/qf --/out bin/app
+:int return 0
+:text stdout 46
+verbose=1
+quiet=0
+force=1
+threads=4
+out=a.out
+
+:blob stderr 0
+
+:command value
+:blob executable 19
+.side_effects/flags
+:blob args 18
+-vq/t=9 -o=bin/app
+:int return 0
+:text stdout 48
+verbose=1
+quiet=1
+force=0
+threads=4
+out=bin/app
+
+:blob stderr 0
+
+:test commented_help_and_version_do_not_exit
+:command compile
+:blob executable 2
+cc
+:blob args 87
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. generated.c -o .side_effects/generated
+:int return 0
+:command long
+:blob executable 23
+.side_effects/generated
+:blob args 21
+--/help --/version -q
+:int return 0
+:text stdout 18
+quiet=1
+out=a.out
+
+:blob stderr 0
+
+:command short
+:blob executable 23
+.side_effects/generated
+:blob args 7
+-/h -/v
+:int return 0
+:text stdout 18
+quiet=0
+out=a.out
+
+:blob stderr 0
+
+:command batch
+:blob executable 23
+.side_effects/generated
+:blob args 10
+-q/h/vo=hv
+:int return 0
+:text stdout 15
+quiet=1
+out=hv
+
+:blob stderr 0
+
+:command active_version
+:blob executable 23
+.side_effects/generated
+:blob args 4
+-/hv
+:blob stdout 0
+
+:text stderr 11
+app: 1.0.0
+
+:int return 0

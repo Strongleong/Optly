@@ -210,3 +210,83 @@ errors=2
 0: Cannot batch non-boolean flags (t)
 1: Invalid value for flag (no)
 
+:test commented_flags_still_report_errors
+:command compile
+:blob executable 2
+cc
+:blob args 81
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. errors.c -o .side_effects/errors
+:int return 0
+:command invalid
+:blob executable 20
+.side_effects/errors
+:blob args 32
+-T x a.txt --/threads=abc -/v=no
+:int return 0
+:text stdout 72
+errors=2
+0: Invalid value for flag (abc)
+1: Invalid value for flag (no)
+
+:command missing
+:blob executable 20
+.side_effects/errors
+:blob args 24
+-T x a.txt --/threads -v
+:int return 0
+:text stdout 44
+errors=1
+0: Flag requires a value (threads)
+
+:command unknown
+:blob executable 20
+.side_effects/errors
+:blob args 18
+-T x a.txt --/nope
+:int return 0
+:text stdout 35
+errors=1
+0: Unknown flag (--/nope)
+
+:test required_token_needs_an_active_occurrence
+:command compile
+:blob executable 2
+cc
+:blob args 81
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. errors.c -o .side_effects/errors
+:int return 0
+:command commented
+:blob executable 20
+.side_effects/errors
+:blob args 21
+--/token secret a.txt
+:int return 0
+:text stdout 49
+errors=1
+0: Required flag is not present (token)
+
+:text stderr 46
+ERROR: Required flag '--token' is not present
+
+:command active_first
+:blob executable 20
+.side_effects/errors
+:blob args 26
+--token a --/token b a.txt
+:int return 0
+:text stdout 9
+errors=0
+
+:blob stderr 0
+
+:command active_last
+:blob executable 20
+.side_effects/errors
+:blob args 16
+-/T a -T b a.txt
+:text stdout 9
+errors=0
+
+:blob stderr 0
+
+:int return 0

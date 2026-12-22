@@ -5788,3 +5788,29 @@ Show help for command
 :text stderr_contains 16
 Show app version
 
+:test commented_help_and_version_do_not_skip_validation
+:command compile
+:blob executable 2
+cc
+:blob args 211
+-std=c99 -Wall -Wextra -Werror -pedantic -I../.. -DOPTLY_GEN_HELP_FLAG -DOPTLY_GEN_VERSION_FLAG -DOPTLY_NO_AUTO_HELP -DOPTLY_NO_AUTO_VERSION -DOPTLY_NO_EXIT generated_options.c -o .side_effects/generated_options
+:int return 0
+:command commented
+:blob executable 31
+.side_effects/generated_options
+:blob args 14
+-/h --/version
+:text stdout 109
+returned
+help_value=0
+help_present=0
+version_value=0
+version_present=0
+command=<none>
+input_count=0
+errors=1
+
+:text stderr 48
+ERROR: Not enough values for positional 'input'
+
+:int return 0
