@@ -2,6 +2,8 @@
 
 ## Upcoming
 
+## v3.4.0
+
 ### Added
 
 - Comment out a flag with `/` (`--/threads 8`, `-/t=8`). In `-a/bc` only
