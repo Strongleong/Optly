@@ -104,8 +104,6 @@
   version handling.
 - Generated help commands now accept an optional command name, allowing help
   output for specific commands and subcommands.
-- Tests covering all combinations of generated help/version flags and commands
-  with automatic handling enabled or disabled.
 
 ### Changed
 
@@ -167,10 +165,6 @@
   removed in v3.
 - `optly_flag_value_enum()` is declared in the header. It has always been
   there, but only code that defined `OPTLY_IMPLEMENTATION` could reach it.
-- A test suite in the .tspec format, run with strum. 43 tests across 11
-  directories, covering flag forms, every value type, commands and
-  subcommands, positionals, error accumulation, enums, usage output and the
-  exit behaviour.
 
 ### Fixed
 
@@ -183,12 +177,6 @@
   advertising flags it did not accept.
 - `optly_get_positional()` was declared twice in the header.
 
-### Changed
-
-- `build.sh` is replaced by `build.c`. The script never compiled the examples:
-  it guarded the compile with a variable it never assigned. Its flag handling
-  was broken too, and bash ruled out Windows. See the README for usage.
-
 ## v2.3.6
 
 ### Fixed
@@ -199,15 +187,6 @@
 - The `#warning` about an old Logcie version is only emitted on GCC and Clang.
   `#warning` is not standard C before C23, so on other compilers the fallback
   path warned about itself.
-- Internal function names no longer contain a double underscore, which is
-  reserved by C and C++.
-- The usage example in the header printed `address->values[1]`. The first
-  positional value is at index 0.
-- Assorted typos in the header docs.
-
-### Changed
-
-- Readme is updated, fixed a lot of typos.
 
 ### Known issues
 

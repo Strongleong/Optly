@@ -8,6 +8,26 @@ making it ideal for small CLI tools and embedded-style programs.
 [![.github/workflows/ci.yml](https://github.com/Strongleong/Optly/actions/workflows/ci.yml/badge.svg)](https://github.com/Strongleong/Optly/actions/workflows/ci.yml)
 [![.github/workflows/cd.yml](https://github.com/Strongleong/Optly/actions/workflows/cd.yml/badge.svg)](https://github.com/Strongleong/Optly/actions/workflows/cd.yml)
 
+## Table of Contents
+
+- [Features](#features)
+- [Installation](#installation)
+- [Example](#example)
+- [Error handling](#error-handling)
+- [Flags](#flags)
+  - [Commenting out flags](#commenting-out-flags)
+- [Commands](#commands)
+- [Positional Arguments](#positional-arguments)
+- [Usage Helpers](#usage-helpers)
+- [Help and version command/flag generation](#help-and-version-commandflag-generation)
+- [Configuration](#configuration)
+- [C only](#c-only)
+- [Building](#building)
+- [Tests](#tests)
+- [Design Goals](#design-goals)
+- [License](#license)
+- [Related projects](#related-projects)
+
 ## Features
 
 -   Single-header library
@@ -303,19 +323,14 @@ CLI11 or cxxopts.
 
 ## Building
 
-Logcie uses build system [build.c](https://github.com/Strongleong/build.c)
+Optly uses [build.c](https://github.com/Strongleong/build.c).
 
-Compile it once, then use the binary:
-
-``` bash
-cc build.c -o build
-
-./build          # compile every example into ./out
-./build test    # run the .tspec suite
-./build clean    # empty the output directory
+```console
+cc -o build build.c
+./build --help
 ```
 
-Run `./build --help` for more info.
+Run `./build` to compile the examples into `out/`.
 
 ## Tests
 
@@ -323,7 +338,7 @@ Tests live in `./tests/`, one directory per concept. Each holds a small C
 fixture and a `test.tspec` that compiles it, runs it, and compares the exact
 bytes it writes.
 
-They are written in the .tspec format and run with strum:
+Run them with [Strum](https://github.com/Strongleong/Strum):
 
 ``` bash
 ./build test
@@ -331,8 +346,6 @@ They are written in the .tspec format and run with strum:
 
 strum has to be on your `PATH`. Use `--tspec-runner` to point at a different
 implementation of the format.
-
-Read more about tspec and strum at [https://github.com/strongleong/strum](https://github.com/strongleong/strum)
 
 ## Design Goals
 
@@ -357,3 +370,9 @@ Optly is dual licensed:
 -   Public Domain (Unlicense)
 
 Choose whichever works best for your project.
+
+## Related projects
+
+- [Strum](https://github.com/Strongleong/Strum) — Run command-line tests from `.tspec` files.
+- [shredder](https://github.com/Strongleong/shredder) — A small Unix CLI that uses Optly and logcie.
+- [sfcgi](https://github.com/Strongleong/sfcgi) — FastCGI records and a command-line inspector.
